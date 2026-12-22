@@ -13,9 +13,12 @@ class FileStorage
 {
     private const DISK = 'public';
 
+    // lampiran warga (pengaduan, permohonan) berisi data pribadi: disimpan di disk non-publik, diunduh lewat route ber-otorisasi
+    public const PRIVATE_DISK = 'local';
+
     private const ALLOWED_IMAGE_TYPES = [IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_WEBP];
 
-    public function storeImage(UploadedFile $file, string $directory, int $maxWidth = 1920): string
+    public function storeImage(UploadedFile $file, string $directory, int $maxWidth = 1920, string $disk = self::DISK): string
     {
         $info = @getimagesize($file->getRealPath());
         if ($info === false || ! in_array($info[2], self::ALLOWED_IMAGE_TYPES, true)) {
@@ -40,33 +43,61 @@ class FileStorage
         imagedestroy($image);
 
         $path = trim($directory, '/').'/'.Str::uuid().($useWebp ? '.webp' : '.jpg');
-        Storage::disk(self::DISK)->put($path, $binary);
+        Storage::disk($disk)->put($path, $binary);
 
         return $path;
     }
 
     // ekstensi diambil dari hasil sniff mime (bukan nama dari klien)
-    public function storeDocument(UploadedFile $file, string $directory): string
+    public function storeDocument(UploadedFile $file, string $directory, string $disk = self::DISK): string
     {
         $extension = $file->guessExtension() ?: 'bin';
 
-        return $file->storeAs(trim($directory, '/'), Str::uuid().'.'.$extension, self::DISK);
+        return $file->storeAs(trim($directory, '/'), Str::uuid().'.'.$extension, $disk);
     }
 
     // hapus file lama baru setelah transaksi commit agar tidak kehilangan file kalau db gagal
-    public function deleteAfterCommit(?string $path): void
+    public function deleteAfterCommit(?string $path, string $disk = self::DISK): void
     {
         if (! $path) {
             return;
         }
-        DB::afterCommit(fn () => Storage::disk(self::DISK)->delete($path));
+        DB::afterCommit(fn () => Storage::disk($disk)->delete($path));
     }
 
-    public function delete(?string $path): void
+    public function delete(?string $path, string $disk = self::DISK): void
     {
         if ($path) {
-            Storage::disk(self::DISK)->delete($path);
+            Storage::disk($disk)->delete($path);
         }
+    }
+
+    // gambar di-encode ulang, dokumen disimpan apa adanya; dipakai untuk lampiran warga
+    public function storePrivateAttachment(UploadedFile $file, string $directory): string
+    {
+        return str_starts_with((string) $file->getMimeType(), 'image/')
+            ? $this->storeImage($file, $directory, 1600, self::PRIVATE_DISK)
+            : $this->storeDocument($file, $directory, self::PRIVATE_DISK);
+    }
+
+    // metadata lampiran: mime mengikuti file tersimpan (gambar sudah jadi webp/jpg), nama asli disanitasi
+    /** @return array{lampiran_path: string, lampiran_name: string, lampiran_mime: string, lampiran_size: int} */
+    public function attachmentMeta(UploadedFile $file, string $path): array
+    {
+        $ext = strtolower(pathinfo($path, PATHINFO_EXTENSION));
+        $base = Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)) ?: 'lampiran';
+        $mime = match ($ext) {
+            'webp' => 'image/webp',
+            'jpg', 'jpeg' => 'image/jpeg',
+            default => (string) $file->getMimeType(),
+        };
+
+        return [
+            'lampiran_path' => $path,
+            'lampiran_name' => Str::limit($base, 80, '').'.'.$ext,
+            'lampiran_mime' => $mime,
+            'lampiran_size' => (int) (Storage::disk(self::PRIVATE_DISK)->size($path) ?: $file->getSize()),
+        ];
     }
 
     public static function url(?string $path): ?string

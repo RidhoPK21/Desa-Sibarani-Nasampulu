@@ -10,11 +10,15 @@ use App\Models\DokumenPpid;
 use App\Models\Dusun;
 use App\Models\Idm;
 use App\Models\Kegiatan;
+use App\Models\Pengaduan;
 use App\Models\PerangkatDesa;
+use App\Models\PermohonanInformasi;
 use App\Models\ProfilDesa;
 use App\Models\User;
 use App\Services\Apbdes\ApbdesService;
 use App\Services\Dusun\DusunService;
+use App\Services\Pengaduan\PengaduanService;
+use App\Services\PermohonanInformasi\PermohonanInformasiService;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 
@@ -155,5 +159,52 @@ class DemoDataSeeder extends Seeder
                 ]);
             }
         }
+        $this->layananWarga();
+    }
+
+    // aduan & permohonan ppid contoh dengan status beragam, dibuat lewat service agar nomor/batas waktu valid
+    private function layananWarga(): void
+    {
+        if (Pengaduan::query()->exists()) {
+            return;
+        }
+        $aduan = app(PengaduanService::class);
+        $ppid = app(PermohonanInformasiService::class);
+        $petugas = User::query()->where('username', 'sekdes')->first() ?? User::query()->firstOrFail();
+
+        $daftarAduan = [
+            ['Lampu jalan padam di Dusun II', 'infrastruktur', 'Sudah seminggu lampu jalan dekat gereja padam, rawan saat malam hari.', 'Dusun II dekat gereja', 'selesai', 'Lampu sudah diganti oleh petugas pada hari Jumat. Terima kasih atas laporannya.'],
+            ['Sampah menumpuk di tepi danau', 'kebersihan', 'Tumpukan sampah plastik di tepi danau dekat dermaga belum diangkut.', 'Dermaga Sibarani', 'diproses', 'Sudah dijadwalkan gotong royong bersama karang taruna.'],
+            ['Jalan berlubang menuju sekolah', 'infrastruktur', 'Jalan menuju SD berlubang besar dan tergenang saat hujan.', 'Jalan Lintas Sekolah', 'baru', null],
+            ['Pelayanan surat keterangan lambat', 'pelayanan', 'Pengurusan surat keterangan usaha memakan waktu lebih dari seminggu.', null, 'baru', null],
+            ['Usulan posyandu lansia', 'kesehatan', 'Mohon diadakan posyandu lansia rutin setiap bulan di Dusun III.', 'Dusun III', 'ditolak', 'Posyandu lansia sudah berjalan setiap Kamis minggu kedua di balai desa.'],
+            ['Anjing liar berkeliaran', 'keamanan', 'Beberapa anjing liar sering mengejar anak-anak sepulang sekolah.', 'Dusun I', 'baru', null],
+        ];
+        foreach ($daftarAduan as $i => [$judul, $kategori, $isi, $lokasi, $status, $tanggapan]) {
+            $item = $aduan->submit(['nama' => fake('id_ID')->name(), 'telepon' => '0812'.str_pad((string) (31000000 + $i * 7919), 8, '0', STR_PAD_LEFT), 'email' => null,
+                'kategori' => $kategori, 'judul' => $judul, 'isi' => $isi, 'lokasi' => $lokasi], null, '127.0.0.1', 'seeder');
+            $item->forceFill(['created_at' => now()->subDays(20 - $i * 3)])->saveQuietly();
+            if ($status !== 'baru') {
+                $aduan->tanggapi($item, ['status' => $status, 'tanggapan' => $tanggapan], $petugas);
+            }
+        }
+
+        $daftarPpid = [
+            ['Salinan APBDes Tahun 2025 beserta realisasinya', 'Bahan penelitian skripsi tentang transparansi anggaran desa', 'dikabulkan', 'Salinan APBDes 2025 dan laporan realisasi semester I terlampir.'],
+            ['Daftar penerima BLT Dana Desa 2026', 'Pengawasan penyaluran bantuan', 'ditolak', null],
+            ['Dokumen RPJMDes 2022-2028', 'Kajian perencanaan pembangunan', 'diproses', null],
+            ['Notulen musyawarah desa terakhir', 'Informasi untuk warga dusun', 'diterima', null],
+        ];
+        foreach ($daftarPpid as $i => [$rincian, $tujuan, $status, $jawaban]) {
+            $item = $ppid->submit(['nama' => fake('id_ID')->name(), 'nomor_identitas' => '12120'.str_pad((string) (40000000000 + $i), 11, '0', STR_PAD_LEFT),
+                'alamat' => 'Desa Sibarani Nasampulu', 'pekerjaan' => 'Mahasiswa', 'telepon' => '08133100000'.$i, 'email' => "pemohon{$i}@example.com",
+                'rincian_informasi' => $rincian, 'tujuan_penggunaan' => $tujuan, 'cara_memperoleh' => 'salinan_softcopy', 'cara_mendapatkan' => 'email'], '127.0.0.1', 'seeder');
+            if ($status !== 'diterima') {
+                $ppid->proses($item, ['status' => $status, 'jawaban' => $jawaban,
+                    'alasan_penolakan' => $status === 'ditolak' ? 'Memuat data pribadi penerima yang dikecualikan (Pasal 17 huruf h UU 14/2008); rekap jumlah penerima per dusun dapat diberikan.' : null], null, $petugas);
+            }
+        }
+        // satu permohonan lama yang belum dijawab supaya indikator keterlambatan terlihat
+        PermohonanInformasi::query()->where('status', 'diterima')->update(['created_at' => now()->subDays(20), 'batas_waktu' => now()->subDays(3)->toDateString()]);
     }
 }

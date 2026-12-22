@@ -13,14 +13,6 @@ use Database\Seeders\DemoDataSeeder;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
-function cmsUser(RoleName $role, array $attrs = []): User
-{
-    $user = User::factory()->create($attrs);
-    $user->assignRole($role->value);
-
-    return $user->fresh();
-}
-
 beforeEach(fn () => Storage::fake('public'));
 
 it('tamu diarahkan ke login dan root ke cms', function () {

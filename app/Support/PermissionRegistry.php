@@ -21,6 +21,8 @@ final class PermissionRegistry
         'dusun' => ['Dusun & Statistik', ['view', 'create', 'update', 'delete']],
         'users' => ['Pengguna', ['view', 'create', 'update', 'delete']],
         'roles' => ['Role & Hak Akses', ['view', 'create', 'update', 'delete']],
+        'pengaduan' => ['Pengaduan Warga', ['view', 'update', 'delete']],
+        'permohonan-informasi' => ['Permohonan Informasi (PPID)', ['view', 'update', 'delete']],
         'activity-log' => ['Log Aktivitas', ['view']],
         'error-log' => ['Log Error', ['view']],
     ];
@@ -62,6 +64,8 @@ final class PermissionRegistry
                 'berita.view', 'berita.create', 'berita.update',
                 'kegiatan.view', 'kegiatan.create', 'kegiatan.update',
                 'dokumen-ppid.view', 'dokumen-ppid.create', 'dokumen-ppid.update',
+                'pengaduan.view', 'pengaduan.update',
+                'permohonan-informasi.view', 'permohonan-informasi.update',
             ],
         };
     }

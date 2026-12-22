@@ -3246,6 +3246,374 @@
                 ]
             }
         },
+        "/api/v1/admin/pengaduan": {
+            "get": {
+                "tags": [
+                    "Admin - Layanan Warga"
+                ],
+                "summary": "Daftar pengaduan warga",
+                "description": "Permission: pengaduan.view. meta.ringkasan berisi jumlah per status.",
+                "operationId": "0b7a1e18821c2740820e3c8aa46abfd0",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Page"
+                    },
+                    {
+                        "$ref": "#/components/parameters/PerPage"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Search"
+                    },
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "baru",
+                                "diproses",
+                                "selesai",
+                                "ditolak"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "kategori",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "dari",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "sampai",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Pengaduan"
+                                            }
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "links": {
+                                            "$ref": "#/components/schemas/PaginationLinks"
+                                        },
+                                        "meta": {
+                                            "$ref": "#/components/schemas/PaginationMeta"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/admin/pengaduan/{id}": {
+            "get": {
+                "tags": [
+                    "Admin - Layanan Warga"
+                ],
+                "summary": "Detail pengaduan",
+                "description": "Permission: pengaduan.view",
+                "operationId": "9d542921742d2261934c5e31d0a7ec6a",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Pengaduan"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Admin - Layanan Warga"
+                ],
+                "summary": "Tanggapi / ubah status pengaduan",
+                "description": "Permission: pengaduan.update. Pengaduan selesai/ditolak tidak bisa dibuka kembali.",
+                "operationId": "1f9eece85802d2b8b05b4cedf3212dbb",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    }
+                ],
+                "requestBody": {
+                    "description": "Kirim sebagai JSON, atau multipart/form-data bila menyertakan file. Untuk update via multipart gunakan POST + field _method=PUT.",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PengaduanTanggapanInput"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PengaduanTanggapanInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Pengaduan diperbarui"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Pengaduan"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Admin - Layanan Warga"
+                ],
+                "summary": "Hapus pengaduan (spam)",
+                "description": "Permission: pengaduan.delete. Hapus permanen beserta lampiran.",
+                "operationId": "b5665f7f3b5428e35bbf82b6ef2d160f",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Pengaduan dihapus"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/admin/pengaduan/{id}/lampiran": {
+            "get": {
+                "tags": [
+                    "Admin - Layanan Warga"
+                ],
+                "summary": "Unduh lampiran pengaduan",
+                "description": "Permission: pengaduan.view. File disimpan privat.",
+                "operationId": "a009d2b5df43edbf9a9c4d0a4f472729",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "File lampiran",
+                        "content": {
+                            "application/octet-stream": {}
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/api/v1/admin/perangkat-desa": {
             "get": {
                 "tags": [
@@ -3656,6 +4024,358 @@
                     },
                     "422": {
                         "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/admin/permohonan-informasi": {
+            "get": {
+                "tags": [
+                    "Admin - Layanan Warga"
+                ],
+                "summary": "Daftar permohonan informasi publik",
+                "description": "Permission: permohonan-informasi.view. meta.ringkasan berisi jumlah per status + terlambat.",
+                "operationId": "41577e1477e56675396037a34771f4f6",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Page"
+                    },
+                    {
+                        "$ref": "#/components/parameters/PerPage"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Search"
+                    },
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "diterima",
+                                "diproses",
+                                "dikabulkan",
+                                "dikabulkan_sebagian",
+                                "ditolak"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "terlambat",
+                        "in": "query",
+                        "description": "Hanya yang melewati batas waktu",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/PermohonanInformasi"
+                                            }
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "links": {
+                                            "$ref": "#/components/schemas/PaginationLinks"
+                                        },
+                                        "meta": {
+                                            "$ref": "#/components/schemas/PaginationMeta"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/admin/permohonan-informasi/{id}": {
+            "get": {
+                "tags": [
+                    "Admin - Layanan Warga"
+                ],
+                "summary": "Detail permohonan informasi",
+                "description": "Permission: permohonan-informasi.view",
+                "operationId": "819b70eb70152e03dbe84f3be10baba9",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/PermohonanInformasi"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Admin - Layanan Warga"
+                ],
+                "summary": "Proses permohonan informasi",
+                "description": "Permission: permohonan-informasi.update. Lampiran jawaban: POST + _method=PUT (multipart). Keputusan final tidak bisa diubah.",
+                "operationId": "b96b1d42d3ce31c07e7f641d4ea834eb",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    }
+                ],
+                "requestBody": {
+                    "description": "Kirim sebagai JSON, atau multipart/form-data bila menyertakan file. Untuk update via multipart gunakan POST + field _method=PUT.",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PermohonanInformasiProsesInput"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PermohonanInformasiProsesMultipartInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Permohonan diperbarui"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/PermohonanInformasi"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Admin - Layanan Warga"
+                ],
+                "summary": "Hapus permohonan (spam)",
+                "description": "Permission: permohonan-informasi.delete",
+                "operationId": "b4e414ce479d40325970bb337262cb3a",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Permohonan dihapus"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/admin/permohonan-informasi/{id}/lampiran": {
+            "get": {
+                "tags": [
+                    "Admin - Layanan Warga"
+                ],
+                "summary": "Unduh lampiran jawaban",
+                "description": "Permission: permohonan-informasi.view",
+                "operationId": "57124cbbd151c86b9bbcdddc9ede1d2a",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "File lampiran",
+                        "content": {
+                            "application/octet-stream": {}
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
                     }
                 },
                 "security": [
@@ -4987,6 +5707,333 @@
                         "bearerAuth": []
                     }
                 ]
+            }
+        },
+        "/api/v1/public/layanan/referensi": {
+            "get": {
+                "tags": [
+                    "Public - Layanan Warga"
+                ],
+                "summary": "Pilihan isian form layanan warga",
+                "operationId": "52607978a26136f1c73123eebb08e575",
+                "responses": {
+                    "200": {
+                        "description": "kategori_pengaduan, cara_memperoleh, cara_mendapatkan",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/public/pengaduan": {
+            "post": {
+                "tags": [
+                    "Public - Layanan Warga"
+                ],
+                "summary": "Kirim pengaduan warga",
+                "description": "Dibatasi 5 kiriman/jam per IP. Simpan nomor tiket untuk melacak status.",
+                "operationId": "6c9848da3434ff5e0973e497a3b61c52",
+                "requestBody": {
+                    "description": "Kirim multipart/form-data bila menyertakan lampiran.",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PengaduanInput"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PengaduanMultipartInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Pengaduan berhasil dikirim"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/PengaduanStatus"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/api/v1/public/pengaduan/lacak": {
+            "get": {
+                "tags": [
+                    "Public - Layanan Warga"
+                ],
+                "summary": "Lacak status pengaduan",
+                "description": "Wajib nomor tiket + nomor HP yang sama dengan saat mengirim.",
+                "operationId": "27ecac1e5c7ad26365f3817ef779ac8b",
+                "parameters": [
+                    {
+                        "name": "nomor",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "ADU-20261222-K7Q2MX"
+                    },
+                    {
+                        "name": "telepon",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "081234567890"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/PengaduanStatus"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/api/v1/public/permohonan-informasi": {
+            "post": {
+                "tags": [
+                    "Public - Layanan Warga"
+                ],
+                "summary": "Ajukan permohonan informasi publik (PPID)",
+                "description": "Batas jawaban 10 hari kerja. Dibatasi 5 kiriman/jam per IP.",
+                "operationId": "a63d22c99e748942d4406c12d2e9a286",
+                "requestBody": {
+                    "description": "Kirim sebagai JSON, atau multipart/form-data bila menyertakan file. Untuk update via multipart gunakan POST + field _method=PUT.",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PermohonanInformasiInput"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PermohonanInformasiInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Permohonan informasi diterima"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/PermohonanInformasiStatus"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/api/v1/public/permohonan-informasi/lacak": {
+            "get": {
+                "tags": [
+                    "Public - Layanan Warga"
+                ],
+                "summary": "Lacak status permohonan informasi",
+                "operationId": "f986b302c8e0f899d47359744ca9292c",
+                "parameters": [
+                    {
+                        "name": "nomor",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "PPID-20261222-H3JK9P"
+                    },
+                    {
+                        "name": "telepon",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "081298765432"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/PermohonanInformasiStatus"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
             }
         },
         "/api/v1/public/beranda": {
@@ -6356,7 +7403,8 @@
                         "enum": [
                             "berkala",
                             "serta_merta",
-                            "setiap_saat"
+                            "setiap_saat",
+                            "dasar_hukum"
                         ]
                     },
                     "deskripsi": {
@@ -6624,6 +7672,42 @@
                     }
                 ]
             },
+            "PengaduanTanggapanInput": {
+                "required": [
+                    "status"
+                ],
+                "properties": {
+                    "status": {
+                        "type": "string",
+                        "example": "diproses",
+                        "enum": [
+                            "baru",
+                            "diproses",
+                            "selesai",
+                            "ditolak"
+                        ]
+                    },
+                    "kategori": {
+                        "description": "Koreksi kategori bila pelapor salah memilih",
+                        "type": "string",
+                        "example": "infrastruktur",
+                        "nullable": true
+                    },
+                    "tanggapan": {
+                        "description": "Ditampilkan ke pelapor; wajib saat selesai/ditolak",
+                        "type": "string",
+                        "example": "Laporan diteruskan ke PLN, perbaikan dijadwalkan Kamis.",
+                        "nullable": true
+                    },
+                    "catatan_internal": {
+                        "description": "Hanya terlihat petugas",
+                        "type": "string",
+                        "example": "Koordinasi dengan Kadus II.",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
             "PerangkatDesaInput": {
                 "required": [
                     "nama",
@@ -6671,6 +7755,63 @@
                         "properties": {
                             "foto": {
                                 "description": "jpg/jpeg/png/webp, maks 4MB",
+                                "type": "string",
+                                "format": "binary"
+                            }
+                        },
+                        "type": "object"
+                    }
+                ]
+            },
+            "PermohonanInformasiProsesInput": {
+                "required": [
+                    "status"
+                ],
+                "properties": {
+                    "status": {
+                        "type": "string",
+                        "example": "dikabulkan",
+                        "enum": [
+                            "diterima",
+                            "diproses",
+                            "dikabulkan",
+                            "dikabulkan_sebagian",
+                            "ditolak"
+                        ]
+                    },
+                    "jawaban": {
+                        "description": "Wajib saat dikabulkan/dikabulkan sebagian",
+                        "type": "string",
+                        "example": "Salinan laporan terlampir dan dikirim ke email pemohon.",
+                        "nullable": true
+                    },
+                    "alasan_penolakan": {
+                        "description": "Wajib saat ditolak (sebutkan pasal pengecualian)",
+                        "type": "string",
+                        "example": "Informasi dikecualikan berdasarkan Pasal 17 huruf h UU 14/2008.",
+                        "nullable": true
+                    },
+                    "perpanjang": {
+                        "description": "Perpanjang batas waktu 7 hari kerja (sekali)",
+                        "type": "boolean",
+                        "example": false
+                    },
+                    "catatan_internal": {
+                        "type": "string",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
+            "PermohonanInformasiProsesMultipartInput": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/PermohonanInformasiProsesInput"
+                    },
+                    {
+                        "properties": {
+                            "lampiran": {
+                                "description": "File jawaban (pdf/doc/xls/gambar), maks 10MB",
                                 "type": "string",
                                 "format": "binary"
                             }
@@ -7016,6 +8157,170 @@
                         "type": "string",
                         "format": "email",
                         "example": "admin@sibaraninasampulu.desa.id"
+                    }
+                },
+                "type": "object"
+            },
+            "PengaduanInput": {
+                "required": [
+                    "nama",
+                    "telepon",
+                    "kategori",
+                    "judul",
+                    "isi"
+                ],
+                "properties": {
+                    "nama": {
+                        "type": "string",
+                        "example": "Rosmawati Sitorus",
+                        "maxLength": 150
+                    },
+                    "telepon": {
+                        "description": "Nomor HP/WA aktif; dipakai untuk melacak status",
+                        "type": "string",
+                        "example": "081234567890"
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "example": "warga@example.com",
+                        "nullable": true
+                    },
+                    "kategori": {
+                        "type": "string",
+                        "example": "infrastruktur",
+                        "enum": [
+                            "umum",
+                            "sosial",
+                            "keamanan",
+                            "kesehatan",
+                            "kebersihan",
+                            "infrastruktur",
+                            "pelayanan",
+                            "permintaan"
+                        ]
+                    },
+                    "judul": {
+                        "type": "string",
+                        "example": "Lampu jalan Dusun II padam",
+                        "maxLength": 200
+                    },
+                    "isi": {
+                        "type": "string",
+                        "example": "Sudah dua minggu lampu jalan di depan gereja padam sehingga rawan kecelakaan.",
+                        "maxLength": 5000
+                    },
+                    "lokasi": {
+                        "type": "string",
+                        "example": "Jl. Lumban Tonga, depan gereja",
+                        "nullable": true
+                    },
+                    "website": {
+                        "description": "Honeypot anti-bot: harus dikosongkan",
+                        "type": "string",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
+            "PengaduanMultipartInput": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/PengaduanInput"
+                    },
+                    {
+                        "properties": {
+                            "lampiran": {
+                                "description": "Foto (jpg/png/webp) atau PDF, maks 5MB",
+                                "type": "string",
+                                "format": "binary"
+                            }
+                        },
+                        "type": "object"
+                    }
+                ]
+            },
+            "PermohonanInformasiInput": {
+                "required": [
+                    "nama",
+                    "nomor_identitas",
+                    "alamat",
+                    "telepon",
+                    "rincian_informasi",
+                    "tujuan_penggunaan",
+                    "cara_memperoleh",
+                    "cara_mendapatkan",
+                    "persetujuan"
+                ],
+                "properties": {
+                    "nama": {
+                        "type": "string",
+                        "example": "Hotman Siahaan",
+                        "maxLength": 150
+                    },
+                    "nomor_identitas": {
+                        "description": "NIK 16 digit; disimpan terenkripsi",
+                        "type": "string",
+                        "example": "1212041505800001"
+                    },
+                    "alamat": {
+                        "type": "string",
+                        "example": "Dusun I Lumban Sibarani",
+                        "maxLength": 500
+                    },
+                    "pekerjaan": {
+                        "type": "string",
+                        "example": "Petani",
+                        "nullable": true
+                    },
+                    "telepon": {
+                        "type": "string",
+                        "example": "081298765432"
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "example": "hotman@example.com",
+                        "nullable": true
+                    },
+                    "rincian_informasi": {
+                        "type": "string",
+                        "example": "Salinan laporan realisasi Dana Desa tahun 2025.",
+                        "maxLength": 5000
+                    },
+                    "tujuan_penggunaan": {
+                        "type": "string",
+                        "example": "Bahan musyawarah kelompok tani.",
+                        "maxLength": 2000
+                    },
+                    "cara_memperoleh": {
+                        "type": "string",
+                        "example": "salinan_softcopy",
+                        "enum": [
+                            "melihat",
+                            "salinan_softcopy",
+                            "salinan_hardcopy"
+                        ]
+                    },
+                    "cara_mendapatkan": {
+                        "type": "string",
+                        "example": "email",
+                        "enum": [
+                            "langsung",
+                            "email",
+                            "pos",
+                            "whatsapp"
+                        ]
+                    },
+                    "persetujuan": {
+                        "description": "Pemohon menyatakan data benar dan informasi tidak disalahgunakan",
+                        "type": "boolean",
+                        "example": true
+                    },
+                    "website": {
+                        "description": "Honeypot anti-bot: harus dikosongkan",
+                        "type": "string",
+                        "nullable": true
                     }
                 },
                 "type": "object"
@@ -7494,6 +8799,112 @@
                 },
                 "type": "object"
             },
+            "PengaduanStatus": {
+                "description": "Tampilan publik (pelacakan): tanpa data kontak, nama disamarkan",
+                "properties": {
+                    "nomor_tiket": {
+                        "type": "string",
+                        "example": "ADU-20261222-K7Q2MX"
+                    },
+                    "nama": {
+                        "type": "string",
+                        "example": "R******** S******"
+                    },
+                    "kategori": {
+                        "$ref": "#/components/schemas/Option"
+                    },
+                    "judul": {
+                        "type": "string",
+                        "example": "Lampu jalan Dusun II padam"
+                    },
+                    "status": {
+                        "$ref": "#/components/schemas/Option"
+                    },
+                    "tanggapan": {
+                        "type": "string",
+                        "example": "Perbaikan dijadwalkan Kamis.",
+                        "nullable": true
+                    },
+                    "ditanggapi_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "selesai_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "example": "2026-12-22T08:00:00+07:00"
+                    }
+                },
+                "type": "object"
+            },
+            "Pengaduan": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/PengaduanStatus"
+                    },
+                    {
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "format": "uuid"
+                            },
+                            "telepon": {
+                                "type": "string",
+                                "example": "081234567890"
+                            },
+                            "email": {
+                                "type": "string",
+                                "nullable": true
+                            },
+                            "isi": {
+                                "type": "string"
+                            },
+                            "lokasi": {
+                                "type": "string",
+                                "nullable": true
+                            },
+                            "lampiran": {
+                                "properties": {
+                                    "nama": {
+                                        "type": "string",
+                                        "example": "foto-lampu.webp"
+                                    },
+                                    "mime": {
+                                        "type": "string",
+                                        "example": "image/webp"
+                                    },
+                                    "ukuran": {
+                                        "type": "integer",
+                                        "example": 120334
+                                    },
+                                    "url": {
+                                        "description": "Unduh dengan bearer token",
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object",
+                                "nullable": true
+                            },
+                            "catatan_internal": {
+                                "type": "string",
+                                "nullable": true
+                            },
+                            "petugas": {
+                                "type": "string",
+                                "example": "Administrator Desa",
+                                "nullable": true
+                            }
+                        },
+                        "type": "object"
+                    }
+                ]
+            },
             "PerangkatDesa": {
                 "properties": {
                     "id": {
@@ -7530,6 +8941,110 @@
                     }
                 },
                 "type": "object"
+            },
+            "PermohonanInformasiStatus": {
+                "description": "Tampilan publik (pelacakan)",
+                "properties": {
+                    "nomor_registrasi": {
+                        "type": "string",
+                        "example": "PPID-20261222-H3JK9P"
+                    },
+                    "nama": {
+                        "type": "string",
+                        "example": "H***** S******"
+                    },
+                    "rincian_informasi": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "$ref": "#/components/schemas/Option"
+                    },
+                    "batas_waktu": {
+                        "type": "string",
+                        "format": "date",
+                        "example": "2027-01-05"
+                    },
+                    "diperpanjang": {
+                        "type": "boolean"
+                    },
+                    "jawaban": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "alasan_penolakan": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "selesai_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "type": "object"
+            },
+            "PermohonanInformasi": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/PermohonanInformasiStatus"
+                    },
+                    {
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "format": "uuid"
+                            },
+                            "nomor_identitas": {
+                                "description": "Disamarkan",
+                                "type": "string",
+                                "example": "1212********0001"
+                            },
+                            "alamat": {
+                                "type": "string"
+                            },
+                            "pekerjaan": {
+                                "type": "string",
+                                "nullable": true
+                            },
+                            "telepon": {
+                                "type": "string"
+                            },
+                            "email": {
+                                "type": "string",
+                                "nullable": true
+                            },
+                            "tujuan_penggunaan": {
+                                "type": "string"
+                            },
+                            "cara_memperoleh": {
+                                "$ref": "#/components/schemas/Option"
+                            },
+                            "cara_mendapatkan": {
+                                "$ref": "#/components/schemas/Option"
+                            },
+                            "terlambat": {
+                                "type": "boolean"
+                            },
+                            "lampiran": {
+                                "type": "object",
+                                "nullable": true
+                            },
+                            "catatan_internal": {
+                                "type": "string",
+                                "nullable": true
+                            },
+                            "petugas": {
+                                "type": "string",
+                                "nullable": true
+                            }
+                        },
+                        "type": "object"
+                    }
+                ]
             },
             "ProfilDesa": {
                 "properties": {
@@ -8129,7 +9644,8 @@
                     "enum": [
                         "berkala",
                         "serta_merta",
-                        "setiap_saat"
+                        "setiap_saat",
+                        "dasar_hukum"
                     ]
                 },
                 "examples": {
@@ -8217,6 +9733,14 @@
         },
         {
             "name": "Admin - Log"
+        },
+        {
+            "name": "Admin - Layanan Warga",
+            "description": "Pengaduan dan permohonan informasi publik dari warga"
+        },
+        {
+            "name": "Public - Layanan Warga",
+            "description": "Form pengaduan & permohonan informasi tanpa login, dibatasi rate limit"
         }
     ]
 }

@@ -19,3 +19,12 @@ function actingAsRole(RoleName|string $role): User
 
     return $user;
 }
+
+// user cms (guard web); fresh() agar atribut lengkap di strict mode
+function cmsUser(RoleName $role, array $attrs = []): User
+{
+    $user = User::factory()->create($attrs);
+    $user->assignRole($role->value);
+
+    return $user->fresh();
+}

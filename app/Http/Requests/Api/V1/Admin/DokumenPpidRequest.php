@@ -12,7 +12,7 @@ use OpenApi\Attributes as OA;
     required: ['judul', 'jenis'],
     properties: [
         new OA\Property(property: 'judul', type: 'string', maxLength: 255, example: 'Laporan Realisasi APBDes 2026'),
-        new OA\Property(property: 'jenis', type: 'string', enum: ['berkala', 'serta_merta', 'setiap_saat'], example: 'berkala'),
+        new OA\Property(property: 'jenis', type: 'string', enum: ['berkala', 'serta_merta', 'setiap_saat', 'dasar_hukum'], example: 'berkala'),
         new OA\Property(property: 'deskripsi', type: 'string', nullable: true, example: 'Laporan realisasi pelaksanaan APBDes semester I.'),
         new OA\Property(property: 'tahun', type: 'integer', nullable: true, example: 2026),
         new OA\Property(property: 'tanggal_publikasi', description: 'Kosong = hari ini', type: 'string', format: 'date', nullable: true, example: '2026-12-22'),

@@ -9,11 +9,14 @@ use App\Http\Controllers\Api\V1\Admin\DusunController;
 use App\Http\Controllers\Api\V1\Admin\IdmController;
 use App\Http\Controllers\Api\V1\Admin\KegiatanController;
 use App\Http\Controllers\Api\V1\Admin\LogController;
+use App\Http\Controllers\Api\V1\Admin\PengaduanController;
 use App\Http\Controllers\Api\V1\Admin\PerangkatDesaController;
+use App\Http\Controllers\Api\V1\Admin\PermohonanInformasiController;
 use App\Http\Controllers\Api\V1\Admin\ProfilDesaController;
 use App\Http\Controllers\Api\V1\Admin\RoleController;
 use App\Http\Controllers\Api\V1\Admin\UserController;
 use App\Http\Controllers\Api\V1\Auth\AuthController;
+use App\Http\Controllers\Api\V1\Public\LayananController;
 use App\Http\Controllers\Api\V1\Public\PublicController;
 use Illuminate\Support\Facades\Route;
 
@@ -52,6 +55,16 @@ Route::prefix('v1')->group(function () {
         Route::get('statistik-penduduk', 'statistikPenduduk')->name('statistik-penduduk');
     });
 
+    // ===== Layanan warga (form publik) =====
+    Route::prefix('public')->name('public.')->controller(LayananController::class)->group(function () {
+        Route::get('layanan/referensi', 'referensi')->middleware('throttle:public')->name('layanan.referensi');
+        Route::post('pengaduan', 'kirimPengaduan')->middleware('throttle:submission')->name('pengaduan.store');
+        Route::get('pengaduan/lacak', 'lacakPengaduan')->middleware('throttle:lacak')->name('pengaduan.lacak');
+        Route::post('permohonan-informasi', 'ajukanPermohonan')->middleware('throttle:submission')->name('permohonan-informasi.store');
+        Route::get('permohonan-informasi/lacak', 'lacakPermohonan')->middleware('throttle:lacak')->name('permohonan-informasi.lacak');
+        Route::get('permohonan-informasi/{permohonan}/jawaban', 'unduhJawaban')->middleware(['signed', 'throttle:lacak'])->whereUuid('permohonan')->name('permohonan-informasi.lampiran');
+    });
+
     // ===== Admin / CMS: wajib token aktif + permission per aksi =====
     Route::prefix('admin')->name('admin.')->middleware(['auth:sanctum', 'active', 'throttle:admin'])->group(function () {
         Route::get('dashboard', [DashboardController::class, 'index'])->middleware('permission:dashboard.view')->name('dashboard');
@@ -86,6 +99,8 @@ Route::prefix('v1')->group(function () {
         Route::pattern('user', '[0-9a-fA-F-]{36}');
         Route::pattern('errorLog', '[0-9a-fA-F-]{36}');
         Route::pattern('role', '[0-9]+');
+        Route::pattern('pengaduan', '[0-9a-fA-F-]{36}');
+        Route::pattern('permohonan', '[0-9a-fA-F-]{36}');
 
         $crud('perangkat-desa', PerangkatDesaController::class, 'perangkat-desa', 'perangkatDesa', [['put', 'urutan', 'reorder', 'update']]);
         $crud('banner', BannerController::class, 'banner', 'banner', [['put', 'urutan', 'reorder', 'update']]);
@@ -100,6 +115,17 @@ Route::prefix('v1')->group(function () {
         $crud('dusun', DusunController::class, 'dusun', 'dusun');
         $crud('users', UserController::class, 'users', 'user');
         $crud('roles', RoleController::class, 'roles', 'role');
+        // layanan warga: tidak ada store dari admin (masuk lewat form publik)
+        foreach (['pengaduan' => [PengaduanController::class, 'pengaduan'], 'permohonan-informasi' => [PermohonanInformasiController::class, 'permohonan']] as $uri => [$ctrl, $param]) {
+            Route::prefix($uri)->name($uri.'.')->controller($ctrl)->group(function () use ($uri, $param) {
+                Route::get('/', 'index')->middleware("permission:{$uri}.view")->name('index');
+                Route::get("{{$param}}", 'show')->middleware("permission:{$uri}.view")->name('show');
+                Route::get("{{$param}}/lampiran", 'lampiran')->middleware("permission:{$uri}.view")->name('lampiran');
+                Route::put("{{$param}}", 'update')->middleware("permission:{$uri}.update")->name('update');
+                Route::delete("{{$param}}", 'destroy')->middleware("permission:{$uri}.delete")->name('destroy');
+            });
+        }
+
         Route::get('permissions', [RoleController::class, 'permissions'])->middleware('permission:roles.view')->name('permissions.index');
 
         Route::get('activity-logs', [LogController::class, 'activity'])->middleware('permission:activity-log.view')->name('activity-logs.index');

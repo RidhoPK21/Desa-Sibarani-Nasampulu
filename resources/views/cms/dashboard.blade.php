@@ -16,9 +16,11 @@
         ['Kegiatan', $stat['kegiatan'], 'fa-calendar-alt', 'info', 'semua status', 'cms.kegiatan.index', 'kegiatan.view'],
         ['Dokumen PPID', $stat['dokumen'], 'fa-file-alt', 'warning', 'dokumen publik', 'cms.dokumen-ppid.index', 'dokumen-ppid.view'],
         ['Total Penduduk', number_format($penduduk['total_penduduk'], 0, ',', '.'), 'fa-users', 'success', $penduduk['jumlah_kk'].' KK · '.$penduduk['jumlah_dusun'].' dusun', 'cms.dusun.index', 'dusun.view'],
+        ['Pengaduan Baru', $stat['pengaduan_baru'], 'fa-bullhorn', 'danger', $stat['pengaduan_proses'].' sedang diproses', 'cms.pengaduan.index', 'pengaduan.view'],
+        ['Permohonan Informasi', $stat['permohonan_aktif'], 'fa-envelope-open-text', 'secondary', $stat['permohonan_terlambat'].' melewati batas waktu', 'cms.permohonan-informasi.index', 'permohonan-informasi.view'],
     ])
     @foreach ($cards as [$label, $value, $icon, $color, $sub, $route, $perm])
-        <div class="col-sm-6 col-xxl-3">
+        <div class="col-sm-6 col-xxl-4">
             <div class="card h-100">
                 <div class="card-body d-flex align-items-center">
                     <span class="cms-stat-icon bg-{{ $color }}-subtle text-{{ $color }} me-3"><span class="fas {{ $icon }}"></span></span>

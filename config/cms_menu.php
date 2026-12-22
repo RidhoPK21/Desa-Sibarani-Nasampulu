@@ -15,6 +15,10 @@ return [
     ['label' => 'Kegiatan', 'icon' => 'fas fa-calendar-alt', 'route' => 'cms.kegiatan.index', 'permission' => 'kegiatan.view'],
     ['label' => 'Dokumen PPID', 'icon' => 'fas fa-file-alt', 'route' => 'cms.dokumen-ppid.index', 'permission' => 'dokumen-ppid.view'],
 
+    ['heading' => 'Layanan Warga'],
+    ['label' => 'Pengaduan', 'icon' => 'fas fa-bullhorn', 'route' => 'cms.pengaduan.index', 'permission' => 'pengaduan.view', 'badge' => 'pengaduan'],
+    ['label' => 'Permohonan Informasi', 'icon' => 'fas fa-envelope-open-text', 'route' => 'cms.permohonan-informasi.index', 'permission' => 'permohonan-informasi.view', 'badge' => 'permohonan-informasi'],
+
     ['heading' => 'Keuangan & Pembangunan'],
     ['label' => 'APBDes', 'icon' => 'fas fa-wallet', 'route' => 'cms.apbdes.index', 'permission' => 'apbdes.view'],
     ['label' => 'Indeks Desa Membangun', 'icon' => 'fas fa-chart-line', 'route' => 'cms.idm.index', 'permission' => 'idm.view'],

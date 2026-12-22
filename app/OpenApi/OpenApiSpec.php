@@ -32,6 +32,8 @@ use OpenApi\Attributes as OA;
 #[OA\Tag(name: 'Admin - Pengguna')]
 #[OA\Tag(name: 'Admin - Role & Permission')]
 #[OA\Tag(name: 'Admin - Log')]
+#[OA\Tag(name: 'Admin - Layanan Warga', description: 'Pengaduan dan permohonan informasi publik dari warga')]
+#[OA\Tag(name: 'Public - Layanan Warga', description: 'Form pengaduan & permohonan informasi tanpa login, dibatasi rate limit')]
 #[OA\Response(response: 'BadRequest', description: 'Permintaan tidak dapat diproses', content: new OA\JsonContent(allOf: [new OA\Schema(ref: '#/components/schemas/ErrorEnvelope')], example: ['success' => false, 'message' => 'Permintaan tidak dapat diproses.', 'data' => null, 'meta' => null, 'error_id' => null, 'errors' => null]))]
 #[OA\Response(response: 'Unauthorized', description: 'Token tidak ada, salah, atau kedaluwarsa', content: new OA\JsonContent(allOf: [new OA\Schema(ref: '#/components/schemas/ErrorEnvelope')], example: ['success' => false, 'message' => 'Sesi tidak valid atau sudah berakhir. Silakan login kembali.', 'data' => null, 'meta' => null, 'error_id' => null, 'errors' => null]))]
 #[OA\Response(response: 'Forbidden', description: 'Tidak memiliki permission / akun nonaktif', content: new OA\JsonContent(allOf: [new OA\Schema(ref: '#/components/schemas/ErrorEnvelope')], example: ['success' => false, 'message' => 'Anda tidak memiliki akses untuk tindakan ini.', 'data' => null, 'meta' => null, 'error_id' => null, 'errors' => null]))]
@@ -55,7 +57,7 @@ use OpenApi\Attributes as OA;
     new OA\Examples(example: 'selesai', summary: 'Selesai', value: 'selesai'),
     new OA\Examples(example: 'dibatalkan', summary: 'Dibatalkan', value: 'dibatalkan'),
 ])]
-#[OA\Parameter(parameter: 'JenisPpid', name: 'jenis', in: 'query', required: false, schema: new OA\Schema(type: 'string', enum: ['berkala', 'serta_merta', 'setiap_saat']), examples: [
+#[OA\Parameter(parameter: 'JenisPpid', name: 'jenis', in: 'query', required: false, schema: new OA\Schema(type: 'string', enum: ['berkala', 'serta_merta', 'setiap_saat', 'dasar_hukum']), examples: [
     new OA\Examples(example: 'berkala', summary: 'Informasi Berkala', value: 'berkala'),
     new OA\Examples(example: 'serta_merta', summary: 'Informasi Serta Merta', value: 'serta_merta'),
     new OA\Examples(example: 'setiap_saat', summary: 'Informasi Setiap Saat', value: 'setiap_saat'),

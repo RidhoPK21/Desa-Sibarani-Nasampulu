@@ -21,9 +21,9 @@ trait ApiResponse
     }
 
     /** @param class-string<JsonResource> $resource */
-    protected function paginatedResponse(LengthAwarePaginator $paginator, string $resource, string $message = 'Data berhasil diambil'): JsonResponse
+    protected function paginatedResponse(LengthAwarePaginator $paginator, string $resource, string $message = 'Data berhasil diambil', array $extraMeta = []): JsonResponse
     {
-        return response()->json(self::paginatedPayload($paginator, $resource, $message));
+        return response()->json(self::paginatedPayload($paginator, $resource, $message, $extraMeta));
     }
 
     /** @return array<string, mixed> */
@@ -40,7 +40,7 @@ trait ApiResponse
      * @param  class-string<JsonResource>  $resource
      * @return array<string, mixed>
      */
-    public static function paginatedPayload(LengthAwarePaginator $paginator, string $resource, string $message = 'Data berhasil diambil'): array
+    public static function paginatedPayload(LengthAwarePaginator $paginator, string $resource, string $message = 'Data berhasil diambil', array $extraMeta = []): array
     {
         return [
             'success' => true,
@@ -59,7 +59,7 @@ trait ApiResponse
                 'total' => $paginator->total(),
                 'from' => $paginator->firstItem(),
                 'to' => $paginator->lastItem(),
-            ],
+            ] + $extraMeta,
             'error_id' => null,
             'errors' => null,
         ];

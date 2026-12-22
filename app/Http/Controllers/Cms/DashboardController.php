@@ -12,13 +12,19 @@ use App\Models\User;
 use App\Services\Apbdes\ApbdesSummary;
 use App\Services\Dusun\DusunService;
 use App\Services\Kegiatan\KegiatanService;
+use App\Services\Pengaduan\PengaduanService;
+use App\Services\PermohonanInformasi\PermohonanInformasiService;
+use App\Support\Layanan;
 use Illuminate\View\View;
 use Spatie\Activitylog\Models\Activity;
 
 class DashboardController extends Controller
 {
-    public function index(DusunService $dusun, KegiatanService $kegiatan): View
+    public function index(DusunService $dusun, KegiatanService $kegiatan, PengaduanService $pengaduanService, PermohonanInformasiService $permohonanService): View
     {
+        $pengaduan = $pengaduanService->ringkasan();
+        $permohonan = $permohonanService->ringkasan();
+        $antrean = Layanan::antrean(fresh: true);
         $berita = Berita::query()->selectRaw('SUM(CASE WHEN is_published = 1 THEN 1 ELSE 0 END) as tayang, SUM(CASE WHEN is_published = 0 THEN 1 ELSE 0 END) as draft')->first();
         $apbdes = Apbdes::query()->aktif()->with('items')->orderByDesc('tahun')->first();
 
@@ -29,6 +35,10 @@ class DashboardController extends Controller
                 'kegiatan' => Kegiatan::query()->count(),
                 'dokumen' => DokumenPpid::query()->count(),
                 'pengguna' => User::query()->active()->count(),
+                'pengaduan_baru' => $antrean['pengaduan'],
+                'pengaduan_proses' => $pengaduan['diproses'],
+                'permohonan_aktif' => $antrean['permohonan-informasi'],
+                'permohonan_terlambat' => $permohonan['terlambat'],
             ],
             'penduduk' => $dusun->aggregate(),
             'apbdes' => $apbdes,

@@ -10,6 +10,7 @@ enum JenisDokumenPpid: string
     case Berkala = 'berkala';
     case SertaMerta = 'serta_merta';
     case SetiapSaat = 'setiap_saat';
+    case DasarHukum = 'dasar_hukum';
 
     public function label(): string
     {
@@ -17,6 +18,7 @@ enum JenisDokumenPpid: string
             self::Berkala => 'Informasi Berkala',
             self::SertaMerta => 'Informasi Serta Merta',
             self::SetiapSaat => 'Informasi Setiap Saat',
+            self::DasarHukum => 'Dasar Hukum PPID',
         };
     }
 }

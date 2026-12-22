@@ -11,7 +11,9 @@ use App\Http\Controllers\Cms\DusunController;
 use App\Http\Controllers\Cms\IdmController;
 use App\Http\Controllers\Cms\KegiatanController;
 use App\Http\Controllers\Cms\LogController;
+use App\Http\Controllers\Cms\PengaduanController;
 use App\Http\Controllers\Cms\PerangkatDesaController;
+use App\Http\Controllers\Cms\PermohonanInformasiController;
 use App\Http\Controllers\Cms\ProfilDesaController;
 use App\Http\Controllers\Cms\RoleController;
 use App\Http\Controllers\Cms\UserController;
@@ -62,6 +64,15 @@ Route::prefix('cms')->name('cms.')->middleware(['auth:web', 'auth.session', 'cms
         ['post', '{apbdes}/perubahan', 'revise', 'create'],
         ['patch', '{apbdes}/aktifkan', 'activate', 'update'],
     ]);
+    // layanan warga: data masuk dari form publik, cms hanya menindaklanjuti
+    foreach (['pengaduan' => [PengaduanController::class, 'pengaduan'], 'permohonan-informasi' => [PermohonanInformasiController::class, 'permohonan']] as $uri => [$ctrl, $param]) {
+        Route::get($uri, [$ctrl, 'index'])->middleware("permission:{$uri}.view")->name("{$uri}.index");
+        Route::get("{$uri}/{{$param}}", [$ctrl, 'show'])->middleware("permission:{$uri}.view")->whereUuid($param)->name("{$uri}.show");
+        Route::get("{$uri}/{{$param}}/lampiran", [$ctrl, 'lampiran'])->middleware("permission:{$uri}.view")->whereUuid($param)->name("{$uri}.lampiran");
+        Route::put("{$uri}/{{$param}}", [$ctrl, 'update'])->middleware("permission:{$uri}.update")->whereUuid($param)->name("{$uri}.update");
+        Route::delete("{$uri}/{{$param}}", [$ctrl, 'destroy'])->middleware("permission:{$uri}.delete")->whereUuid($param)->name("{$uri}.destroy");
+    }
+
     $crud('idm', IdmController::class, 'idm', 'idm');
     $crud('dusun', DusunController::class, 'dusun', 'dusun');
     $crud('users', UserController::class, 'users', 'user');

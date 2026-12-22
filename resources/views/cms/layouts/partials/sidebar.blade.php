@@ -33,7 +33,7 @@
                     @php($prefix = preg_replace('/\.(index|edit|dashboard)$/', '', $menu['route']))
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs($menu['route'] === 'cms.dashboard' ? 'cms.dashboard' : $prefix.'.*') ? 'active' : '' }}" href="{{ route($menu['route']) }}">
-                            <div class="d-flex align-items-center"><span class="nav-link-icon"><span class="{{ $menu['icon'] }}"></span></span><span class="nav-link-text ps-1">{{ $menu['label'] }}</span></div>
+                            <div class="d-flex align-items-center"><span class="nav-link-icon"><span class="{{ $menu['icon'] }}"></span></span><span class="nav-link-text ps-1">{{ $menu['label'] }}</span>@if (!empty($menu['badge']) && ($jumlah = \App\Support\Layanan::antrean()[$menu['badge']] ?? 0))<span class="badge rounded-pill ms-2 badge-subtle-danger">{{ $jumlah }}</span>@endif</div>
                         </a>
                     </li>
                 @endforeach

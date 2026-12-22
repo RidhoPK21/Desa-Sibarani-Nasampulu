@@ -55,6 +55,14 @@ class AppServiceProvider extends ServiceProvider
             Limit::perMinute(20)->by('login-ip:'.$request->ip())->response($tooMany),
         ]);
 
+        // form warga tanpa login: cegah spam/banjir kiriman
+        RateLimiter::for('submission', fn (Request $request) => [
+            Limit::perHour(5)->by('submit-h:'.$request->ip())->response($tooMany),
+            Limit::perDay(20)->by('submit-d:'.$request->ip())->response($tooMany),
+        ]);
+        // pelacakan status: cegah tebak-tebakan nomor tiket
+        RateLimiter::for('lacak', fn (Request $request) => Limit::perMinute(10)->by('lacak:'.$request->ip())->response($tooMany));
+
         RateLimiter::for('public', fn (Request $request) => Limit::perMinute(120)->by('public:'.$request->ip())->response($tooMany));
 
         RateLimiter::for('admin', fn (Request $request) => Limit::perMinute(180)
