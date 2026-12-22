@@ -29,13 +29,17 @@ class DusunService
     }
 
     /** @param array<string, mixed> $data */
-    public function update(Dusun $dusun, array $data): Dusun
+    // replaceAll: statistik yang dikirim menggantikan seluruh statistik dusun (form cms), bukan per kategori (api)
+    public function update(Dusun $dusun, array $data, bool $replaceAll = false): Dusun
     {
-        return DB::transaction(function () use ($dusun, $data) {
+        return DB::transaction(function () use ($dusun, $data, $replaceAll) {
             $dusun->fill($this->clean($data));
             // header selalu disimpan agar perubahan statistik saja tetap memicu audit & invalidasi cache
             $dusun->updated_at = now();
             $dusun->save();
+            if ($replaceAll) {
+                $dusun->statistik()->delete();
+            }
             if (array_key_exists('statistik', $data)) {
                 $this->syncStatistik($dusun, $data['statistik']);
             }

@@ -45,11 +45,9 @@ class AppServiceProvider extends ServiceProvider
 
     private function configureRateLimiting(): void
     {
-        $tooMany = fn (Request $request, array $headers) => response()->json(
-            ApiResponse::errorPayload('Terlalu banyak permintaan. Silakan coba lagi nanti.'),
-            Response::HTTP_TOO_MANY_REQUESTS,
-            $headers
-        );
+        $tooMany = fn (Request $request, array $headers) => $request->is('api/*') || $request->expectsJson()
+            ? response()->json(ApiResponse::errorPayload('Terlalu banyak permintaan. Silakan coba lagi nanti.'), Response::HTTP_TOO_MANY_REQUESTS, $headers)
+            : back()->withInput($request->only('login'))->withErrors(['login' => 'Terlalu banyak percobaan. Coba lagi dalam '.($headers['Retry-After'] ?? 60).' detik.']);
 
         // brute force login dibatasi per kombinasi akun+ip dan per ip
         RateLimiter::for('login', fn (Request $request) => [

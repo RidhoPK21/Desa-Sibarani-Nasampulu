@@ -1,0 +1,39 @@
+/* kustomisasi cms desa di atas tema falcon, hanya untuk hal yang tidak disediakan class falcon */
+
+/* tema lokal falcon v3.16 belum punya skala fs-9/fs-10/fs-11 */
+.fs-9 { font-size: 1rem !important; }
+.fs-10 { font-size: .8333333333rem !important; }
+.fs-11 { font-size: .6944444444rem !important; }
+
+/* identitas desa: hijau danau toba */
+:root, [data-bs-theme=light] { --cms-accent: #1f8a70; }
+.cms-brand-mark { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: .5rem; background: linear-gradient(135deg, #1f8a70, #2c7be5); color: #fff; font-size: .95rem; flex-shrink: 0; }
+.cms-brand-text { font-weight: 700; line-height: 1.05; color: var(--falcon-gray-900); font-size: .95rem; }
+.cms-brand-text small { font-weight: 500; font-size: .7rem; color: var(--falcon-gray-600); }
+.navbar-vertical-collapsed .cms-brand-text { display: none; }
+
+/* tabel cms */
+.cms-table th { font-size: .75rem; text-transform: uppercase; letter-spacing: .02em; color: var(--falcon-gray-700); white-space: nowrap; }
+.cms-table td { font-size: .8333rem; vertical-align: middle; }
+.cms-table .cms-col-aksi { width: 1%; white-space: nowrap; text-align: end; }
+.cms-thumb { width: 64px; height: 44px; object-fit: cover; border-radius: .25rem; background: var(--falcon-gray-200); }
+.cms-thumb-round { width: 40px; height: 40px; object-fit: cover; border-radius: 50%; background: var(--falcon-gray-200); }
+.cms-empty { padding: 3rem 1rem; text-align: center; color: var(--falcon-gray-500); }
+.cms-empty .fas { font-size: 2rem; margin-bottom: .75rem; display: block; }
+
+/* form */
+.cms-form .form-label { font-weight: 600; font-size: .8125rem; }
+.cms-form .form-text { font-size: .75rem; }
+.cms-image-preview { max-height: 160px; max-width: 100%; border-radius: .375rem; border: 1px solid var(--falcon-border-color); object-fit: contain; background: var(--falcon-gray-100); }
+.cms-required::after { content: ' *'; color: var(--falcon-danger); }
+.cms-sticky-actions { position: sticky; bottom: 0; z-index: 5; background: var(--falcon-card-bg, #fff); border-top: 1px solid var(--falcon-border-color); }
+.cms-repeater-row td { vertical-align: top; }
+.cms-drag-handle { cursor: grab; color: var(--falcon-gray-500); }
+.cms-sortable-ghost { opacity: .4; }
+
+/* select2 mengikuti tinggi input falcon */
+.select2-container--bootstrap-5 .select2-selection { min-height: calc(1.5em + .625rem + 2px); font-size: .8333rem; }
+
+/* kartu statistik dashboard */
+.cms-stat-icon { width: 2.5rem; height: 2.5rem; border-radius: .5rem; display: inline-flex; align-items: center; justify-content: center; }
+.cms-progress { height: .5rem; }

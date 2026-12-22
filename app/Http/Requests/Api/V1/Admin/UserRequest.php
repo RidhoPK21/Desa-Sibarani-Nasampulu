@@ -35,7 +35,7 @@ class UserRequest extends ApiRequest
                 ? ['required', 'string', 'min:3', 'max:50', 'regex:/^[a-z0-9._-]+$/', Rule::unique('users', 'username')]
                 : ['prohibited'],
             'email' => [$creating ? 'required' : 'sometimes', 'email:rfc', 'max:255', Rule::unique('users', 'email')->ignore($userId)],
-            'password' => [$creating ? 'required' : 'sometimes', 'string', 'confirmed', Password::defaults()],
+            'password' => [$creating ? 'required' : 'nullable', 'string', 'confirmed', Password::defaults()],
             'roles' => [$creating ? 'required' : 'sometimes', 'array', 'min:1', 'max:5'],
             'roles.*' => ['string', 'distinct', Rule::exists('roles', 'name')->where('guard_name', 'web')],
             'is_active' => ['sometimes', 'boolean'],

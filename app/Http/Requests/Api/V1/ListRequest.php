@@ -5,6 +5,13 @@ namespace App\Http\Requests\Api\V1;
 // query listing standar (page, per_page, search); batas per_page lebih kecil untuk endpoint publik
 class ListRequest extends ApiRequest
 {
+    // filter kosong (?jenis=) dari form pencarian dianggap tidak dikirim
+    protected function prepareForValidation(): void
+    {
+        $this->replace(array_filter($this->query->all(), fn ($v) => $v !== null && $v !== ''));
+        parent::prepareForValidation();
+    }
+
     public function rules(): array
     {
         return array_merge([

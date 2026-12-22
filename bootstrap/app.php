@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsureCmsUserIsActive;
 use App\Http\Middleware\EnsureSwaggerEnabled;
 use App\Http\Middleware\EnsureUserIsActive;
 use App\Http\Middleware\ForceJsonResponse;
@@ -36,10 +37,13 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->trustProxies(at: env('TRUSTED_PROXIES') ? explode(',', env('TRUSTED_PROXIES')) : null);
 
         $middleware->append(SecurityHeaders::class);
+        $middleware->redirectGuestsTo(fn () => route('login'));
+        $middleware->redirectUsersTo(fn () => route('cms.dashboard'));
         $middleware->prependToGroup('api', ForceJsonResponse::class);
 
         $middleware->alias([
             'active' => EnsureUserIsActive::class,
+            'cms.active' => EnsureCmsUserIsActive::class,
             'swagger.enabled' => EnsureSwaggerEnabled::class,
             'role' => RoleMiddleware::class,
             'permission' => PermissionMiddleware::class,
@@ -47,12 +51,29 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
 
         // cek permission sebelum route model binding agar user tanpa akses tidak bisa menebak id yang ada (403 bukan 404)
-        foreach ([EnsureUserIsActive::class, PermissionMiddleware::class] as $mw) {
+        foreach ([EnsureUserIsActive::class, EnsureCmsUserIsActive::class, PermissionMiddleware::class] as $mw) {
             $middleware->prependToPriorityList(SubstituteBindings::class, $mw);
         }
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->dontReport([PermissionDenied::class]);
+
+        // cms: penolakan akses/konflik dari service ditampilkan sebagai notifikasi, bukan halaman error
+        $exceptions->render(function (Throwable $e, Request $request) {
+            if (! $request->is('cms', 'cms/*')) {
+                return null;
+            }
+            $denied = $e instanceof AuthorizationException || $e instanceof PermissionDenied;
+            if (! $denied && ! ($e instanceof HttpExceptionInterface && in_array($e->getStatusCode(), [403, 409], true))) {
+                return null;
+            }
+            $message = $denied || $e->getMessage() === '' ? 'Anda tidak memiliki akses untuk tindakan ini.' : $e->getMessage();
+            if ($request->isMethod('GET')) {
+                return $request->is('cms') ? null : redirect()->route('cms.dashboard')->with('error', $message);
+            }
+
+            return back()->withInput()->with('error', $message);
+        });
 
         // semua error di /api dibungkus format ApiResponse; pesan asli exception tidak pernah dikirim ke klien
         $exceptions->render(function (Throwable $e, Request $request) {

@@ -20,6 +20,12 @@ Super admin dari `SUPERADMIN_USERNAME` / `SUPERADMIN_EMAIL` / `SUPERADMIN_PASSWO
 
 Scheduler (`php artisan schedule:work` atau cron `schedule:run`) membersihkan token kedaluwarsa, activity log lama, dan error log > 90 hari.
 
+## CMS (Blade, template Falcon)
+
+- Buka `http://cms-desasibarani.test` → login → `/cms`.
+- Login sesi (cookie) dengan CSRF; hak akses memakai permission Spatie yang sama dengan API, menu sidebar menyesuaikan role.
+- Data contoh untuk development: `php artisan db:seed --class=DemoDataSeeder` (menolak jalan di production). Membuat akun `admin` (super-admin), `sekdes` (admin), `operator` (operator), semuanya berpassword `password`, plus profil desa, perangkat, banner, berita, kegiatan, dokumen PPID, APBDes 2025–2026, IDM, dan dusun. Ganti password ini sebelum server dipakai orang lain.
+
 ## API
 
 - Dokumentasi Swagger: `/api/documentation` (aktif jika `SWAGGER_ENABLED=true`; matikan di production).

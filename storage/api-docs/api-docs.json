@@ -7,7 +7,7 @@
     },
     "servers": [
         {
-            "url": "http://desa-sibarani-nasampulu.test",
+            "url": "http://cms-desasibarani.test",
             "description": "Server aktif"
         }
     ],

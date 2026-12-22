@@ -2,21 +2,15 @@
 
 namespace App\Http\Controllers\Api\V1\Admin;
 
-use App\Enums\RoleName;
 use App\Http\Controllers\Api\V1\ApiController;
 use App\Http\Requests\Api\V1\Admin\RoleRequest;
-use App\Models\Permission;
 use App\Models\Role;
-use App\Models\User;
 use App\OpenApi\Attributes\ErrorResponse;
 use App\OpenApi\Attributes\RequestForm;
 use App\OpenApi\Attributes\SuccessResponse;
-use App\Support\PermissionRegistry;
+use App\Services\Role\RoleService;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\DB;
 use OpenApi\Attributes as OA;
-use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
-use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 
 #[OA\Schema(
     schema: 'Role',
@@ -39,15 +33,15 @@ use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 )]
 class RoleController extends ApiController
 {
+    public function __construct(private readonly RoleService $service) {}
+
     #[OA\Get(path: '/api/v1/admin/roles', summary: 'Daftar role beserta permission', description: 'Permission: roles.view', security: [['bearerAuth' => []]], tags: ['Admin - Role & Permission'])]
     #[SuccessResponse(schema: 'Role', list: true)]
     #[ErrorResponse(401)]
     #[ErrorResponse(403)]
     public function index(): JsonResponse
     {
-        $roles = Role::query()->with('permissions:id,name')->withCount('users')->orderBy('id')->get();
-
-        return $this->successResponse($roles->map(fn (Role $r) => $this->format($r)));
+        return $this->successResponse($this->service->list()->map(fn (Role $r) => $this->format($r)));
     }
 
     #[OA\Get(path: '/api/v1/admin/permissions', summary: 'Daftar permission dikelompokkan per modul', description: 'Permission: roles.view', security: [['bearerAuth' => []]], tags: ['Admin - Role & Permission'])]
@@ -56,15 +50,7 @@ class RoleController extends ApiController
     #[ErrorResponse(403)]
     public function permissions(): JsonResponse
     {
-        $grouped = Permission::query()->orderBy('id')->get(['name', 'group', 'description'])->groupBy('group');
-
-        $data = collect(PermissionRegistry::MODULES)->map(fn ($def, $group) => [
-            'group' => $group,
-            'label' => $def[0],
-            'permissions' => ($grouped[$group] ?? collect())->map(fn ($p) => ['name' => $p->name, 'description' => $p->description])->values(),
-        ])->values();
-
-        return $this->successResponse($data);
+        return $this->successResponse($this->service->permissionGroups());
     }
 
     #[OA\Post(path: '/api/v1/admin/roles', summary: 'Buat role kustom', description: 'Permission: roles.create', security: [['bearerAuth' => []]], tags: ['Admin - Role & Permission'])]
@@ -75,13 +61,7 @@ class RoleController extends ApiController
     #[ErrorResponse(422)]
     public function store(RoleRequest $request): JsonResponse
     {
-        $this->guardGrantable($request->user(), $request->validated('permissions'));
-        $role = DB::transaction(function () use ($request) {
-            $role = Role::create(['name' => $request->validated('name'), 'guard_name' => 'web', 'description' => cleanText($request->validated('description'))]);
-            $role->syncPermissions($request->validated('permissions'));
-
-            return $role;
-        });
+        $role = $this->service->create($request->validated(), $request->user());
 
         return $this->createdResponse($this->format($role->load('permissions:id,name')->loadCount('users')), 'Role berhasil dibuat');
     }
@@ -107,23 +87,7 @@ class RoleController extends ApiController
     #[ErrorResponse(422)]
     public function update(RoleRequest $request, Role $role): JsonResponse
     {
-        if ($role->name === RoleName::SuperAdmin->value) {
-            throw new AccessDeniedHttpException('Role Super Admin tidak dapat diubah.');
-        }
-        $data = $request->validated();
-        $this->guardGrantable($request->user(), $data['permissions'] ?? []);
-        if ($this->isSystem($role) && isset($data['name']) && $data['name'] !== $role->name) {
-            throw new ConflictHttpException('Nama role bawaan tidak dapat diganti.');
-        }
-
-        DB::transaction(function () use ($role, $data) {
-            $role->fill(array_intersect_key($data, array_flip(['name', 'description'])));
-            $role->save();
-            if (isset($data['permissions'])) {
-                $role->syncPermissions($data['permissions']);
-            }
-        });
-        activity('roles')->performedOn($role)->causedBy($request->user())->withProperties($data)->event('updated')->log('Role diperbarui');
+        $role = $this->service->update($role, $request->validated(), $request->user());
 
         return $this->successResponse($this->format($role->load('permissions:id,name')->loadCount('users')), 'Role berhasil diperbarui');
     }
@@ -137,33 +101,9 @@ class RoleController extends ApiController
     #[ErrorResponse(409)]
     public function destroy(Role $role): JsonResponse
     {
-        if ($this->isSystem($role)) {
-            throw new ConflictHttpException('Role bawaan tidak dapat dihapus.');
-        }
-        if ($role->users()->exists()) {
-            throw new ConflictHttpException('Role masih dipakai oleh pengguna. Pindahkan pengguna ke role lain terlebih dahulu.');
-        }
-        $role->delete();
+        $this->service->delete($role);
 
         return $this->successResponse(null, 'Role berhasil dihapus');
-    }
-
-    // non-super-admin hanya boleh memberikan permission yang ia miliki sendiri (cegah eskalasi lewat role)
-    /** @param list<string> $permissions */
-    private function guardGrantable(User $actor, array $permissions): void
-    {
-        if ($actor->isSuperAdmin()) {
-            return;
-        }
-        $missing = array_diff($permissions, $actor->getAllPermissions()->pluck('name')->all());
-        if ($missing !== []) {
-            throw new AccessDeniedHttpException('Anda tidak dapat memberikan permission yang tidak Anda miliki.');
-        }
-    }
-
-    private function isSystem(Role $role): bool
-    {
-        return in_array($role->name, RoleName::values(), true);
     }
 
     /** @return array<string, mixed> */
@@ -173,9 +113,9 @@ class RoleController extends ApiController
             'id' => $role->id,
             'name' => $role->name,
             'description' => $role->description,
-            'is_system' => $this->isSystem($role),
+            'is_system' => $this->service->isSystem($role),
             'users_count' => $role->users_count ?? 0,
-            'permissions' => $role->name === RoleName::SuperAdmin->value ? PermissionRegistry::names() : $role->permissions->pluck('name')->values(),
+            'permissions' => $this->service->permissionNames($role),
         ];
     }
 }

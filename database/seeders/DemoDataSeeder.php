@@ -1,0 +1,159 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Enums\RoleName;
+use App\Models\Apbdes;
+use App\Models\Banner;
+use App\Models\Berita;
+use App\Models\DokumenPpid;
+use App\Models\Dusun;
+use App\Models\Idm;
+use App\Models\Kegiatan;
+use App\Models\PerangkatDesa;
+use App\Models\ProfilDesa;
+use App\Models\User;
+use App\Services\Apbdes\ApbdesService;
+use App\Services\Dusun\DusunService;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
+
+// data contoh untuk development; jangan dijalankan di production
+class DemoDataSeeder extends Seeder
+{
+    public function run(ApbdesService $apbdes, DusunService $dusun): void
+    {
+        if (app()->isProduction()) {
+            $this->command?->error('DemoDataSeeder tidak boleh dijalankan di production.');
+
+            return;
+        }
+
+        $admin = User::query()->firstOrNew(['username' => 'admin']);
+        $admin->fill(['name' => 'Administrator Desa', 'email' => 'admin@sibarani-nasampulu.desa.id', 'password' => 'password']);
+        $admin->forceFill(['is_active' => true])->save();
+        $admin->syncRoles([RoleName::SuperAdmin->value]);
+
+        foreach ([['operator', 'Operator Desa', RoleName::Operator], ['sekdes', 'Sekretaris Desa', RoleName::Admin]] as [$username, $name, $role]) {
+            $user = User::query()->firstOrNew(['username' => $username]);
+            $user->fill(['name' => $name, 'email' => "{$username}@sibarani-nasampulu.desa.id", 'password' => 'password']);
+            $user->forceFill(['is_active' => true])->save();
+            $user->syncRoles([$role->value]);
+        }
+
+        ProfilDesa::current()->forceFill([
+            'nama_desa' => 'Sibarani Nasampulu', 'kode_desa' => '12.12.04.2010', 'kecamatan' => 'Laguboti',
+            'kabupaten' => 'Toba', 'provinsi' => 'Sumatera Utara', 'kode_pos' => '22381',
+            'alamat_kantor' => 'Jl. Sisingamangaraja No. 1, Sibarani Nasampulu', 'telepon' => '0632 331234',
+            'email' => 'kantor@sibarani-nasampulu.desa.id', 'luas_wilayah' => 4.75,
+            'batas_utara' => 'Desa Pardinggaran', 'batas_selatan' => 'Desa Ompu Raja Hutapea',
+            'batas_timur' => 'Desa Sitoluama', 'batas_barat' => 'Danau Toba',
+            'latitude' => 2.3725, 'longitude' => 99.1468,
+            'sejarah' => '<p>Desa Sibarani Nasampulu berdiri sejak masa marga Sibarani membuka perkampungan di tepi Danau Toba. Nama Nasampulu berarti "yang kesepuluh", merujuk pada keturunan ke-10 pendiri huta.</p>',
+            'visi' => 'Terwujudnya Desa Sibarani Nasampulu yang maju, mandiri, dan berbudaya berlandaskan Dalihan Na Tolu.',
+            'misi' => '<ol><li>Meningkatkan pelayanan publik yang transparan.</li><li>Mengembangkan pertanian dan pariwisata danau.</li><li>Melestarikan adat dan budaya Batak Toba.</li></ol>',
+            'nama_kepala_desa' => 'Jonggi Sibarani',
+            'kata_sambutan' => '<p>Horas! Selamat datang di website resmi Desa Sibarani Nasampulu. Website ini kami hadirkan sebagai sarana informasi dan keterbukaan bagi seluruh warga.</p>',
+            'media_sosial' => ['facebook' => 'https://facebook.com/desasibarani', 'instagram' => 'https://instagram.com/desasibarani'],
+            'updated_by' => $admin->id,
+        ])->save();
+
+        if (PerangkatDesa::query()->doesntExist()) {
+            $perangkat = [
+                ['Jonggi Sibarani', 'Kepala Desa'], ['Rosmawati Sitorus', 'Sekretaris Desa'], ['Hotman Siahaan', 'Kaur Keuangan'],
+                ['Lamhot Hutapea', 'Kaur Perencanaan'], ['Dewi Simanjuntak', 'Kasi Pemerintahan'], ['Parlin Sibarani', 'Kasi Kesejahteraan'],
+            ];
+            foreach ($perangkat as $i => [$nama, $jabatan]) {
+                PerangkatDesa::create(['nama' => $nama, 'jabatan' => $jabatan, 'urutan' => $i + 1, 'is_active' => true]);
+            }
+        }
+
+        if (Banner::query()->doesntExist()) {
+            foreach (['Selamat Datang di Desa Sibarani Nasampulu', 'Pesona Tepi Danau Toba', 'Transparansi APBDes 2026'] as $i => $judul) {
+                Banner::create(['judul' => $judul, 'deskripsi' => 'Banner contoh '.($i + 1), 'gambar' => 'contoh/banner-'.($i + 1).'.webp', 'tautan' => '/', 'urutan' => $i + 1, 'is_active' => $i < 2]);
+            }
+        }
+
+        if (Berita::query()->doesntExist()) {
+            $judul = [
+                'Gotong Royong Membersihkan Pantai Danau Toba', 'Penyaluran BLT Dana Desa Tahap I 2026', 'Musyawarah Desa Penetapan RKPDes 2027',
+                'Pelatihan Tenun Ulos bagi Ibu PKK', 'Posyandu Balita Bulan Desember', 'Perbaikan Jalan Usaha Tani Dusun III',
+                'Festival Budaya Huta Sibarani', 'Vaksinasi Ternak Gratis', 'Lomba Kebersihan Antar Dusun', 'Sosialisasi Pencegahan Stunting',
+                'Peresmian Balai Desa Baru', 'Panen Raya Padi Sawah',
+            ];
+            foreach ($judul as $i => $j) {
+                $b = new Berita(['judul' => $j, 'slug' => Str::slug($j), 'ringkasan' => "Ringkasan berita: {$j}.", 'konten' => "<p>{$j}. Kegiatan ini diikuti oleh warga desa dengan antusias.</p><p>Pemerintah desa mengucapkan terima kasih atas partisipasi seluruh masyarakat.</p>"]);
+                $published = $i % 4 !== 3;
+                $b->forceFill(['is_published' => $published, 'published_at' => $published ? now()->subDays($i * 3) : null, 'author_id' => $admin->id])->save();
+            }
+        }
+
+        if (Kegiatan::query()->doesntExist()) {
+            $kegiatan = [
+                ['program_kerja', 'Pembangunan Drainase Dusun I', -30, -5], ['program_kerja', 'Pengadaan Bibit Kopi Arabika', -3, 20],
+                ['kegiatan_kerja', 'Rapat Koordinasi Perangkat Desa', 2, null], ['kegiatan_kerja', 'Pesta Bona Taon', 14, 15],
+                ['program_kerja', 'Pelatihan Digital UMKM', 30, 32], ['bantuan_sosial', 'Penyaluran Bantuan Sembako', -60, -60],
+            ];
+            foreach ($kegiatan as $i => [$jenis, $judul, $mulai, $selesai]) {
+                $k = new Kegiatan(['jenis' => $jenis, 'judul' => $judul, 'slug' => Str::slug($judul), 'deskripsi' => "<p>{$judul} dilaksanakan oleh pemerintah desa bersama warga.</p>", 'lokasi' => 'Balai Desa Sibarani Nasampulu', 'tanggal_mulai' => now()->addDays($mulai)->toDateString(), 'tanggal_selesai' => $selesai === null ? null : now()->addDays($selesai)->toDateString(), 'dibatalkan' => false, 'is_published' => true]);
+                $k->forceFill(['author_id' => $admin->id])->save();
+            }
+        }
+
+        if (DokumenPpid::query()->doesntExist()) {
+            $dok = [
+                ['Laporan Realisasi APBDes 2025', 'berkala'], ['Peraturan Desa tentang APBDes 2026', 'berkala'],
+                ['Pengumuman Penerima BLT Dana Desa', 'serta_merta'], ['Daftar Inventaris Aset Desa', 'setiap_saat'], ['SOP Pelayanan Administrasi', 'setiap_saat'],
+            ];
+            foreach ($dok as $i => [$judul, $jenis]) {
+                $d = new DokumenPpid(['judul' => $judul, 'jenis' => $jenis, 'deskripsi' => "Dokumen {$judul}.", 'tahun' => 2026, 'tanggal_publikasi' => now()->subDays($i * 10)->toDateString(), 'is_published' => true]);
+                $d->forceFill(['file_path' => 'contoh/dokumen-'.($i + 1).'.pdf', 'file_name' => Str::slug($judul).'.pdf', 'file_mime' => 'application/pdf', 'file_size' => 120000 + $i * 5000, 'author_id' => $admin->id])->save();
+            }
+        }
+
+        if (Apbdes::query()->doesntExist()) {
+            $items = fn (float $f) => [
+                ['jenis' => 'pendapatan', 'uraian' => 'Dana Desa', 'anggaran' => round(980000000 * $f), 'realisasi' => round(600000000 * $f)],
+                ['jenis' => 'pendapatan', 'uraian' => 'Alokasi Dana Desa', 'anggaran' => round(310000000 * $f), 'realisasi' => round(200000000 * $f)],
+                ['jenis' => 'pendapatan', 'uraian' => 'Pendapatan Asli Desa', 'anggaran' => round(25000000 * $f), 'realisasi' => round(12000000 * $f)],
+                ['jenis' => 'belanja', 'bidang' => 'penyelenggaraan_pemerintahan', 'uraian' => 'Penghasilan tetap dan tunjangan', 'anggaran' => round(420000000 * $f), 'realisasi' => round(300000000 * $f)],
+                ['jenis' => 'belanja', 'bidang' => 'pelaksanaan_pembangunan', 'uraian' => 'Pembangunan jalan usaha tani', 'anggaran' => round(510000000 * $f), 'realisasi' => round(250000000 * $f)],
+                ['jenis' => 'belanja', 'bidang' => 'pembinaan_kemasyarakatan', 'uraian' => 'Kegiatan PKK dan karang taruna', 'anggaran' => round(90000000 * $f), 'realisasi' => round(40000000 * $f)],
+                ['jenis' => 'belanja', 'bidang' => 'pemberdayaan_masyarakat', 'uraian' => 'Pelatihan pertanian', 'anggaran' => round(120000000 * $f), 'realisasi' => round(60000000 * $f)],
+                ['jenis' => 'belanja', 'bidang' => 'penanggulangan_bencana', 'uraian' => 'BLT Dana Desa', 'anggaran' => round(180000000 * $f), 'realisasi' => round(180000000 * $f)],
+                ['jenis' => 'pembiayaan_penerimaan', 'uraian' => 'SiLPA tahun sebelumnya', 'anggaran' => round(15000000 * $f)],
+            ];
+            $apbdes->create(['tahun' => 2025, 'keterangan' => 'APBDes 2025', 'items' => $items(0.95)], $admin);
+            $awal = $apbdes->create(['tahun' => 2026, 'keterangan' => 'APBDes awal 2026', 'items' => $items(1)], $admin);
+            $apbdes->revise($awal, ['keterangan' => 'Penyesuaian Dana Desa', 'items' => $items(1.04)], $admin);
+        }
+
+        if (Idm::query()->doesntExist()) {
+            foreach ([[2022, .61, .55, .58], [2023, .66, .58, .60], [2024, .70, .62, .63], [2025, .74, .66, .67], [2026, .78, .70, .71]] as [$tahun, $iks, $ike, $ikl]) {
+                Idm::create(['tahun' => $tahun, 'skor_iks' => $iks, 'skor_ike' => $ike, 'skor_ikl' => $ikl]);
+            }
+        }
+
+        if (Dusun::query()->doesntExist()) {
+            $data = [['D01', 'Dusun I Lumban Sibarani', 'Marolop Sibarani', 92, 168, 175], ['D02', 'Dusun II Lumban Tonga', 'Bernat Sitorus', 81, 150, 158], ['D03', 'Dusun III Huta Nagodang', 'Rinto Siahaan', 74, 131, 140], ['D04', 'Dusun IV Tepi Danau', 'Lasma Hutapea', 68, 120, 126]];
+            foreach ($data as $i => [$kode, $nama, $kadus, $kk, $l, $p]) {
+                $f = ($l + $p) / 100;
+                $dusun->create([
+                    'kode' => $kode, 'nama' => $nama, 'kepala_dusun' => $kadus, 'jumlah_kk' => $kk, 'penduduk_laki' => $l, 'penduduk_perempuan' => $p, 'urutan' => $i + 1,
+                    'statistik' => [
+                        ['kategori' => 'agama', 'label' => 'Kristen Protestan', 'jumlah' => (int) round(80 * $f)],
+                        ['kategori' => 'agama', 'label' => 'Katolik', 'jumlah' => (int) round(17 * $f)],
+                        ['kategori' => 'agama', 'label' => 'Islam', 'jumlah' => (int) round(3 * $f)],
+                        ['kategori' => 'pekerjaan', 'label' => 'Petani', 'jumlah' => (int) round(45 * $f)],
+                        ['kategori' => 'pekerjaan', 'label' => 'Nelayan', 'jumlah' => (int) round(12 * $f)],
+                        ['kategori' => 'pekerjaan', 'label' => 'Wiraswasta', 'jumlah' => (int) round(10 * $f)],
+                        ['kategori' => 'pendidikan', 'label' => 'SD', 'jumlah' => (int) round(30 * $f)],
+                        ['kategori' => 'pendidikan', 'label' => 'SMP', 'jumlah' => (int) round(25 * $f)],
+                        ['kategori' => 'pendidikan', 'label' => 'SMA', 'jumlah' => (int) round(30 * $f)],
+                        ['kategori' => 'pendidikan', 'label' => 'Perguruan Tinggi', 'jumlah' => (int) round(8 * $f)],
+                    ],
+                ]);
+            }
+        }
+    }
+}

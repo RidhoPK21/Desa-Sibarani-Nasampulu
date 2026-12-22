@@ -1,10 +1,73 @@
 <?php
 
+use App\Http\Controllers\Cms\AkunController;
+use App\Http\Controllers\Cms\ApbdesController;
+use App\Http\Controllers\Cms\AuthController;
+use App\Http\Controllers\Cms\BannerController;
+use App\Http\Controllers\Cms\BeritaController;
+use App\Http\Controllers\Cms\DashboardController;
+use App\Http\Controllers\Cms\DokumenPpidController;
+use App\Http\Controllers\Cms\DusunController;
+use App\Http\Controllers\Cms\IdmController;
+use App\Http\Controllers\Cms\KegiatanController;
+use App\Http\Controllers\Cms\LogController;
+use App\Http\Controllers\Cms\PerangkatDesaController;
+use App\Http\Controllers\Cms\ProfilDesaController;
+use App\Http\Controllers\Cms\RoleController;
+use App\Http\Controllers\Cms\UserController;
 use Illuminate\Support\Facades\Route;
 
-// tampilan website (blade) menyusul; sementara root hanya memberi info api
-Route::get('/', fn () => response()->json([
-    'name' => config('desa.nama'),
-    'api' => url('/api/v1'),
-    'docs' => config('desa.swagger_enabled') ? url('/api/documentation') : null,
-]));
+// tampilan website publik menyusul; sementara root diarahkan ke cms
+Route::redirect('/', '/cms');
+
+Route::middleware('guest')->group(function () {
+    Route::get('login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('login', [AuthController::class, 'login'])->middleware('throttle:login')->name('login.attempt');
+});
+
+Route::prefix('cms')->name('cms.')->middleware(['auth:web', 'auth.session', 'cms.active'])->group(function () {
+    Route::post('logout', [AuthController::class, 'logout'])->name('logout');
+
+    Route::get('/', [DashboardController::class, 'index'])->middleware('permission:dashboard.view')->name('dashboard');
+
+    Route::get('akun', [AkunController::class, 'edit'])->name('akun.edit');
+    Route::put('akun/profil', [AkunController::class, 'updateProfile'])->name('akun.profil');
+    Route::put('akun/password', [AkunController::class, 'updatePassword'])->name('akun.password');
+
+    Route::get('profil-desa', [ProfilDesaController::class, 'edit'])->middleware('permission:profil-desa.view')->name('profil-desa.edit');
+    Route::put('profil-desa', [ProfilDesaController::class, 'update'])->middleware('permission:profil-desa.update')->name('profil-desa.update');
+
+    // resource cms dengan permission per aksi, mengikuti nama permission api (modul.aksi)
+    $crud = function (string $uri, string $controller, string $perm, string $param, array $extra = []) {
+        Route::get($uri, [$controller, 'index'])->middleware("permission:{$perm}.view")->name("{$uri}.index");
+        Route::get("{$uri}/tambah", [$controller, 'create'])->middleware("permission:{$perm}.create")->name("{$uri}.create");
+        Route::post($uri, [$controller, 'store'])->middleware("permission:{$perm}.create")->name("{$uri}.store");
+        foreach ($extra as [$method, $path, $action, $ability]) {
+            Route::{$method}("{$uri}/{$path}", [$controller, $action])->middleware("permission:{$perm}.{$ability}")->name("{$uri}.{$action}")
+                ->defaults('reorder_table', str_replace('-', '_', $uri));
+        }
+        Route::get("{$uri}/{{$param}}/ubah", [$controller, 'edit'])->middleware("permission:{$perm}.update")->name("{$uri}.edit");
+        Route::put("{$uri}/{{$param}}", [$controller, 'update'])->middleware("permission:{$perm}.update")->name("{$uri}.update");
+        Route::delete("{$uri}/{{$param}}", [$controller, 'destroy'])->middleware("permission:{$perm}.delete")->name("{$uri}.destroy");
+    };
+
+    $crud('perangkat-desa', PerangkatDesaController::class, 'perangkat-desa', 'perangkatDesa', [['put', 'urutan', 'reorder', 'update']]);
+    $crud('banner', BannerController::class, 'banner', 'banner', [['put', 'urutan', 'reorder', 'update']]);
+    $crud('berita', BeritaController::class, 'berita', 'berita', [['patch', '{berita}/publish', 'publish', 'publish']]);
+    $crud('kegiatan', KegiatanController::class, 'kegiatan', 'kegiatan');
+    $crud('dokumen-ppid', DokumenPpidController::class, 'dokumen-ppid', 'dokumenPpid');
+    $crud('apbdes', ApbdesController::class, 'apbdes', 'apbdes', [
+        ['get', '{apbdes}', 'show', 'view'],
+        ['get', '{apbdes}/perubahan', 'createRevision', 'create'],
+        ['post', '{apbdes}/perubahan', 'revise', 'create'],
+        ['patch', '{apbdes}/aktifkan', 'activate', 'update'],
+    ]);
+    $crud('idm', IdmController::class, 'idm', 'idm');
+    $crud('dusun', DusunController::class, 'dusun', 'dusun');
+    $crud('users', UserController::class, 'users', 'user');
+    $crud('roles', RoleController::class, 'roles', 'role');
+
+    Route::get('activity-logs', [LogController::class, 'activity'])->middleware('permission:activity-log.view')->name('activity-logs.index');
+    Route::get('error-logs', [LogController::class, 'errors'])->middleware('permission:error-log.view')->name('error-logs.index');
+    Route::get('error-logs/{errorLog}', [LogController::class, 'errorDetail'])->middleware('permission:error-log.view')->name('error-logs.show');
+});

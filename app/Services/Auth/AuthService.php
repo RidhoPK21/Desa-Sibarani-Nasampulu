@@ -18,6 +18,21 @@ class AuthService
     /** @return array{user: User, token: string, expires_at: ?Carbon} */
     public function login(string $login, string $password, ?string $deviceName, string $ip): array
     {
+        $user = $this->attempt($login, $password, $ip);
+        $expiresAt = config('sanctum.expiration') ? now()->addMinutes((int) config('sanctum.expiration')) : null;
+
+        $token = DB::transaction(function () use ($user, $deviceName, $expiresAt) {
+            $this->pruneTokens($user);
+
+            return $user->createToken($deviceName ?: 'api', ['*'], $expiresAt)->plainTextToken;
+        });
+
+        return ['user' => $user, 'token' => $token, 'expires_at' => $expiresAt];
+    }
+
+    // verifikasi kredensial dipakai bersama login token (api) dan login sesi (cms)
+    public function attempt(string $login, string $password, string $ip, string $channel = 'api'): User
+    {
         $field = filter_var($login, FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
         $user = User::query()->where($field, mb_strtolower(trim($login)))->first();
 
@@ -38,18 +53,10 @@ class AuthService
             $user->forceFill(['password' => $password]);
         }
 
-        $expiresAt = config('sanctum.expiration') ? now()->addMinutes((int) config('sanctum.expiration')) : null;
+        $user->forceFill(['last_login_at' => now(), 'last_login_ip' => $ip])->saveQuietly();
+        activity('auth')->causedBy($user)->performedOn($user)->withProperties(['ip' => $ip, 'channel' => $channel])->event('login')->log('Login berhasil');
 
-        $token = DB::transaction(function () use ($user, $deviceName, $ip, $expiresAt) {
-            $user->forceFill(['last_login_at' => now(), 'last_login_ip' => $ip])->saveQuietly();
-            $this->pruneTokens($user);
-
-            return $user->createToken($deviceName ?: 'api', ['*'], $expiresAt)->plainTextToken;
-        });
-
-        activity('auth')->causedBy($user)->performedOn($user)->withProperties(['ip' => $ip])->event('login')->log('Login berhasil');
-
-        return ['user' => $user, 'token' => $token, 'expires_at' => $expiresAt];
+        return $user;
     }
 
     public function logout(User $user, bool $allDevices = false): void

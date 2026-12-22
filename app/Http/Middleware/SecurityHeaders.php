@@ -27,6 +27,11 @@ class SecurityHeaders
             $headers->set('Cache-Control', $request->is('api/*/public/*') ? 'public, max-age=60' : 'no-store, private');
         }
 
+        // halaman cms berisi data internal: jangan disimpan cache browser/proxy (tombol back setelah logout)
+        if ($request->is('cms', 'cms/*', 'login')) {
+            $headers->set('Cache-Control', 'no-store, private');
+        }
+
         if ($request->isSecure()) {
             $headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
         }
