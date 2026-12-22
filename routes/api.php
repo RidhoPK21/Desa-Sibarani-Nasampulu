@@ -1,0 +1,109 @@
+<?php
+
+use App\Http\Controllers\Api\V1\Admin\ApbdesController;
+use App\Http\Controllers\Api\V1\Admin\BannerController;
+use App\Http\Controllers\Api\V1\Admin\BeritaController;
+use App\Http\Controllers\Api\V1\Admin\DashboardController;
+use App\Http\Controllers\Api\V1\Admin\DokumenPpidController;
+use App\Http\Controllers\Api\V1\Admin\DusunController;
+use App\Http\Controllers\Api\V1\Admin\IdmController;
+use App\Http\Controllers\Api\V1\Admin\KegiatanController;
+use App\Http\Controllers\Api\V1\Admin\LogController;
+use App\Http\Controllers\Api\V1\Admin\PerangkatDesaController;
+use App\Http\Controllers\Api\V1\Admin\ProfilDesaController;
+use App\Http\Controllers\Api\V1\Admin\RoleController;
+use App\Http\Controllers\Api\V1\Admin\UserController;
+use App\Http\Controllers\Api\V1\Auth\AuthController;
+use App\Http\Controllers\Api\V1\Public\PublicController;
+use Illuminate\Support\Facades\Route;
+
+Route::prefix('v1')->group(function () {
+
+    // ===== Auth =====
+    Route::prefix('auth')->name('auth.')->group(function () {
+        Route::post('login', [AuthController::class, 'login'])->middleware('throttle:login')->name('login');
+
+        Route::middleware(['auth:sanctum', 'active', 'throttle:admin'])->group(function () {
+            Route::get('me', [AuthController::class, 'me'])->name('me');
+            Route::put('profile', [AuthController::class, 'updateProfile'])->name('profile');
+            Route::put('password', [AuthController::class, 'changePassword'])->name('password');
+            Route::post('logout', [AuthController::class, 'logout'])->name('logout');
+            Route::post('logout-all', [AuthController::class, 'logoutAll'])->name('logout-all');
+        });
+    });
+
+    // ===== Publik (warga) =====
+    Route::prefix('public')->name('public.')->middleware('throttle:public')->controller(PublicController::class)->group(function () {
+        Route::get('beranda', 'beranda')->name('beranda');
+        Route::get('profil', 'profil')->name('profil.show');
+        Route::get('perangkat-desa', 'perangkatDesa')->name('perangkat-desa.index');
+        Route::get('banner', 'banner')->name('banner.index');
+        Route::get('berita', 'beritaIndex')->name('berita.index');
+        Route::get('berita/{slug}', 'beritaShow')->where('slug', '[a-z0-9-]+')->name('berita.show');
+        Route::get('kegiatan', 'kegiatanIndex')->name('kegiatan.index');
+        Route::get('kegiatan/{slug}', 'kegiatanShow')->where('slug', '[a-z0-9-]+')->name('kegiatan.show');
+        Route::get('dokumen-ppid', 'dokumenIndex')->name('dokumen-ppid.index');
+        Route::get('dokumen-ppid/{id}', 'dokumenShow')->whereUuid('id')->name('dokumen-ppid.show');
+        Route::get('apbdes', 'apbdesIndex')->name('apbdes.index');
+        Route::get('apbdes/{tahun}', 'apbdesShow')->whereNumber('tahun')->name('apbdes.show');
+        Route::get('apbdes/{tahun}/riwayat', 'apbdesRiwayat')->whereNumber('tahun')->name('apbdes.riwayat');
+        Route::get('idm', 'idm')->name('idm.index');
+        Route::get('dusun', 'dusun')->name('dusun.index');
+        Route::get('statistik-penduduk', 'statistikPenduduk')->name('statistik-penduduk');
+    });
+
+    // ===== Admin / CMS: wajib token aktif + permission per aksi =====
+    Route::prefix('admin')->name('admin.')->middleware(['auth:sanctum', 'active', 'throttle:admin'])->group(function () {
+        Route::get('dashboard', [DashboardController::class, 'index'])->middleware('permission:dashboard.view')->name('dashboard');
+        Route::get('referensi', [DashboardController::class, 'referensi'])->name('referensi');
+
+        Route::get('profil-desa', [ProfilDesaController::class, 'show'])->middleware('permission:profil-desa.view')->name('profil-desa.show');
+        Route::put('profil-desa', [ProfilDesaController::class, 'update'])->middleware('permission:profil-desa.update')->name('profil-desa.update');
+
+        // modul CRUD standar: index/store/show/update/destroy dengan permission modul.aksi
+        $crud = function (string $uri, string $controller, string $permission, string $param, array $extra = []) {
+            Route::prefix($uri)->name($uri.'.')->controller($controller)->group(function () use ($permission, $param, $extra, $uri) {
+                foreach ($extra as [$method, $path, $action, $ability]) {
+                    Route::{$method}($path, $action)->middleware("permission:{$permission}.{$ability}")->name($action)
+                        ->defaults('reorder_table', str_replace('-', '_', $uri));
+                }
+                Route::get('/', 'index')->middleware("permission:{$permission}.view")->name('index');
+                Route::post('/', 'store')->middleware("permission:{$permission}.create")->name('store');
+                Route::get("{{$param}}", 'show')->middleware("permission:{$permission}.view")->name('show');
+                Route::put("{{$param}}", 'update')->middleware("permission:{$permission}.update")->name('update');
+                Route::delete("{{$param}}", 'destroy')->middleware("permission:{$permission}.delete")->name('destroy');
+            });
+        };
+
+        Route::pattern('perangkatDesa', '[0-9a-fA-F-]{36}');
+        Route::pattern('banner', '[0-9a-fA-F-]{36}');
+        Route::pattern('berita', '[0-9a-fA-F-]{36}');
+        Route::pattern('kegiatan', '[0-9a-fA-F-]{36}');
+        Route::pattern('dokumenPpid', '[0-9a-fA-F-]{36}');
+        Route::pattern('apbdes', '[0-9a-fA-F-]{36}');
+        Route::pattern('idm', '[0-9a-fA-F-]{36}');
+        Route::pattern('dusun', '[0-9a-fA-F-]{36}');
+        Route::pattern('user', '[0-9a-fA-F-]{36}');
+        Route::pattern('errorLog', '[0-9a-fA-F-]{36}');
+        Route::pattern('role', '[0-9]+');
+
+        $crud('perangkat-desa', PerangkatDesaController::class, 'perangkat-desa', 'perangkatDesa', [['put', 'urutan', 'reorder', 'update']]);
+        $crud('banner', BannerController::class, 'banner', 'banner', [['put', 'urutan', 'reorder', 'update']]);
+        $crud('berita', BeritaController::class, 'berita', 'berita', [['patch', '{berita}/publish', 'publish', 'publish']]);
+        $crud('kegiatan', KegiatanController::class, 'kegiatan', 'kegiatan');
+        $crud('dokumen-ppid', DokumenPpidController::class, 'dokumen-ppid', 'dokumenPpid');
+        $crud('apbdes', ApbdesController::class, 'apbdes', 'apbdes', [
+            ['post', '{apbdes}/perubahan', 'revise', 'update'],
+            ['patch', '{apbdes}/aktifkan', 'activate', 'update'],
+        ]);
+        $crud('idm', IdmController::class, 'idm', 'idm');
+        $crud('dusun', DusunController::class, 'dusun', 'dusun');
+        $crud('users', UserController::class, 'users', 'user');
+        $crud('roles', RoleController::class, 'roles', 'role');
+        Route::get('permissions', [RoleController::class, 'permissions'])->middleware('permission:roles.view')->name('permissions.index');
+
+        Route::get('activity-logs', [LogController::class, 'activity'])->middleware('permission:activity-log.view')->name('activity-logs.index');
+        Route::get('error-logs', [LogController::class, 'errors'])->middleware('permission:error-log.view')->name('error-logs.index');
+        Route::get('error-logs/{errorLog}', [LogController::class, 'errorDetail'])->middleware('permission:error-log.view')->name('error-logs.show');
+    });
+});
