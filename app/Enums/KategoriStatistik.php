@@ -11,6 +11,8 @@ enum KategoriStatistik: string
     case Pekerjaan = 'pekerjaan';
     case Agama = 'agama';
     case Perkawinan = 'perkawinan';
+    case GolonganDarah = 'golongan_darah';
+    case Kewarganegaraan = 'kewarganegaraan';
 
     public function label(): string
     {
@@ -20,6 +22,8 @@ enum KategoriStatistik: string
             self::Pekerjaan => 'Jenis Pekerjaan',
             self::Agama => 'Agama',
             self::Perkawinan => 'Status Perkawinan',
+            self::GolonganDarah => 'Golongan Darah',
+            self::Kewarganegaraan => 'Kewarganegaraan',
         };
     }
 }

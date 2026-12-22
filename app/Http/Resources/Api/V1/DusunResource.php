@@ -18,6 +18,9 @@ use OpenApi\Attributes as OA;
         new OA\Property(property: 'jumlah_kk', type: 'integer', example: 85),
         new OA\Property(property: 'penduduk_laki', type: 'integer', example: 160),
         new OA\Property(property: 'penduduk_perempuan', type: 'integer', example: 172),
+        new OA\Property(property: 'wajib_pilih_laki', type: 'integer', example: 110),
+        new OA\Property(property: 'wajib_pilih_perempuan', type: 'integer', example: 120),
+        new OA\Property(property: 'penduduk_sementara', type: 'integer', example: 6),
         new OA\Property(property: 'total_penduduk', type: 'integer', example: 332),
         new OA\Property(property: 'urutan', type: 'integer', example: 1),
         new OA\Property(property: 'statistik', description: 'Dikelompokkan per kategori', type: 'object', example: [
@@ -41,6 +44,9 @@ class DusunResource extends JsonResource
             'jumlah_kk' => $this->jumlah_kk,
             'penduduk_laki' => $this->penduduk_laki,
             'penduduk_perempuan' => $this->penduduk_perempuan,
+            'wajib_pilih_laki' => $this->wajib_pilih_laki,
+            'wajib_pilih_perempuan' => $this->wajib_pilih_perempuan,
+            'penduduk_sementara' => $this->penduduk_sementara,
             'total_penduduk' => $this->total_penduduk,
             'urutan' => $this->urutan,
             'statistik' => $this->whenLoaded('statistik', function () {

@@ -23,12 +23,15 @@
             <x-cms.input name="jumlah_kk" label="Jumlah KK" type="number" col="col-md-4" :value="$item->jumlah_kk ?? 0" min="0" />
             <x-cms.input name="penduduk_laki" label="Penduduk Laki-laki" type="number" col="col-md-4" :value="$item->penduduk_laki ?? 0" min="0" />
             <x-cms.input name="penduduk_perempuan" label="Penduduk Perempuan" type="number" col="col-md-4" :value="$item->penduduk_perempuan ?? 0" min="0" />
+            <x-cms.input name="wajib_pilih_laki" label="Wajib Pilih Laki-laki" type="number" col="col-md-4" :value="$item->wajib_pilih_laki ?? 0" min="0" help="Usia ≥ 17 tahun atau sudah kawin." />
+            <x-cms.input name="wajib_pilih_perempuan" label="Wajib Pilih Perempuan" type="number" col="col-md-4" :value="$item->wajib_pilih_perempuan ?? 0" min="0" />
+            <x-cms.input name="penduduk_sementara" label="Penduduk Sementara" type="number" col="col-md-4" :value="$item->penduduk_sementara ?? 0" min="0" help="Bukan KTP desa, tinggal sementara." />
         </div>
     </div>
 
     <div class="card">
         <div class="card-header bg-body-tertiary d-flex justify-content-between align-items-center">
-            <div><h6 class="mb-0">Statistik Penduduk</h6><div class="fs-11 text-500">Agama, pendidikan, pekerjaan, usia, perkawinan. Label dalam satu kategori tidak boleh sama.</div></div>
+            <div><h6 class="mb-0">Statistik Penduduk</h6><div class="fs-11 text-500">Agama, pendidikan, pekerjaan, usia, perkawinan, golongan darah, kewarganegaraan. Label dalam satu kategori tidak boleh sama.</div></div>
             <button type="button" class="btn btn-falcon-success btn-sm" id="add-stat"><span class="fas fa-plus me-1"></span>Tambah Baris</button>
         </div>
         <div class="card-body p-0">

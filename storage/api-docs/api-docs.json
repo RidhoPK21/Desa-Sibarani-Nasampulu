@@ -942,6 +942,367 @@
                 ]
             }
         },
+        "/api/v1/admin/bansos": {
+            "get": {
+                "tags": [
+                    "Admin - Infografis"
+                ],
+                "summary": "Daftar program bansos",
+                "description": "Permission: bansos.view",
+                "operationId": "34104722aab535b2e0e37a42d0658f6c",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Page"
+                    },
+                    {
+                        "$ref": "#/components/parameters/PerPage"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Tahun"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Bansos"
+                                            }
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "links": {
+                                            "$ref": "#/components/schemas/PaginationLinks"
+                                        },
+                                        "meta": {
+                                            "$ref": "#/components/schemas/PaginationMeta"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Admin - Infografis"
+                ],
+                "summary": "Tambah program bansos",
+                "description": "Permission: bansos.create",
+                "operationId": "eff65cd8cb91d72989edc8346b660aed",
+                "requestBody": {
+                    "description": "Kirim sebagai JSON, atau multipart/form-data bila menyertakan file. Untuk update via multipart gunakan POST + field _method=PUT.",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BansosInput"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BansosInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Program bansos berhasil disimpan"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Bansos"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/admin/bansos/{id}": {
+            "get": {
+                "tags": [
+                    "Admin - Infografis"
+                ],
+                "summary": "Detail program bansos",
+                "description": "Permission: bansos.view",
+                "operationId": "19f5559bb71a3e80764efc23a1ffa714",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Bansos"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Admin - Infografis"
+                ],
+                "summary": "Ubah program bansos",
+                "description": "Permission: bansos.update",
+                "operationId": "356e36029d2a8fc68449a0f28b1fa85f",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    }
+                ],
+                "requestBody": {
+                    "description": "Kirim sebagai JSON, atau multipart/form-data bila menyertakan file. Untuk update via multipart gunakan POST + field _method=PUT.",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BansosInput"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BansosInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Program bansos berhasil diperbarui"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Bansos"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Admin - Infografis"
+                ],
+                "summary": "Hapus program bansos",
+                "description": "Permission: bansos.delete",
+                "operationId": "1fb0a11fef232bf27b65ce5c85914d30",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Program bansos berhasil dihapus"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/api/v1/admin/berita": {
             "get": {
                 "tags": [
@@ -3974,6 +4335,370 @@
                 ]
             }
         },
+        "/api/v1/admin/mutasi-penduduk": {
+            "get": {
+                "tags": [
+                    "Admin - Infografis"
+                ],
+                "summary": "Daftar data mutasi penduduk",
+                "description": "Permission: mutasi-penduduk.view",
+                "operationId": "c3f1c4eff5e94f98498f87ec73208295",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Page"
+                    },
+                    {
+                        "$ref": "#/components/parameters/PerPage"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Tahun"
+                    },
+                    {
+                        "$ref": "#/components/parameters/DusunId"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/MutasiPenduduk"
+                                            }
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "links": {
+                                            "$ref": "#/components/schemas/PaginationLinks"
+                                        },
+                                        "meta": {
+                                            "$ref": "#/components/schemas/PaginationMeta"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Admin - Infografis"
+                ],
+                "summary": "Tambah data mutasi penduduk",
+                "description": "Permission: mutasi-penduduk.create",
+                "operationId": "09b505c245c420f2c44c0d1138bad023",
+                "requestBody": {
+                    "description": "Kirim sebagai JSON, atau multipart/form-data bila menyertakan file. Untuk update via multipart gunakan POST + field _method=PUT.",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MutasiPendudukInput"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MutasiPendudukInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Data mutasi penduduk berhasil disimpan"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/MutasiPenduduk"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/admin/mutasi-penduduk/{id}": {
+            "get": {
+                "tags": [
+                    "Admin - Infografis"
+                ],
+                "summary": "Detail data mutasi penduduk",
+                "description": "Permission: mutasi-penduduk.view",
+                "operationId": "88721bd54fdc3efa57b00c816fe02475",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/MutasiPenduduk"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Admin - Infografis"
+                ],
+                "summary": "Ubah data mutasi penduduk",
+                "description": "Permission: mutasi-penduduk.update",
+                "operationId": "0c6c382f4fdddf57a6abd10193915a14",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    }
+                ],
+                "requestBody": {
+                    "description": "Kirim sebagai JSON, atau multipart/form-data bila menyertakan file. Untuk update via multipart gunakan POST + field _method=PUT.",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MutasiPendudukInput"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MutasiPendudukInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Data mutasi penduduk berhasil diperbarui"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/MutasiPenduduk"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Admin - Infografis"
+                ],
+                "summary": "Hapus data mutasi penduduk",
+                "description": "Permission: mutasi-penduduk.delete",
+                "operationId": "8e7093440b12d8f1b98eaf6bdc3e30b0",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Data mutasi penduduk berhasil dihapus"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/api/v1/admin/pengaduan": {
             "get": {
                 "tags": [
@@ -6394,6 +7119,633 @@
                 ]
             }
         },
+        "/api/v1/admin/sdgs": {
+            "get": {
+                "tags": [
+                    "Admin - Infografis"
+                ],
+                "summary": "Daftar tahun SDGs Desa beserta rata-rata skor",
+                "description": "Permission: sdgs.view",
+                "operationId": "2d7f262904055a30837a1eaecc5c9093",
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "example": {
+                                    "success": true,
+                                    "message": "Berhasil",
+                                    "data": [
+                                        {
+                                            "tahun": 2026,
+                                            "rata_rata": 58.42,
+                                            "jumlah_tujuan": 18
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/admin/sdgs/{tahun}": {
+            "get": {
+                "tags": [
+                    "Admin - Infografis"
+                ],
+                "summary": "Skor 18 tujuan SDGs Desa per tahun",
+                "description": "Permission: sdgs.view. Tujuan tanpa skor bernilai null.",
+                "operationId": "d493b159357c192d25619be880d79c7d",
+                "parameters": [
+                    {
+                        "name": "tahun",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "example": 2026
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/SdgsTahun"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Admin - Infografis"
+                ],
+                "summary": "Simpan skor SDGs Desa (sebagian atau ke-18 tujuan)",
+                "description": "Permission: sdgs.update. Upsert per tujuan; null menghapus skor tujuan tsb.",
+                "operationId": "d39455df60ce60ad4b5800e9f68f2827",
+                "parameters": [
+                    {
+                        "name": "tahun",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "example": 2026
+                    }
+                ],
+                "requestBody": {
+                    "description": "Kirim sebagai JSON, atau multipart/form-data bila menyertakan file. Untuk update via multipart gunakan POST + field _method=PUT.",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SdgsInput"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SdgsInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Skor SDGs Desa disimpan"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/SdgsTahun"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Admin - Infografis"
+                ],
+                "summary": "Hapus seluruh skor SDGs Desa satu tahun",
+                "description": "Permission: sdgs.delete",
+                "operationId": "96703914da33f6cc74effb2d185dade4",
+                "parameters": [
+                    {
+                        "name": "tahun",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "example": 2026
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Skor SDGs Desa dihapus"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/admin/stunting": {
+            "get": {
+                "tags": [
+                    "Admin - Infografis"
+                ],
+                "summary": "Daftar data stunting",
+                "description": "Permission: stunting.view",
+                "operationId": "7e031a25c49a7c40bbdf06e0a6cff23d",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Page"
+                    },
+                    {
+                        "$ref": "#/components/parameters/PerPage"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Tahun"
+                    },
+                    {
+                        "$ref": "#/components/parameters/DusunId"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Stunting"
+                                            }
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "links": {
+                                            "$ref": "#/components/schemas/PaginationLinks"
+                                        },
+                                        "meta": {
+                                            "$ref": "#/components/schemas/PaginationMeta"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Admin - Infografis"
+                ],
+                "summary": "Tambah data stunting",
+                "description": "Permission: stunting.create",
+                "operationId": "eced199e3e25084404961737dd8de140",
+                "requestBody": {
+                    "description": "Kirim sebagai JSON, atau multipart/form-data bila menyertakan file. Untuk update via multipart gunakan POST + field _method=PUT.",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/StuntingInput"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/StuntingInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Data stunting berhasil disimpan"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Stunting"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/admin/stunting/{id}": {
+            "get": {
+                "tags": [
+                    "Admin - Infografis"
+                ],
+                "summary": "Detail data stunting",
+                "description": "Permission: stunting.view",
+                "operationId": "848aef3678a90652c84add13ede4e64c",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Stunting"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Admin - Infografis"
+                ],
+                "summary": "Ubah data stunting",
+                "description": "Permission: stunting.update",
+                "operationId": "5630344e399f0319c657ffff8edfa7b1",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    }
+                ],
+                "requestBody": {
+                    "description": "Kirim sebagai JSON, atau multipart/form-data bila menyertakan file. Untuk update via multipart gunakan POST + field _method=PUT.",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/StuntingInput"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/StuntingInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Data stunting berhasil diperbarui"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Stunting"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Admin - Infografis"
+                ],
+                "summary": "Hapus data stunting",
+                "description": "Permission: stunting.delete",
+                "operationId": "ebb48a024ede6fe2e5afbeccb9e1ea92",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Data stunting berhasil dihapus"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/api/v1/admin/users": {
             "get": {
                 "tags": [
@@ -7530,6 +8882,276 @@
                         "bearerAuth": []
                     }
                 ]
+            }
+        },
+        "/api/v1/public/infografis/penduduk": {
+            "get": {
+                "tags": [
+                    "Public - Infografis"
+                ],
+                "summary": "Infografis penduduk: total, wajib pilih, penduduk sementara, statistik kategori, mutasi bulanan",
+                "operationId": "d59c7fbdfaeef02ba09bca9514200d74",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Tahun"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "example": {
+                                    "success": true,
+                                    "message": "Berhasil",
+                                    "data": {
+                                        "total_penduduk": 1250,
+                                        "jumlah_kk": 340,
+                                        "penduduk_laki": 610,
+                                        "penduduk_perempuan": 640,
+                                        "wajib_pilih": {
+                                            "laki": 420,
+                                            "perempuan": 455,
+                                            "total": 875
+                                        },
+                                        "penduduk_sementara": 18,
+                                        "statistik": {
+                                            "agama": {
+                                                "label": "Agama",
+                                                "data": [
+                                                    {
+                                                        "label": "Kristen Protestan",
+                                                        "jumlah": 990
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "mutasi": {
+                                            "tahun": 2026,
+                                            "tahun_tersedia": [
+                                                2026,
+                                                2025
+                                            ],
+                                            "total": {
+                                                "lahir": {
+                                                    "laki": 9,
+                                                    "perempuan": 11,
+                                                    "total": 20
+                                                }
+                                            },
+                                            "pertumbuhan_alami": 12,
+                                            "migrasi_neto": -3,
+                                            "per_bulan": [
+                                                {
+                                                    "bulan": 1,
+                                                    "lahir": 2,
+                                                    "meninggal": 1,
+                                                    "datang": 0,
+                                                    "pindah": 1
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                }
+            }
+        },
+        "/api/v1/public/infografis/bansos": {
+            "get": {
+                "tags": [
+                    "Public - Infografis"
+                ],
+                "summary": "Infografis bantuan sosial per tahun",
+                "operationId": "ec0915970e049bddadf56285199388ba",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Tahun"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "example": {
+                                    "success": true,
+                                    "message": "Berhasil",
+                                    "data": {
+                                        "tahun": 2026,
+                                        "tahun_tersedia": [
+                                            2026,
+                                            2025
+                                        ],
+                                        "ringkasan": {
+                                            "jumlah_program": 5,
+                                            "jumlah_penerima": 310,
+                                            "total_anggaran": 1250000000
+                                        },
+                                        "per_sumber_dana": [
+                                            {
+                                                "value": "apbn",
+                                                "label": "APBN",
+                                                "jumlah_penerima": 220,
+                                                "total_anggaran": 900000000
+                                            }
+                                        ],
+                                        "program": [
+                                            {
+                                                "jenis": {
+                                                    "value": "pkh",
+                                                    "label": "Program Keluarga Harapan (PKH)"
+                                                },
+                                                "nama_program": "PKH 2026",
+                                                "sumber_dana": {
+                                                    "value": "apbn",
+                                                    "label": "APBN"
+                                                },
+                                                "jumlah_penerima": 80,
+                                                "nilai_per_penerima": 3000000,
+                                                "total_anggaran": 240000000
+                                            }
+                                        ],
+                                        "tren": [
+                                            {
+                                                "tahun": 2025,
+                                                "jumlah_penerima": 295,
+                                                "total_anggaran": 1100000000
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                }
+            }
+        },
+        "/api/v1/public/infografis/stunting": {
+            "get": {
+                "tags": [
+                    "Public - Infografis"
+                ],
+                "summary": "Infografis stunting: rekap desa, per dusun, dan tren prevalensi",
+                "operationId": "67eedd560351b15ba2b4a78a1eb84371",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Tahun"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "example": {
+                                    "success": true,
+                                    "message": "Berhasil",
+                                    "data": {
+                                        "tahun": 2026,
+                                        "tahun_tersedia": [
+                                            2026,
+                                            2025
+                                        ],
+                                        "desa": {
+                                            "jumlah_balita": 120,
+                                            "balita_stunting": 14,
+                                            "prevalensi_stunting": 11.67,
+                                            "prevalensi_wasting": 4.17
+                                        },
+                                        "per_dusun": [
+                                            {
+                                                "dusun": "Dusun I",
+                                                "jumlah_balita": 30,
+                                                "balita_stunting": 4,
+                                                "prevalensi_stunting": 13.33
+                                            }
+                                        ],
+                                        "tren": [
+                                            {
+                                                "tahun": 2025,
+                                                "balita_stunting": 18,
+                                                "jumlah_balita": 118,
+                                                "prevalensi_stunting": 15.25
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                }
+            }
+        },
+        "/api/v1/public/infografis/sdgs": {
+            "get": {
+                "tags": [
+                    "Public - Infografis"
+                ],
+                "summary": "Infografis SDGs Desa: skor 18 tujuan dan tren rata-rata",
+                "operationId": "effb12503a8e339d5ca6b863e1d3bb32",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Tahun"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "example": {
+                                    "success": true,
+                                    "message": "Berhasil",
+                                    "data": {
+                                        "tahun": 2026,
+                                        "rata_rata": 58.42,
+                                        "tahun_tersedia": [
+                                            2026,
+                                            2025
+                                        ],
+                                        "tujuan": [
+                                            {
+                                                "tujuan": 1,
+                                                "nama": "Desa Tanpa Kemiskinan",
+                                                "skor": 62.5,
+                                                "kategori": "cukup"
+                                            }
+                                        ],
+                                        "tren": [
+                                            {
+                                                "tahun": 2025,
+                                                "rata_rata": 54.1
+                                            },
+                                            {
+                                                "tahun": 2026,
+                                                "rata_rata": 58.42
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                }
             }
         },
         "/api/v1/public/peta": {
@@ -9662,6 +11284,51 @@
                 },
                 "type": "object"
             },
+            "SdgsTahun": {
+                "properties": {
+                    "tahun": {
+                        "type": "integer",
+                        "example": 2026
+                    },
+                    "rata_rata": {
+                        "type": "number",
+                        "example": 58.42,
+                        "nullable": true
+                    },
+                    "tujuan": {
+                        "type": "array",
+                        "items": {
+                            "properties": {
+                                "tujuan": {
+                                    "type": "integer",
+                                    "example": 1
+                                },
+                                "nama": {
+                                    "type": "string",
+                                    "example": "Desa Tanpa Kemiskinan"
+                                },
+                                "skor": {
+                                    "type": "number",
+                                    "example": 62.5,
+                                    "nullable": true
+                                },
+                                "kategori": {
+                                    "type": "string",
+                                    "nullable": true,
+                                    "enum": [
+                                        "baik",
+                                        "cukup",
+                                        "kurang",
+                                        "sangat_kurang"
+                                    ]
+                                }
+                            },
+                            "type": "object"
+                        }
+                    }
+                },
+                "type": "object"
+            },
             "ApbdesItemInput": {
                 "required": [
                     "jenis",
@@ -9861,6 +11528,73 @@
                     }
                 ]
             },
+            "BansosInput": {
+                "required": [
+                    "tahun",
+                    "jenis",
+                    "nama_program",
+                    "sumber_dana",
+                    "jumlah_penerima"
+                ],
+                "properties": {
+                    "tahun": {
+                        "type": "integer",
+                        "example": 2026
+                    },
+                    "jenis": {
+                        "type": "string",
+                        "example": "blt_dd",
+                        "enum": [
+                            "pkh",
+                            "bpnt",
+                            "blt_dd",
+                            "pip",
+                            "pbi_jk",
+                            "bantuan_pangan",
+                            "bansos_daerah",
+                            "lainnya"
+                        ]
+                    },
+                    "nama_program": {
+                        "type": "string",
+                        "example": "BLT Dana Desa 2026",
+                        "maxLength": 150
+                    },
+                    "sumber_dana": {
+                        "type": "string",
+                        "example": "dana_desa",
+                        "enum": [
+                            "apbn",
+                            "apbd_provinsi",
+                            "apbd_kabupaten",
+                            "dana_desa",
+                            "lainnya"
+                        ]
+                    },
+                    "jumlah_penerima": {
+                        "description": "KPM / jiwa penerima",
+                        "type": "integer",
+                        "example": 45
+                    },
+                    "nilai_per_penerima": {
+                        "description": "Rupiah per penerima per tahun",
+                        "type": "integer",
+                        "example": 3600000,
+                        "nullable": true
+                    },
+                    "total_anggaran": {
+                        "description": "Kosongkan untuk dihitung otomatis",
+                        "type": "integer",
+                        "example": null,
+                        "nullable": true
+                    },
+                    "keterangan": {
+                        "type": "string",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
             "BeritaInput": {
                 "required": [
                     "judul",
@@ -9997,7 +11731,9 @@
                             "pendidikan",
                             "pekerjaan",
                             "agama",
-                            "perkawinan"
+                            "perkawinan",
+                            "golongan_darah",
+                            "kewarganegaraan"
                         ]
                     },
                     "label": {
@@ -10046,6 +11782,20 @@
                     "penduduk_perempuan": {
                         "type": "integer",
                         "example": 172
+                    },
+                    "wajib_pilih_laki": {
+                        "description": "Maks = penduduk_laki",
+                        "type": "integer",
+                        "example": 110
+                    },
+                    "wajib_pilih_perempuan": {
+                        "description": "Maks = penduduk_perempuan",
+                        "type": "integer",
+                        "example": 120
+                    },
+                    "penduduk_sementara": {
+                        "type": "integer",
+                        "example": 6
                     },
                     "urutan": {
                         "type": "integer",
@@ -10364,6 +12114,63 @@
                         "type": "object"
                     }
                 ]
+            },
+            "MutasiPendudukInput": {
+                "required": [
+                    "tahun",
+                    "bulan"
+                ],
+                "properties": {
+                    "tahun": {
+                        "type": "integer",
+                        "example": 2026
+                    },
+                    "bulan": {
+                        "type": "integer",
+                        "example": 11,
+                        "maximum": 12,
+                        "minimum": 1
+                    },
+                    "dusun_id": {
+                        "description": "Kosong = rekap desa",
+                        "type": "string",
+                        "format": "uuid",
+                        "nullable": true
+                    },
+                    "lahir_laki": {
+                        "type": "integer",
+                        "example": 2
+                    },
+                    "lahir_perempuan": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "meninggal_laki": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "meninggal_perempuan": {
+                        "type": "integer",
+                        "example": 0
+                    },
+                    "datang_laki": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "datang_perempuan": {
+                        "type": "integer",
+                        "example": 2
+                    },
+                    "pindah_laki": {
+                        "type": "integer",
+                        "example": 0
+                    },
+                    "pindah_perempuan": {
+                        "type": "integer",
+                        "example": 1
+                    }
+                },
+                "type": "object"
             },
             "PengaduanTanggapanInput": {
                 "required": [
@@ -10898,6 +12705,81 @@
                             "berita.update",
                             "berita.publish"
                         ]
+                    }
+                },
+                "type": "object"
+            },
+            "SdgsInput": {
+                "required": [
+                    "skor"
+                ],
+                "properties": {
+                    "skor": {
+                        "description": "Map nomor tujuan (1–18) => skor 0–100; null menghapus skor tujuan tsb",
+                        "type": "object",
+                        "example": {
+                            "1": 62.5,
+                            "2": 80,
+                            "3": 71.25,
+                            "18": 55
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "StuntingInput": {
+                "required": [
+                    "tahun",
+                    "jumlah_balita"
+                ],
+                "properties": {
+                    "tahun": {
+                        "type": "integer",
+                        "example": 2026
+                    },
+                    "dusun_id": {
+                        "description": "Kosong = rekap tingkat desa",
+                        "type": "string",
+                        "format": "uuid",
+                        "nullable": true
+                    },
+                    "jumlah_balita": {
+                        "description": "Balita yang diukur",
+                        "type": "integer",
+                        "example": 120
+                    },
+                    "balita_stunting": {
+                        "type": "integer",
+                        "example": 14
+                    },
+                    "balita_wasting": {
+                        "type": "integer",
+                        "example": 5
+                    },
+                    "balita_underweight": {
+                        "type": "integer",
+                        "example": 9
+                    },
+                    "jumlah_baduta": {
+                        "type": "integer",
+                        "example": 48
+                    },
+                    "ibu_hamil": {
+                        "type": "integer",
+                        "example": 20
+                    },
+                    "ibu_hamil_kek": {
+                        "type": "integer",
+                        "example": 3
+                    },
+                    "keluarga_berisiko": {
+                        "description": "Keluarga berisiko stunting",
+                        "type": "integer",
+                        "example": 37
+                    },
+                    "keterangan": {
+                        "type": "string",
+                        "nullable": true
                     }
                 },
                 "type": "object"
@@ -11476,6 +13358,48 @@
                 },
                 "type": "object"
             },
+            "Bansos": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "tahun": {
+                        "type": "integer",
+                        "example": 2026
+                    },
+                    "jenis": {
+                        "$ref": "#/components/schemas/Option"
+                    },
+                    "nama_program": {
+                        "type": "string",
+                        "example": "BLT Dana Desa 2026"
+                    },
+                    "sumber_dana": {
+                        "$ref": "#/components/schemas/Option"
+                    },
+                    "jumlah_penerima": {
+                        "type": "integer",
+                        "example": 45
+                    },
+                    "nilai_per_penerima": {
+                        "type": "integer",
+                        "example": 3600000,
+                        "nullable": true
+                    },
+                    "total_anggaran": {
+                        "description": "Manual atau penerima x nilai",
+                        "type": "integer",
+                        "example": 162000000,
+                        "nullable": true
+                    },
+                    "keterangan": {
+                        "type": "string",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
             "Berita": {
                 "properties": {
                     "id": {
@@ -11623,6 +13547,18 @@
                     "penduduk_perempuan": {
                         "type": "integer",
                         "example": 172
+                    },
+                    "wajib_pilih_laki": {
+                        "type": "integer",
+                        "example": 110
+                    },
+                    "wajib_pilih_perempuan": {
+                        "type": "integer",
+                        "example": 120
+                    },
+                    "penduduk_sementara": {
+                        "type": "integer",
+                        "example": 6
                     },
                     "total_penduduk": {
                         "type": "integer",
@@ -11876,6 +13812,64 @@
                     },
                     "is_published": {
                         "type": "boolean"
+                    }
+                },
+                "type": "object"
+            },
+            "MutasiPenduduk": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "tahun": {
+                        "type": "integer",
+                        "example": 2026
+                    },
+                    "bulan": {
+                        "type": "integer",
+                        "example": 11
+                    },
+                    "dusun": {
+                        "properties": {
+                            "id": {
+                                "type": "string"
+                            },
+                            "nama": {
+                                "type": "string"
+                            }
+                        },
+                        "type": "object",
+                        "nullable": true
+                    },
+                    "lahir_laki": {
+                        "type": "integer"
+                    },
+                    "lahir_perempuan": {
+                        "type": "integer"
+                    },
+                    "meninggal_laki": {
+                        "type": "integer"
+                    },
+                    "meninggal_perempuan": {
+                        "type": "integer"
+                    },
+                    "datang_laki": {
+                        "type": "integer"
+                    },
+                    "datang_perempuan": {
+                        "type": "integer"
+                    },
+                    "pindah_laki": {
+                        "type": "integer"
+                    },
+                    "pindah_perempuan": {
+                        "type": "integer"
+                    },
+                    "selisih": {
+                        "description": "(lahir + datang) - (meninggal + pindah)",
+                        "type": "integer",
+                        "example": 2
                     }
                 },
                 "type": "object"
@@ -12359,6 +14353,74 @@
                         "type": "string",
                         "format": "date-time",
                         "example": "2026-12-22T08:00:00+07:00"
+                    }
+                },
+                "type": "object"
+            },
+            "Stunting": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "tahun": {
+                        "type": "integer",
+                        "example": 2026
+                    },
+                    "dusun": {
+                        "description": "null = rekap desa",
+                        "properties": {
+                            "id": {
+                                "type": "string"
+                            },
+                            "nama": {
+                                "type": "string"
+                            }
+                        },
+                        "type": "object",
+                        "nullable": true
+                    },
+                    "jumlah_balita": {
+                        "type": "integer",
+                        "example": 120
+                    },
+                    "balita_stunting": {
+                        "type": "integer",
+                        "example": 14
+                    },
+                    "balita_wasting": {
+                        "type": "integer",
+                        "example": 5
+                    },
+                    "balita_underweight": {
+                        "type": "integer",
+                        "example": 9
+                    },
+                    "jumlah_baduta": {
+                        "type": "integer",
+                        "example": 48
+                    },
+                    "ibu_hamil": {
+                        "type": "integer",
+                        "example": 20
+                    },
+                    "ibu_hamil_kek": {
+                        "type": "integer",
+                        "example": 3
+                    },
+                    "keluarga_berisiko": {
+                        "type": "integer",
+                        "example": 37
+                    },
+                    "prevalensi_stunting": {
+                        "description": "Persen",
+                        "type": "number",
+                        "example": 11.67,
+                        "nullable": true
+                    },
+                    "keterangan": {
+                        "type": "string",
+                        "nullable": true
                     }
                 },
                 "type": "object"
@@ -13073,6 +15135,14 @@
         },
         {
             "name": "Admin - Log"
+        },
+        {
+            "name": "Admin - Infografis",
+            "description": "Bansos, stunting, SDGs Desa, mutasi penduduk"
+        },
+        {
+            "name": "Public - Infografis",
+            "description": "Payload siap grafik; parameter tahun opsional (default data terbaru)"
         },
         {
             "name": "Admin - Katalog Desa",

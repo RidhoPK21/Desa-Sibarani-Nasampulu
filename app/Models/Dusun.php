@@ -13,15 +13,15 @@ class Dusun extends Model
 {
     use FlushesPublicCache, HasUuids, LogsModelActivity;
 
-    public const PUBLIC_CACHE_GROUPS = ['dusun', 'beranda'];
+    public const PUBLIC_CACHE_GROUPS = ['dusun', 'beranda', 'infografis'];
 
     protected $table = 'dusun';
 
-    protected $fillable = ['kode', 'nama', 'kepala_dusun', 'jumlah_kk', 'penduduk_laki', 'penduduk_perempuan', 'urutan'];
+    protected $fillable = ['kode', 'nama', 'kepala_dusun', 'jumlah_kk', 'penduduk_laki', 'penduduk_perempuan', 'wajib_pilih_laki', 'wajib_pilih_perempuan', 'penduduk_sementara', 'urutan'];
 
     protected function casts(): array
     {
-        return ['jumlah_kk' => 'integer', 'penduduk_laki' => 'integer', 'penduduk_perempuan' => 'integer', 'urutan' => 'integer'];
+        return ['jumlah_kk' => 'integer', 'penduduk_laki' => 'integer', 'penduduk_perempuan' => 'integer', 'wajib_pilih_laki' => 'integer', 'wajib_pilih_perempuan' => 'integer', 'penduduk_sementara' => 'integer', 'urutan' => 'integer'];
     }
 
     protected function totalPenduduk(): Attribute

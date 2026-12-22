@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Enums\RoleName;
 use App\Models\Apbdes;
 use App\Models\Banner;
+use App\Models\Bansos;
 use App\Models\Berita;
 use App\Models\DokumenPpid;
 use App\Models\Dusun;
@@ -12,12 +13,15 @@ use App\Models\Galeri;
 use App\Models\Idm;
 use App\Models\Kegiatan;
 use App\Models\Lokasi;
+use App\Models\MutasiPenduduk;
 use App\Models\Pengaduan;
 use App\Models\PerangkatDesa;
 use App\Models\PermohonanInformasi;
 use App\Models\Potensi;
 use App\Models\Produk;
 use App\Models\ProfilDesa;
+use App\Models\Sdgs;
+use App\Models\Stunting;
 use App\Models\User;
 use App\Models\Wisata;
 use App\Services\Apbdes\ApbdesService;
@@ -167,6 +171,7 @@ class DemoDataSeeder extends Seeder
         }
         $this->layananWarga();
         $this->katalog();
+        $this->infografis();
     }
 
     // aduan & permohonan ppid contoh dengan status beragam, dibuat lewat service agar nomor/batas waktu valid
@@ -320,6 +325,61 @@ class DemoDataSeeder extends Seeder
             $galeri = Galeri::create(['judul' => $judul, 'slug' => Str::slug($judul), 'deskripsi' => "Dokumentasi {$judul}.", 'tanggal' => now()->subDays($hariLalu)->toDateString(), 'is_published' => true]);
             for ($n = 1; $n <= $jumlah; $n++) {
                 $galeri->foto()->create(['path' => $this->gambarContoh($g++, "{$judul} #{$n}"), 'keterangan' => "Foto {$n}", 'urutan' => $n]);
+            }
+        }
+    }
+
+    private function infografis(): void
+    {
+        if (Bansos::query()->exists()) {
+            return;
+        }
+        $dusun = Dusun::query()->orderBy('urutan')->get();
+        foreach ($dusun as $i => $d) {
+            $d->update([
+                'wajib_pilih_laki' => (int) round($d->penduduk_laki * 0.68),
+                'wajib_pilih_perempuan' => (int) round($d->penduduk_perempuan * 0.70),
+                'penduduk_sementara' => 3 + $i * 2,
+            ]);
+        }
+
+        $program = [
+            ['pkh', 'Program Keluarga Harapan', 'apbn', 62, 3000000],
+            ['bpnt', 'Bantuan Pangan Non Tunai (Sembako)', 'apbn', 95, 2400000],
+            ['blt_dd', 'BLT Dana Desa', 'dana_desa', 40, 3600000],
+            ['pip', 'Program Indonesia Pintar', 'apbn', 58, 750000],
+            ['pbi_jk', 'PBI Jaminan Kesehatan', 'apbn', 410, 504000],
+            ['bansos_daerah', 'Bantuan Lansia Kabupaten', 'apbd_kabupaten', 25, 1200000],
+        ];
+        foreach ([2024, 2025, 2026] as $k => $tahun) {
+            foreach ($program as $j => [$jenis, $nama, $sumber, $penerima, $nilai]) {
+                Bansos::create(['tahun' => $tahun, 'jenis' => $jenis, 'nama_program' => "{$nama} {$tahun}", 'sumber_dana' => $sumber,
+                    'jumlah_penerima' => max(0, $penerima + ($k - 1) * (3 + $j)), 'nilai_per_penerima' => $nilai]);
+            }
+
+            // prevalensi turun tiap tahun
+            foreach ($dusun as $i => $d) {
+                $balita = 22 + $i * 6;
+                Stunting::create(['tahun' => $tahun, 'dusun_id' => $d->id, 'jumlah_balita' => $balita,
+                    'balita_stunting' => max(1, (int) round($balita * (0.21 - $k * 0.035 + $i * 0.01))),
+                    'balita_wasting' => 1 + ($i % 2), 'balita_underweight' => 2 + $i % 3, 'jumlah_baduta' => (int) round($balita * 0.4),
+                    'ibu_hamil' => 4 + $i, 'ibu_hamil_kek' => $i % 2, 'keluarga_berisiko' => 8 + $i * 3 - $k]);
+            }
+        }
+
+        foreach ([2025 => 0, 2026 => 4] as $tahun => $naik) {
+            foreach (range(1, 18) as $t) {
+                Sdgs::create(['tahun' => $tahun, 'tujuan' => $t, 'skor' => min(100, 38 + (($t * 37) % 45) + $naik)]);
+            }
+        }
+
+        foreach ([2025, 2026] as $tahun) {
+            $sampai = $tahun === (int) now()->year ? (int) now()->month : 12;
+            foreach (range(1, $sampai) as $bulan) {
+                $acak = ($bulan * 7 + $tahun) % 5;
+                MutasiPenduduk::create(['tahun' => $tahun, 'bulan' => $bulan,
+                    'lahir_laki' => $acak % 3, 'lahir_perempuan' => ($acak + 1) % 3, 'meninggal_laki' => $acak % 2, 'meninggal_perempuan' => ($bulan % 4 === 0) ? 1 : 0,
+                    'datang_laki' => $acak % 2, 'datang_perempuan' => ($acak + 2) % 3, 'pindah_laki' => ($acak + 1) % 2, 'pindah_perempuan' => $acak % 2]);
             }
         }
     }

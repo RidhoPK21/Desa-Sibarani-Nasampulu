@@ -58,7 +58,7 @@ class DusunService
     public function aggregate(): array
     {
         $totals = Dusun::query()
-            ->selectRaw('COUNT(*) as jumlah_dusun, COALESCE(SUM(jumlah_kk),0) as jumlah_kk, COALESCE(SUM(penduduk_laki),0) as laki, COALESCE(SUM(penduduk_perempuan),0) as perempuan')
+            ->selectRaw('COUNT(*) as jumlah_dusun, COALESCE(SUM(jumlah_kk),0) as jumlah_kk, COALESCE(SUM(penduduk_laki),0) as laki, COALESCE(SUM(penduduk_perempuan),0) as perempuan, COALESCE(SUM(wajib_pilih_laki),0) as wp_laki, COALESCE(SUM(wajib_pilih_perempuan),0) as wp_perempuan, COALESCE(SUM(penduduk_sementara),0) as sementara')
             ->first();
 
         $rows = DusunStatistik::query()
@@ -82,6 +82,8 @@ class DusunService
             'penduduk_laki' => (int) $totals->laki,
             'penduduk_perempuan' => (int) $totals->perempuan,
             'total_penduduk' => (int) $totals->laki + (int) $totals->perempuan,
+            'wajib_pilih' => ['laki' => (int) $totals->wp_laki, 'perempuan' => (int) $totals->wp_perempuan, 'total' => (int) $totals->wp_laki + (int) $totals->wp_perempuan],
+            'penduduk_sementara' => (int) $totals->sementara,
             'statistik' => $statistik,
         ];
     }

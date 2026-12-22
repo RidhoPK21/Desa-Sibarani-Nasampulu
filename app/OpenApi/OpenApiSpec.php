@@ -32,6 +32,8 @@ use OpenApi\Attributes as OA;
 #[OA\Tag(name: 'Admin - Pengguna')]
 #[OA\Tag(name: 'Admin - Role & Permission')]
 #[OA\Tag(name: 'Admin - Log')]
+#[OA\Tag(name: 'Admin - Infografis', description: 'Bansos, stunting, SDGs Desa, mutasi penduduk')]
+#[OA\Tag(name: 'Public - Infografis', description: 'Payload siap grafik; parameter tahun opsional (default data terbaru)')]
 #[OA\Tag(name: 'Admin - Katalog Desa', description: 'Peta/lokasi, potensi, wisata, produk UMKM, galeri')]
 #[OA\Tag(name: 'Public - Katalog Desa', description: 'Peta interaktif, potensi, wisata, belanja UMKM, galeri')]
 #[OA\Tag(name: 'Admin - Layanan Warga', description: 'Pengaduan dan permohonan informasi publik dari warga')]

@@ -29,6 +29,12 @@ return [
     ['heading' => 'Keuangan & Pembangunan'],
     ['label' => 'APBDes', 'icon' => 'fas fa-wallet', 'route' => 'cms.apbdes.index', 'permission' => 'apbdes.view'],
     ['label' => 'Indeks Desa Membangun', 'icon' => 'fas fa-chart-line', 'route' => 'cms.idm.index', 'permission' => 'idm.view'],
+    ['label' => 'SDGs Desa', 'icon' => 'fas fa-bullseye', 'route' => 'cms.sdgs.index', 'permission' => 'sdgs.view'],
+
+    ['heading' => 'Infografis'],
+    ['label' => 'Bantuan Sosial', 'icon' => 'fas fa-hand-holding-heart', 'route' => 'cms.bansos.index', 'permission' => 'bansos.view'],
+    ['label' => 'Stunting', 'icon' => 'fas fa-baby', 'route' => 'cms.stunting.index', 'permission' => 'stunting.view'],
+    ['label' => 'Mutasi Penduduk', 'icon' => 'fas fa-exchange-alt', 'route' => 'cms.mutasi-penduduk.index', 'permission' => 'mutasi-penduduk.view'],
 
     ['heading' => 'Pengaturan'],
     ['label' => 'Pengguna', 'icon' => 'fas fa-user-cog', 'route' => 'cms.users.index', 'permission' => 'users.view'],

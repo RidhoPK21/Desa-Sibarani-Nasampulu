@@ -12,7 +12,7 @@ use OpenApi\Attributes as OA;
     schema: 'DusunStatistikInput',
     required: ['kategori', 'label', 'jumlah'],
     properties: [
-        new OA\Property(property: 'kategori', type: 'string', enum: ['usia', 'pendidikan', 'pekerjaan', 'agama', 'perkawinan'], example: 'pendidikan'),
+        new OA\Property(property: 'kategori', type: 'string', enum: ['usia', 'pendidikan', 'pekerjaan', 'agama', 'perkawinan', 'golongan_darah', 'kewarganegaraan'], example: 'pendidikan'),
         new OA\Property(property: 'label', type: 'string', maxLength: 100, example: 'SMA/Sederajat'),
         new OA\Property(property: 'jumlah', type: 'integer', minimum: 0, example: 120),
     ]
@@ -27,6 +27,9 @@ use OpenApi\Attributes as OA;
         new OA\Property(property: 'jumlah_kk', type: 'integer', example: 85),
         new OA\Property(property: 'penduduk_laki', type: 'integer', example: 160),
         new OA\Property(property: 'penduduk_perempuan', type: 'integer', example: 172),
+        new OA\Property(property: 'wajib_pilih_laki', description: 'Maks = penduduk_laki', type: 'integer', example: 110),
+        new OA\Property(property: 'wajib_pilih_perempuan', description: 'Maks = penduduk_perempuan', type: 'integer', example: 120),
+        new OA\Property(property: 'penduduk_sementara', type: 'integer', example: 6),
         new OA\Property(property: 'urutan', type: 'integer', nullable: true, example: 1),
         new OA\Property(property: 'statistik', description: 'Jika dikirim, statistik pada kategori yang disertakan diganti seluruhnya. Kategori yang tidak dikirim tidak berubah.', type: 'array', items: new OA\Items(ref: '#/components/schemas/DusunStatistikInput'), example: [
             ['kategori' => 'usia', 'label' => '0-5 tahun', 'jumlah' => 30],
@@ -51,6 +54,10 @@ class DusunRequest extends ApiRequest
             'jumlah_kk' => ['sometimes', 'integer', 'min:0', 'max:1000000'],
             'penduduk_laki' => ['sometimes', 'integer', 'min:0', 'max:1000000'],
             'penduduk_perempuan' => ['sometimes', 'integer', 'min:0', 'max:1000000'],
+            // wajib pilih (>= 17 tahun / sudah kawin) tidak boleh melebihi jumlah penduduk per jenis kelamin
+            'wajib_pilih_laki' => ['sometimes', 'integer', 'min:0', 'max:'.(int) $this->input('penduduk_laki', $this->route('dusun')?->penduduk_laki ?? 1000000)],
+            'wajib_pilih_perempuan' => ['sometimes', 'integer', 'min:0', 'max:'.(int) $this->input('penduduk_perempuan', $this->route('dusun')?->penduduk_perempuan ?? 1000000)],
+            'penduduk_sementara' => ['sometimes', 'integer', 'min:0', 'max:1000000'],
             'urutan' => ['nullable', 'integer', 'min:0', 'max:65000'],
             'statistik' => ['sometimes', 'array', 'max:300'],
             'statistik.*.kategori' => ['required', Rule::enum(KategoriStatistik::class)],
