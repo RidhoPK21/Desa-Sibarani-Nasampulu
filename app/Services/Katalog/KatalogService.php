@@ -26,6 +26,9 @@ abstract class KatalogService
     // kolom sumber slug sekaligus kolom pencarian utama
     protected string $titleField = 'nama';
 
+    // kolom yang difilter oleh parameter ?kategori=
+    protected string $kategoriField = 'kategori';
+
     /** @var list<string> kolom yang ikut dicari selain titleField */
     protected array $searchFields = [];
 
@@ -50,7 +53,7 @@ abstract class KatalogService
             });
         }
         if (! empty($filters['kategori'])) {
-            $query->where('kategori', $filters['kategori']);
+            $query->where($this->kategoriField, $filters['kategori']);
         }
         $this->applyFilters($query, $filters);
         $this->applyOrder($query);

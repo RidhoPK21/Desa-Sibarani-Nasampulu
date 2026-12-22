@@ -11,6 +11,8 @@ final class PermissionRegistry
     public const MODULES = [
         'dashboard' => ['Dashboard', ['view']],
         'profil-desa' => ['Profil Desa', ['view', 'update']],
+        'lembaga' => ['Lembaga Desa', ['view', 'create', 'update', 'delete']],
+        'pengaturan' => ['Pengaturan Situs', ['view', 'update']],
         'perangkat-desa' => ['Perangkat Desa', ['view', 'create', 'update', 'delete']],
         'banner' => ['Banner', ['view', 'create', 'update', 'delete']],
         'berita' => ['Berita', ['view', 'create', 'update', 'delete', 'publish']],
@@ -79,6 +81,7 @@ final class PermissionRegistry
                 'wisata.view', 'wisata.create', 'wisata.update',
                 'produk.view', 'produk.create', 'produk.update',
                 'galeri.view', 'galeri.create', 'galeri.update',
+                'lembaga.view', 'lembaga.create', 'lembaga.update',
                 'bansos.view', 'bansos.create', 'bansos.update',
                 'stunting.view', 'stunting.create', 'stunting.update',
                 'sdgs.view', 'sdgs.update',

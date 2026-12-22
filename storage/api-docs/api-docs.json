@@ -3700,6 +3700,370 @@
                 ]
             }
         },
+        "/api/v1/admin/lembaga": {
+            "get": {
+                "tags": [
+                    "Admin - Kelembagaan"
+                ],
+                "summary": "Daftar lembaga desa",
+                "description": "Permission: lembaga.view",
+                "operationId": "af413cdb8a3c2d96c2f2a7c198dd4c0b",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Page"
+                    },
+                    {
+                        "$ref": "#/components/parameters/PerPage"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Search"
+                    },
+                    {
+                        "$ref": "#/components/parameters/JenisLembaga"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Lembaga"
+                                            }
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "links": {
+                                            "$ref": "#/components/schemas/PaginationLinks"
+                                        },
+                                        "meta": {
+                                            "$ref": "#/components/schemas/PaginationMeta"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Admin - Kelembagaan"
+                ],
+                "summary": "Tambah lembaga desa",
+                "description": "Permission: lembaga.create",
+                "operationId": "d8d60ef91adc2d46e945ada4edca1dd6",
+                "requestBody": {
+                    "description": "Kirim sebagai JSON, atau multipart/form-data bila menyertakan file. Untuk update via multipart gunakan POST + field _method=PUT.",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LembagaInput"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LembagaMultipartInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Lembaga desa berhasil dibuat"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Lembaga"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/admin/lembaga/{id}": {
+            "get": {
+                "tags": [
+                    "Admin - Kelembagaan"
+                ],
+                "summary": "Detail lembaga desa",
+                "description": "Permission: lembaga.view",
+                "operationId": "9f21a3aeb715ddc9dd12384f6a8acfcd",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Lembaga"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Admin - Kelembagaan"
+                ],
+                "summary": "Ubah lembaga desa",
+                "description": "Permission: lembaga.update. Upload file: POST + _method=PUT.",
+                "operationId": "bddd39199a88b9b334748e1bc392aac6",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    }
+                ],
+                "requestBody": {
+                    "description": "Kirim sebagai JSON, atau multipart/form-data bila menyertakan file. Untuk update via multipart gunakan POST + field _method=PUT.",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LembagaInput"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LembagaMultipartInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Lembaga desa berhasil diperbarui"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Lembaga"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Admin - Kelembagaan"
+                ],
+                "summary": "Hapus lembaga desa (soft delete)",
+                "description": "Permission: lembaga.delete",
+                "operationId": "1cf7793c551cca87904d0aa29eb9c4d6",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Lembaga desa berhasil dihapus"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/api/v1/admin/activity-logs": {
             "get": {
                 "tags": [
@@ -5058,6 +5422,161 @@
                     },
                     "404": {
                         "$ref": "#/components/responses/NotFound"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/admin/pengaturan": {
+            "get": {
+                "tags": [
+                    "Admin - Situs"
+                ],
+                "summary": "Pengaturan situs",
+                "description": "Permission: pengaturan.view",
+                "operationId": "cf4792ec814204d86fc9ddbe270b0e30",
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/PengaturanSitus"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Admin - Situs"
+                ],
+                "summary": "Ubah pengaturan situs",
+                "description": "Permission: pengaturan.update. Field yang tidak dikirim tidak berubah.",
+                "operationId": "26dbd98aea9d1cab8cf58642d92fae2d",
+                "requestBody": {
+                    "description": "Kirim sebagai JSON, atau multipart/form-data bila menyertakan file. Untuk update via multipart gunakan POST + field _method=PUT.",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PengaturanSitusInput"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PengaturanSitusInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Pengaturan situs disimpan"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/PengaturanSitus"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/admin/statistik-kunjungan": {
+            "get": {
+                "tags": [
+                    "Admin - Situs"
+                ],
+                "summary": "Statistik kunjungan website (selalu tersedia untuk admin)",
+                "description": "Permission: dashboard.view",
+                "operationId": "82e95acdd9eb76dad314ce9372e7689f",
+                "responses": {
+                    "200": {
+                        "description": "Sama seperti /public/statistik-kunjungan"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
                     }
                 },
                 "security": [
@@ -10192,6 +10711,388 @@
                 }
             }
         },
+        "/api/v1/public/sotk": {
+            "get": {
+                "tags": [
+                    "Public - Kelembagaan"
+                ],
+                "summary": "Bagan SOTK pemerintah desa (pohon atasan-bawahan) per kelompok",
+                "operationId": "cdc01f3603603207cda2e31db3a1ee48",
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "example": {
+                                    "success": true,
+                                    "message": "Berhasil",
+                                    "data": {
+                                        "bagan": [
+                                            {
+                                                "id": "9d..",
+                                                "nama": "J. Sibarani",
+                                                "jabatan": "Kepala Desa",
+                                                "kelompok": {
+                                                    "value": "pimpinan",
+                                                    "label": "Pimpinan"
+                                                },
+                                                "foto_url": null,
+                                                "bawahan": [
+                                                    {
+                                                        "id": "9e..",
+                                                        "nama": "R. Sitorus",
+                                                        "jabatan": "Sekretaris Desa",
+                                                        "kelompok": {
+                                                            "value": "sekretariat",
+                                                            "label": "Sekretariat"
+                                                        },
+                                                        "foto_url": null,
+                                                        "bawahan": []
+                                                    }
+                                                ]
+                                            }
+                                        ],
+                                        "per_kelompok": [
+                                            {
+                                                "value": "pimpinan",
+                                                "label": "Pimpinan",
+                                                "perangkat": [
+                                                    {
+                                                        "nama": "J. Sibarani",
+                                                        "jabatan": "Kepala Desa"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/public/lembaga": {
+            "get": {
+                "tags": [
+                    "Public - Kelembagaan"
+                ],
+                "summary": "Daftar lembaga desa (BPD, LPM, PKK, Karang Taruna, dll.)",
+                "operationId": "8eda57eed4c1f566d928e2e68264d179",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Page"
+                    },
+                    {
+                        "$ref": "#/components/parameters/PerPage"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Search"
+                    },
+                    {
+                        "$ref": "#/components/parameters/JenisLembaga"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Lembaga"
+                                            }
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "links": {
+                                            "$ref": "#/components/schemas/PaginationLinks"
+                                        },
+                                        "meta": {
+                                            "$ref": "#/components/schemas/PaginationMeta"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                }
+            }
+        },
+        "/api/v1/public/lembaga/{slug}": {
+            "get": {
+                "tags": [
+                    "Public - Kelembagaan"
+                ],
+                "summary": "Detail lembaga beserta susunan pengurus",
+                "operationId": "a20b28ca2171bbf3a8c4b7c589574708",
+                "parameters": [
+                    {
+                        "name": "slug",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Lembaga"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                }
+            }
+        },
+        "/api/v1/public/pengaturan": {
+            "get": {
+                "tags": [
+                    "Public - Situs"
+                ],
+                "summary": "Pengaturan situs: jam layanan (+ status buka saat ini), kontak penting, tautan, teks berjalan",
+                "operationId": "9d87a53d8cb363e8c32eb1fcf70c289f",
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/PengaturanSitus"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/public/kunjungan": {
+            "post": {
+                "tags": [
+                    "Public - Situs"
+                ],
+                "summary": "Catat satu kunjungan halaman (dipanggil frontend sekali per page view)",
+                "description": "Pengunjung unik dihitung per hari dari hash IP + user agent; IP tidak disimpan. Dibatasi 60/menit per IP.",
+                "operationId": "7961d15161fb3c1b0738174acbde6edd",
+                "responses": {
+                    "204": {
+                        "description": "Tercatat"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/api/v1/public/statistik-kunjungan": {
+            "get": {
+                "tags": [
+                    "Public - Situs"
+                ],
+                "summary": "Statistik pengunjung: hari ini, kemarin, minggu ini, bulan ini, total, 30 hari terakhir",
+                "operationId": "2d230515e0850b53f5b99aaaa4c096c0",
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "example": {
+                                    "success": true,
+                                    "message": "Berhasil",
+                                    "data": {
+                                        "hari_ini": {
+                                            "kunjungan": 120,
+                                            "pengunjung": 45
+                                        },
+                                        "kemarin": {
+                                            "kunjungan": 98,
+                                            "pengunjung": 40
+                                        },
+                                        "minggu_ini": {
+                                            "kunjungan": 560,
+                                            "pengunjung": 210
+                                        },
+                                        "bulan_ini": {
+                                            "kunjungan": 2300,
+                                            "pengunjung": 880
+                                        },
+                                        "total": {
+                                            "kunjungan": 45210,
+                                            "pengunjung": 15022
+                                        },
+                                        "harian_30_hari": [
+                                            {
+                                                "tanggal": "2026-12-22",
+                                                "kunjungan": 120,
+                                                "pengunjung": 45
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                }
+            }
+        },
+        "/api/v1/public/cari": {
+            "get": {
+                "tags": [
+                    "Public - Situs"
+                ],
+                "summary": "Pencarian global konten publik",
+                "description": "Mencari di berita, kegiatan, potensi, wisata, produk, lokasi, lembaga, galeri, dan dokumen PPID. Hasil dikelompokkan per jenis.",
+                "operationId": "ad02c240e387cd54e91d3b00fb7102b5",
+                "parameters": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "minLength": 3
+                        },
+                        "example": "danau"
+                    },
+                    {
+                        "name": "jenis",
+                        "in": "query",
+                        "description": "Batasi jenis, pisahkan koma",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "berita,wisata"
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Hasil per jenis (1–20, default 5)",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "example": {
+                                    "success": true,
+                                    "message": "Berhasil",
+                                    "data": {
+                                        "q": "danau",
+                                        "total": 3,
+                                        "hasil": {
+                                            "wisata": [
+                                                {
+                                                    "jenis": "wisata",
+                                                    "judul": "Pantai Pasir Putih",
+                                                    "ringkasan": "Pantai di tepi Danau Toba",
+                                                    "slug": "pantai-pasir-putih"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
         "/api/v1/public/beranda": {
             "get": {
                 "tags": [
@@ -12022,6 +12923,109 @@
                     }
                 ]
             },
+            "LembagaInput": {
+                "required": [
+                    "jenis",
+                    "nama"
+                ],
+                "properties": {
+                    "jenis": {
+                        "type": "string",
+                        "example": "bpd",
+                        "enum": [
+                            "bpd",
+                            "lpm",
+                            "pkk",
+                            "karang_taruna",
+                            "linmas",
+                            "posyandu",
+                            "bumdes",
+                            "lembaga_adat",
+                            "kelompok_tani",
+                            "lainnya"
+                        ]
+                    },
+                    "nama": {
+                        "type": "string",
+                        "example": "Badan Permusyawaratan Desa Sibarani Nasampulu"
+                    },
+                    "singkatan": {
+                        "type": "string",
+                        "example": "BPD",
+                        "nullable": true
+                    },
+                    "ringkasan": {
+                        "type": "string",
+                        "nullable": true,
+                        "maxLength": 500
+                    },
+                    "konten": {
+                        "description": "Tugas & fungsi (HTML)",
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "dasar_hukum": {
+                        "type": "string",
+                        "example": "Permendagri 110/2016",
+                        "nullable": true
+                    },
+                    "alamat": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "kontak": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "urutan": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "is_published": {
+                        "type": "boolean",
+                        "example": true
+                    },
+                    "hapus_gambar": {
+                        "type": "boolean",
+                        "example": false
+                    },
+                    "pengurus": {
+                        "description": "Mengganti seluruh susunan pengurus bila dikirim; urutan mengikuti array",
+                        "type": "array",
+                        "items": {
+                            "properties": {
+                                "nama": {
+                                    "type": "string",
+                                    "example": "J. Sitorus"
+                                },
+                                "jabatan": {
+                                    "type": "string",
+                                    "example": "Ketua"
+                                }
+                            },
+                            "type": "object"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "LembagaMultipartInput": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/LembagaInput"
+                    },
+                    {
+                        "properties": {
+                            "gambar": {
+                                "description": "Logo/foto, jpg/png/webp maks 4MB",
+                                "type": "string",
+                                "format": "binary"
+                            }
+                        },
+                        "type": "object"
+                    }
+                ]
+            },
             "LokasiInput": {
                 "required": [
                     "kategori",
@@ -12208,6 +13212,89 @@
                 },
                 "type": "object"
             },
+            "PengaturanSitusInput": {
+                "properties": {
+                    "jam_layanan": {
+                        "description": "Hari tanpa jam = tutup",
+                        "type": "array",
+                        "items": {
+                            "properties": {
+                                "hari": {
+                                    "type": "string",
+                                    "enum": [
+                                        "senin",
+                                        "selasa",
+                                        "rabu",
+                                        "kamis",
+                                        "jumat",
+                                        "sabtu",
+                                        "minggu"
+                                    ]
+                                },
+                                "buka": {
+                                    "type": "string",
+                                    "example": "08:00",
+                                    "nullable": true
+                                },
+                                "tutup": {
+                                    "type": "string",
+                                    "example": "15:00",
+                                    "nullable": true
+                                }
+                            },
+                            "type": "object"
+                        }
+                    },
+                    "kontak_penting": {
+                        "type": "array",
+                        "items": {
+                            "properties": {
+                                "nama": {
+                                    "type": "string",
+                                    "example": "Puskesmas Laguboti"
+                                },
+                                "nomor": {
+                                    "type": "string",
+                                    "example": "0632-331234"
+                                },
+                                "keterangan": {
+                                    "type": "string",
+                                    "example": "24 jam",
+                                    "nullable": true
+                                }
+                            },
+                            "type": "object"
+                        }
+                    },
+                    "tautan_terkait": {
+                        "type": "array",
+                        "items": {
+                            "properties": {
+                                "label": {
+                                    "type": "string",
+                                    "example": "Kabupaten Toba"
+                                },
+                                "url": {
+                                    "type": "string",
+                                    "example": "https://tobakab.go.id"
+                                }
+                            },
+                            "type": "object"
+                        }
+                    },
+                    "teks_berjalan": {
+                        "type": "string",
+                        "example": "Pembayaran PBB dibuka hingga 31 Agustus.",
+                        "nullable": true,
+                        "maxLength": 500
+                    },
+                    "tampilkan_statistik_kunjungan": {
+                        "type": "boolean",
+                        "example": true
+                    }
+                },
+                "type": "object"
+            },
             "PerangkatDesaInput": {
                 "required": [
                     "nama",
@@ -12223,6 +13310,22 @@
                         "type": "string",
                         "example": "Kepala Desa",
                         "maxLength": 100
+                    },
+                    "kelompok": {
+                        "type": "string",
+                        "example": "pimpinan",
+                        "enum": [
+                            "pimpinan",
+                            "sekretariat",
+                            "pelaksana_teknis",
+                            "kewilayahan"
+                        ]
+                    },
+                    "atasan_id": {
+                        "description": "Atasan langsung (bagan SOTK); bukan diri sendiri/bawahan",
+                        "type": "string",
+                        "format": "uuid",
+                        "nullable": true
                     },
                     "nip": {
                         "type": "string",
@@ -13749,6 +14852,77 @@
                 },
                 "type": "object"
             },
+            "Lembaga": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "jenis": {
+                        "$ref": "#/components/schemas/Option"
+                    },
+                    "nama": {
+                        "type": "string"
+                    },
+                    "singkatan": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "slug": {
+                        "type": "string"
+                    },
+                    "ringkasan": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "konten": {
+                        "description": "Hanya pada detail",
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "dasar_hukum": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "alamat": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "kontak": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "gambar_url": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "jumlah_pengurus": {
+                        "type": "integer"
+                    },
+                    "pengurus": {
+                        "description": "Hanya pada detail",
+                        "type": "array",
+                        "items": {
+                            "properties": {
+                                "nama": {
+                                    "type": "string"
+                                },
+                                "jabatan": {
+                                    "type": "string"
+                                }
+                            },
+                            "type": "object"
+                        }
+                    },
+                    "urutan": {
+                        "type": "integer"
+                    },
+                    "is_published": {
+                        "type": "boolean"
+                    }
+                },
+                "type": "object"
+            },
             "Lokasi": {
                 "properties": {
                     "id": {
@@ -13980,6 +15154,65 @@
                     }
                 ]
             },
+            "PengaturanSitus": {
+                "properties": {
+                    "jam_layanan": {
+                        "type": "array",
+                        "items": {
+                            "properties": {
+                                "hari": {
+                                    "type": "string"
+                                },
+                                "buka": {
+                                    "type": "string",
+                                    "nullable": true
+                                },
+                                "tutup": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            },
+                            "type": "object"
+                        }
+                    },
+                    "status_layanan": {
+                        "description": "Dihitung saat request (zona waktu aplikasi)",
+                        "properties": {
+                            "buka": {
+                                "type": "boolean"
+                            },
+                            "hari": {
+                                "type": "string"
+                            },
+                            "jam": {
+                                "type": "string",
+                                "nullable": true
+                            }
+                        },
+                        "type": "object"
+                    },
+                    "kontak_penting": {
+                        "type": "array",
+                        "items": {
+                            "type": "object"
+                        }
+                    },
+                    "tautan_terkait": {
+                        "type": "array",
+                        "items": {
+                            "type": "object"
+                        }
+                    },
+                    "teks_berjalan": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "tampilkan_statistik_kunjungan": {
+                        "type": "boolean"
+                    }
+                },
+                "type": "object"
+            },
             "PerangkatDesa": {
                 "properties": {
                     "id": {
@@ -13994,6 +15227,14 @@
                     "jabatan": {
                         "type": "string",
                         "example": "Kepala Desa"
+                    },
+                    "kelompok": {
+                        "$ref": "#/components/schemas/Option"
+                    },
+                    "atasan_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "nullable": true
                     },
                     "nip": {
                         "description": "Hanya untuk admin",
@@ -15065,6 +16306,27 @@
                     "type": "boolean"
                 }
             },
+            "JenisLembaga": {
+                "name": "kategori",
+                "in": "query",
+                "description": "Jenis lembaga",
+                "required": false,
+                "schema": {
+                    "type": "string",
+                    "enum": [
+                        "bpd",
+                        "lpm",
+                        "pkk",
+                        "karang_taruna",
+                        "linmas",
+                        "posyandu",
+                        "bumdes",
+                        "lembaga_adat",
+                        "kelompok_tani",
+                        "lainnya"
+                    ]
+                }
+            },
             "Tahun": {
                 "name": "tahun",
                 "in": "query",
@@ -15135,6 +16397,22 @@
         },
         {
             "name": "Admin - Log"
+        },
+        {
+            "name": "Admin - Kelembagaan",
+            "description": "Lembaga desa & pengurus (SOTK lewat perangkat desa)"
+        },
+        {
+            "name": "Admin - Situs",
+            "description": "Pengaturan situs & statistik kunjungan"
+        },
+        {
+            "name": "Public - Kelembagaan",
+            "description": "Bagan SOTK dan lembaga desa"
+        },
+        {
+            "name": "Public - Situs",
+            "description": "Pengaturan situs, pencatatan & statistik kunjungan, pencarian global"
         },
         {
             "name": "Admin - Infografis",

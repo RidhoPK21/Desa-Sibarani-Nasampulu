@@ -22,7 +22,7 @@ class PerangkatDesaController extends Controller
 
     public function create(): View
     {
-        return view('cms.perangkat-desa.form', ['item' => new PerangkatDesa(['is_active' => true])]);
+        return view('cms.perangkat-desa.form', ['item' => new PerangkatDesa(['is_active' => true]), 'atasan' => $this->opsiAtasan()]);
     }
 
     public function store(PerangkatDesaRequest $request): RedirectResponse
@@ -34,7 +34,7 @@ class PerangkatDesaController extends Controller
 
     public function edit(PerangkatDesa $perangkatDesa): View
     {
-        return view('cms.perangkat-desa.form', ['item' => $perangkatDesa]);
+        return view('cms.perangkat-desa.form', ['item' => $perangkatDesa, 'atasan' => $this->opsiAtasan($perangkatDesa)]);
     }
 
     public function update(PerangkatDesaRequest $request, PerangkatDesa $perangkatDesa): RedirectResponse
@@ -56,5 +56,12 @@ class PerangkatDesaController extends Controller
         $this->service->delete($perangkatDesa);
 
         return redirect()->route('cms.perangkat-desa.index')->with('success', 'Perangkat desa berhasil dihapus.');
+    }
+
+    /** @return array<string, string> */
+    private function opsiAtasan(?PerangkatDesa $kecuali = null): array
+    {
+        return PerangkatDesa::query()->ordered()->when($kecuali, fn ($q) => $q->whereNotIn('id', $kecuali->idTurunan()))
+            ->get(['id', 'nama', 'jabatan'])->mapWithKeys(fn ($p) => [$p->id => "{$p->jabatan} — {$p->nama}"])->all();
     }
 }

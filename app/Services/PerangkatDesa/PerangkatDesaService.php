@@ -19,7 +19,7 @@ class PerangkatDesaService
     /** @return Collection<int, PerangkatDesa> */
     public function list(bool $onlyActive): Collection
     {
-        return PerangkatDesa::query()->when($onlyActive, fn ($q) => $q->where('is_active', true))->ordered()->get();
+        return PerangkatDesa::query()->when($onlyActive, fn ($q) => $q->where('is_active', true))->with('atasan:id,jabatan')->ordered()->get();
     }
 
     /** @param array<string, mixed> $data */

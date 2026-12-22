@@ -7,6 +7,7 @@ return [
     ['heading' => 'Profil & Pemerintahan'],
     ['label' => 'Profil Desa', 'icon' => 'fas fa-landmark', 'route' => 'cms.profil-desa.edit', 'permission' => 'profil-desa.view'],
     ['label' => 'Perangkat Desa', 'icon' => 'fas fa-user-tie', 'route' => 'cms.perangkat-desa.index', 'permission' => 'perangkat-desa.view'],
+    ['label' => 'Lembaga Desa', 'icon' => 'fas fa-sitemap', 'route' => 'cms.lembaga.index', 'permission' => 'lembaga.view'],
     ['label' => 'Dusun & Penduduk', 'icon' => 'fas fa-users', 'route' => 'cms.dusun.index', 'permission' => 'dusun.view'],
 
     ['heading' => 'Konten'],
@@ -37,6 +38,7 @@ return [
     ['label' => 'Mutasi Penduduk', 'icon' => 'fas fa-exchange-alt', 'route' => 'cms.mutasi-penduduk.index', 'permission' => 'mutasi-penduduk.view'],
 
     ['heading' => 'Pengaturan'],
+    ['label' => 'Pengaturan Situs', 'icon' => 'fas fa-sliders-h', 'route' => 'cms.pengaturan.edit', 'permission' => 'pengaturan.view'],
     ['label' => 'Pengguna', 'icon' => 'fas fa-user-cog', 'route' => 'cms.users.index', 'permission' => 'users.view'],
     ['label' => 'Role & Hak Akses', 'icon' => 'fas fa-user-shield', 'route' => 'cms.roles.index', 'permission' => 'roles.view'],
     ['label' => 'Log Aktivitas', 'icon' => 'fas fa-history', 'route' => 'cms.activity-logs.index', 'permission' => 'activity-log.view'],

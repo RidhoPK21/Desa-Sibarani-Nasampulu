@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Api\V1\Admin;
 
+use App\Enums\JenisLembaga;
 use App\Enums\KategoriLokasi;
 use App\Enums\KategoriPotensi;
 use App\Enums\KategoriProduk;
@@ -14,7 +15,7 @@ class KatalogListRequest extends ListRequest
 {
     protected array $booleanFields = ['unggulan', 'tersedia'];
 
-    private const KATEGORI = ['lokasi' => KategoriLokasi::class, 'peta' => KategoriLokasi::class, 'potensi' => KategoriPotensi::class, 'produk' => KategoriProduk::class];
+    private const KATEGORI = ['lokasi' => KategoriLokasi::class, 'peta' => KategoriLokasi::class, 'potensi' => KategoriPotensi::class, 'produk' => KategoriProduk::class, 'lembaga' => JenisLembaga::class];
 
     protected function filterRules(): array
     {

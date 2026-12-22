@@ -12,6 +12,7 @@ use App\Models\Dusun;
 use App\Models\Galeri;
 use App\Models\Idm;
 use App\Models\Kegiatan;
+use App\Models\Lembaga;
 use App\Models\Lokasi;
 use App\Models\MutasiPenduduk;
 use App\Models\Pengaduan;
@@ -28,7 +29,9 @@ use App\Services\Apbdes\ApbdesService;
 use App\Services\Dusun\DusunService;
 use App\Services\Pengaduan\PengaduanService;
 use App\Services\PermohonanInformasi\PermohonanInformasiService;
+use App\Services\Situs\PengaturanSitusService;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -172,6 +175,7 @@ class DemoDataSeeder extends Seeder
         $this->layananWarga();
         $this->katalog();
         $this->infografis();
+        $this->kelembagaan();
     }
 
     // aduan & permohonan ppid contoh dengan status beragam, dibuat lewat service agar nomor/batas waktu valid
@@ -381,6 +385,71 @@ class DemoDataSeeder extends Seeder
                     'lahir_laki' => $acak % 3, 'lahir_perempuan' => ($acak + 1) % 3, 'meninggal_laki' => $acak % 2, 'meninggal_perempuan' => ($bulan % 4 === 0) ? 1 : 0,
                     'datang_laki' => $acak % 2, 'datang_perempuan' => ($acak + 2) % 3, 'pindah_laki' => ($acak + 1) % 2, 'pindah_perempuan' => $acak % 2]);
             }
+        }
+    }
+
+    private function kelembagaan(): void
+    {
+        // sotk: kelompok & atasan ditebak dari jabatan perangkat contoh
+        $perangkat = PerangkatDesa::query()->get();
+        $kades = $perangkat->first(fn ($p) => str_contains($p->jabatan, 'Kepala Desa'));
+        $sekdes = $perangkat->first(fn ($p) => str_contains($p->jabatan, 'Sekretaris'));
+        foreach ($perangkat as $p) {
+            [$kelompok, $atasan] = match (true) {
+                $p->is($kades) => ['pimpinan', null],
+                $p->is($sekdes) => ['sekretariat', $kades?->id],
+                str_starts_with($p->jabatan, 'Kaur') => ['sekretariat', $sekdes?->id],
+                str_starts_with($p->jabatan, 'Kepala Dusun') => ['kewilayahan', $kades?->id],
+                default => ['pelaksana_teknis', $kades?->id],
+            };
+            $p->update(['kelompok' => $kelompok, 'atasan_id' => $atasan]);
+        }
+
+        if (! Lembaga::query()->exists()) {
+            $lembaga = [
+                ['bpd', 'Badan Permusyawaratan Desa', 'BPD', 'Menyalurkan aspirasi masyarakat, membahas dan menyepakati Perdes bersama Kepala Desa, serta mengawasi kinerja pemerintah desa.', 'Permendagri 110/2016', [['Ketua', 'M. Simanjuntak'], ['Wakil Ketua', 'R. Hutapea'], ['Sekretaris', 'L. Sibarani'], ['Anggota', 'T. Pardede'], ['Anggota', 'S. Manurung']]],
+                ['lpm', 'Lembaga Pemberdayaan Masyarakat', 'LPM', 'Mitra pemerintah desa dalam menyusun rencana pembangunan partisipatif dan menggerakkan swadaya gotong royong.', 'Permendagri 18/2018', [['Ketua', 'H. Situmorang'], ['Sekretaris', 'D. Sitorus'], ['Bendahara', 'E. Napitupulu']]],
+                ['pkk', 'Tim Penggerak PKK', 'TP-PKK', 'Menggerakkan 10 program pokok PKK untuk kesejahteraan keluarga, termasuk posyandu dan pencegahan stunting.', null, [['Ketua', 'Ny. Sibarani'], ['Wakil Ketua', 'Ny. Sitorus'], ['Sekretaris', 'R. Simatupang'], ['Bendahara', 'M. Siahaan']]],
+                ['karang_taruna', 'Karang Taruna Nasampulu Bersatu', 'Karang Taruna', 'Wadah pengembangan generasi muda: olahraga, seni budaya, kewirausahaan, dan aksi sosial.', 'Permensos 25/2019', [['Ketua', 'A. Sibarani'], ['Sekretaris', 'J. Marpaung'], ['Bendahara', 'N. Lumbantobing']]],
+                ['linmas', 'Satuan Perlindungan Masyarakat', 'Linmas', 'Membantu ketenteraman, ketertiban, dan penanggulangan bencana di tingkat desa.', null, [['Kepala Satuan', 'P. Sinaga']]],
+                ['bumdes', 'BUMDes Maju Bersama', 'BUMDes', 'Mengelola unit usaha desa: simpan pinjam, penyewaan perahu wisata, dan pemasaran produk UMKM.', 'PP 11/2021', [['Direktur', 'B. Siregar'], ['Sekretaris', 'K. Tampubolon'], ['Bendahara', 'F. Sitompul']]],
+            ];
+            foreach ($lembaga as $i => [$jenis, $nama, $singkatan, $ringkasan, $dasar, $pengurus]) {
+                $l = Lembaga::create(['jenis' => $jenis, 'nama' => $nama, 'singkatan' => $singkatan, 'slug' => Str::slug($nama), 'ringkasan' => $ringkasan,
+                    'konten' => "<p>{$ringkasan}</p>", 'dasar_hukum' => $dasar, 'alamat' => 'Kantor Desa Sibarani Nasampulu', 'urutan' => $i + 1, 'is_published' => true]);
+                foreach ($pengurus as $u => [$jabatan, $orang]) {
+                    $l->pengurus()->create(['jabatan' => $jabatan, 'nama' => $orang, 'urutan' => $u + 1]);
+                }
+            }
+        }
+
+        $pengaturan = app(PengaturanSitusService::class)->get();
+        if (empty($pengaturan->kontak_penting)) {
+            $pengaturan->update([
+                'kontak_penting' => [
+                    ['nama' => 'Kantor Desa', 'nomor' => '0632-000000', 'keterangan' => 'Jam kerja'],
+                    ['nama' => 'Poskesdes', 'nomor' => '081260000101', 'keterangan' => 'Bidan desa'],
+                    ['nama' => 'Puskesmas Kecamatan', 'nomor' => '0632-000001', 'keterangan' => '24 jam'],
+                    ['nama' => 'Polsek', 'nomor' => '110', 'keterangan' => 'Darurat'],
+                    ['nama' => 'Pemadam Kebakaran', 'nomor' => '113', 'keterangan' => 'Darurat'],
+                    ['nama' => 'Ambulans', 'nomor' => '119', 'keterangan' => 'Darurat'],
+                ],
+                'tautan_terkait' => [
+                    ['label' => 'Kementerian Desa PDTT', 'url' => 'https://kemendesa.go.id'],
+                    ['label' => 'Sistem Informasi Desa (SID) Kemendesa', 'url' => 'https://sid.kemendesa.go.id'],
+                ],
+                'teks_berjalan' => 'Selamat datang di website resmi Desa Sibarani Nasampulu. Pelayanan administrasi buka Senin–Jumat pukul 08.00–15.00.',
+            ]);
+        }
+
+        if (! DB::table('statistik_kunjungan')->exists()) {
+            $rows = [];
+            for ($i = 59; $i >= 0; $i--) {
+                $tgl = now()->subDays($i);
+                $dasar = 40 + (int) (20 * sin($i / 4)) + ($tgl->isWeekend() ? 25 : 0) + (60 - $i);
+                $rows[] = ['tanggal' => $tgl->toDateString(), 'kunjungan' => $dasar * 3, 'pengunjung' => $dasar];
+            }
+            DB::table('statistik_kunjungan')->insert($rows);
         }
     }
 }

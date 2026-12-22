@@ -63,6 +63,9 @@ class AppServiceProvider extends ServiceProvider
         // pelacakan status: cegah tebak-tebakan nomor tiket
         RateLimiter::for('lacak', fn (Request $request) => Limit::perMinute(10)->by('lacak:'.$request->ip())->response($tooMany));
 
+        RateLimiter::for('kunjungan', fn (Request $request) => Limit::perMinute(60)->by('kunjungan:'.$request->ip())->response($tooMany));
+        RateLimiter::for('cari', fn (Request $request) => Limit::perMinute(30)->by('cari:'.$request->ip())->response($tooMany));
+
         RateLimiter::for('public', fn (Request $request) => Limit::perMinute(120)->by('public:'.$request->ip())->response($tooMany));
 
         RateLimiter::for('admin', fn (Request $request) => Limit::perMinute(180)

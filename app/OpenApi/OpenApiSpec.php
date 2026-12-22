@@ -32,6 +32,10 @@ use OpenApi\Attributes as OA;
 #[OA\Tag(name: 'Admin - Pengguna')]
 #[OA\Tag(name: 'Admin - Role & Permission')]
 #[OA\Tag(name: 'Admin - Log')]
+#[OA\Tag(name: 'Admin - Kelembagaan', description: 'Lembaga desa & pengurus (SOTK lewat perangkat desa)')]
+#[OA\Tag(name: 'Admin - Situs', description: 'Pengaturan situs & statistik kunjungan')]
+#[OA\Tag(name: 'Public - Kelembagaan', description: 'Bagan SOTK dan lembaga desa')]
+#[OA\Tag(name: 'Public - Situs', description: 'Pengaturan situs, pencatatan & statistik kunjungan, pencarian global')]
 #[OA\Tag(name: 'Admin - Infografis', description: 'Bansos, stunting, SDGs Desa, mutasi penduduk')]
 #[OA\Tag(name: 'Public - Infografis', description: 'Payload siap grafik; parameter tahun opsional (default data terbaru)')]
 #[OA\Tag(name: 'Admin - Katalog Desa', description: 'Peta/lokasi, potensi, wisata, produk UMKM, galeri')]
@@ -72,5 +76,6 @@ use OpenApi\Attributes as OA;
 #[OA\Parameter(parameter: 'DusunId', name: 'dusun_id', in: 'query', required: false, schema: new OA\Schema(type: 'string', format: 'uuid'))]
 #[OA\Parameter(parameter: 'Unggulan', name: 'unggulan', in: 'query', required: false, description: 'Hanya wisata unggulan', schema: new OA\Schema(type: 'boolean'))]
 #[OA\Parameter(parameter: 'Tersedia', name: 'tersedia', in: 'query', required: false, description: 'Filter ketersediaan produk', schema: new OA\Schema(type: 'boolean'))]
+#[OA\Parameter(parameter: 'JenisLembaga', name: 'kategori', in: 'query', required: false, description: 'Jenis lembaga', schema: new OA\Schema(type: 'string', enum: ['bpd', 'lpm', 'pkk', 'karang_taruna', 'linmas', 'posyandu', 'bumdes', 'lembaga_adat', 'kelompok_tani', 'lainnya']))]
 #[OA\Parameter(parameter: 'Tahun', name: 'tahun', in: 'query', required: false, schema: new OA\Schema(type: 'integer'), example: 2026)]
 class OpenApiSpec {}

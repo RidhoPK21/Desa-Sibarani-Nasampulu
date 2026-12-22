@@ -14,6 +14,7 @@ use App\Services\Dusun\DusunService;
 use App\Services\Kegiatan\KegiatanService;
 use App\Services\Pengaduan\PengaduanService;
 use App\Services\PermohonanInformasi\PermohonanInformasiService;
+use App\Services\Situs\StatistikKunjunganService;
 use App\Support\Layanan;
 use Illuminate\View\View;
 use Spatie\Activitylog\Models\Activity;
@@ -41,6 +42,7 @@ class DashboardController extends Controller
                 'permohonan_terlambat' => $permohonan['terlambat'],
             ],
             'penduduk' => $dusun->aggregate(),
+            'kunjungan' => app(StatistikKunjunganService::class)->ringkasan(),
             'apbdes' => $apbdes,
             'ringkasan' => $apbdes ? ApbdesSummary::fromItems($apbdes) : null,
             'idm' => Idm::query()->orderBy('tahun')->get(),

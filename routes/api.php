@@ -10,10 +10,12 @@ use App\Http\Controllers\Api\V1\Admin\DusunController;
 use App\Http\Controllers\Api\V1\Admin\GaleriController;
 use App\Http\Controllers\Api\V1\Admin\IdmController;
 use App\Http\Controllers\Api\V1\Admin\KegiatanController;
+use App\Http\Controllers\Api\V1\Admin\LembagaController;
 use App\Http\Controllers\Api\V1\Admin\LogController;
 use App\Http\Controllers\Api\V1\Admin\LokasiController;
 use App\Http\Controllers\Api\V1\Admin\MutasiPendudukController;
 use App\Http\Controllers\Api\V1\Admin\PengaduanController;
+use App\Http\Controllers\Api\V1\Admin\PengaturanSitusController;
 use App\Http\Controllers\Api\V1\Admin\PerangkatDesaController;
 use App\Http\Controllers\Api\V1\Admin\PermohonanInformasiController;
 use App\Http\Controllers\Api\V1\Admin\PotensiController;
@@ -28,6 +30,7 @@ use App\Http\Controllers\Api\V1\Auth\AuthController;
 use App\Http\Controllers\Api\V1\Public\InfografisController;
 use App\Http\Controllers\Api\V1\Public\KatalogController;
 use App\Http\Controllers\Api\V1\Public\LayananController;
+use App\Http\Controllers\Api\V1\Public\PortalController;
 use App\Http\Controllers\Api\V1\Public\PublicController;
 use Illuminate\Support\Facades\Route;
 
@@ -64,6 +67,19 @@ Route::prefix('v1')->group(function () {
         Route::get('idm', 'idm')->name('idm.index');
         Route::get('dusun', 'dusun')->name('dusun.index');
         Route::get('statistik-penduduk', 'statistikPenduduk')->name('statistik-penduduk');
+    });
+
+    // ===== Portal: kelembagaan, pengaturan, kunjungan, pencarian (publik) =====
+    Route::prefix('public')->name('public.')->controller(PortalController::class)->group(function () {
+        Route::middleware('throttle:public')->group(function () {
+            Route::get('sotk', 'sotk')->name('sotk');
+            Route::get('lembaga', 'lembagaIndex')->name('lembaga.index');
+            Route::get('lembaga/{slug}', 'lembagaShow')->where('slug', '[a-z0-9-]+')->name('lembaga.show');
+            Route::get('pengaturan', 'pengaturan')->name('pengaturan');
+            Route::get('statistik-kunjungan', 'statistikKunjungan')->name('statistik-kunjungan');
+        });
+        Route::post('kunjungan', 'catatKunjungan')->middleware('throttle:kunjungan')->name('kunjungan');
+        Route::get('cari', 'cari')->middleware('throttle:cari')->name('cari');
     });
 
     // ===== Infografis (publik) =====
@@ -134,7 +150,7 @@ Route::prefix('v1')->group(function () {
         Route::pattern('role', '[0-9]+');
         Route::pattern('pengaduan', '[0-9a-fA-F-]{36}');
         Route::pattern('permohonan', '[0-9a-fA-F-]{36}');
-        foreach (['lokasi', 'potensi', 'wisata', 'produk', 'galeri', 'bansos', 'stunting', 'mutasiPenduduk'] as $p) {
+        foreach (['lokasi', 'potensi', 'wisata', 'produk', 'galeri', 'bansos', 'stunting', 'mutasiPenduduk', 'lembaga'] as $p) {
             Route::pattern($p, '[0-9a-fA-F-]{36}');
         }
 
@@ -142,6 +158,10 @@ Route::prefix('v1')->group(function () {
         $crud('banner', BannerController::class, 'banner', 'banner', [['put', 'urutan', 'reorder', 'update']]);
         $crud('berita', BeritaController::class, 'berita', 'berita', [['patch', '{berita}/publish', 'publish', 'publish']]);
         $crud('kegiatan', KegiatanController::class, 'kegiatan', 'kegiatan');
+        $crud('lembaga', LembagaController::class, 'lembaga', 'lembaga');
+        Route::get('pengaturan', [PengaturanSitusController::class, 'show'])->middleware('permission:pengaturan.view')->name('pengaturan.show');
+        Route::put('pengaturan', [PengaturanSitusController::class, 'update'])->middleware('permission:pengaturan.update')->name('pengaturan.update');
+        Route::get('statistik-kunjungan', [PengaturanSitusController::class, 'statistikKunjungan'])->middleware('permission:dashboard.view')->name('statistik-kunjungan');
         $crud('bansos', BansosController::class, 'bansos', 'bansos');
         $crud('stunting', StuntingController::class, 'stunting', 'stunting');
         $crud('mutasi-penduduk', MutasiPendudukController::class, 'mutasi-penduduk', 'mutasiPenduduk');

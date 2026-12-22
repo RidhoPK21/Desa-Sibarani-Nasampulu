@@ -32,7 +32,7 @@
                                 <span class="fw-semi-bold">{{ $item->nama }}</span>
                             </div>
                         </td>
-                        <td>{{ $item->jabatan }}</td>
+                        <td>{{ $item->jabatan }}<div class="fs-11 text-500">{{ $item->kelompok->label() }}{{ $item->atasan ? ' · atasan: '.$item->atasan->jabatan : '' }}</div></td>
                         <td class="text-700">{{ $item->nip ?? '-' }}</td>
                         <td><span class="badge {{ $item->is_active ? 'badge-subtle-success' : 'badge-subtle-secondary' }}">{{ $item->is_active ? 'Aktif' : 'Nonaktif' }}</span></td>
                         <td class="cms-col-aksi">

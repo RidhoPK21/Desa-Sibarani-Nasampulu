@@ -152,3 +152,35 @@ document.addEventListener('DOMContentLoaded', function () {
         setTimeout(function () { map.invalidateSize(); }, 300);
     });
 });
+
+/* repeater baris generik: <div data-repeater="nama_field"> berisi [data-repeater-body], <template>, tombol [data-repeater-add].
+   setiap baris [data-repeater-row]; tombol .js-remove menghapus, .js-up memindah ke atas; name diindeks ulang nama[i][...] */
+(function () {
+    document.querySelectorAll('[data-repeater]').forEach(function (box) {
+        var name = box.dataset.repeater;
+        var body = box.querySelector('[data-repeater-body]');
+        var tpl = box.querySelector('template').innerHTML;
+        var empty = box.querySelector('[data-repeater-empty]');
+        var pola = new RegExp('^' + name.replace(/[-_]/g, '\\$&') + '\\[(\\d+|__i__)\\]');
+        function reindex() {
+            body.querySelectorAll('[data-repeater-row]').forEach(function (row, i) {
+                row.querySelectorAll('[name]').forEach(function (el) { el.name = el.name.replace(pola, name + '[' + i + ']'); });
+            });
+            if (empty) { empty.classList.toggle('d-none', body.querySelectorAll('[data-repeater-row]').length > 0); }
+        }
+        box.querySelector('[data-repeater-add]').addEventListener('click', function () {
+            body.insertAdjacentHTML('beforeend', tpl);
+            reindex();
+            var rows = body.querySelectorAll('[data-repeater-row]');
+            var first = rows[rows.length - 1].querySelector('input,select');
+            if (first) { first.focus(); }
+        });
+        body.addEventListener('click', function (e) {
+            var row = e.target.closest('[data-repeater-row]');
+            if (!row) { return; }
+            if (e.target.closest('.js-remove')) { row.remove(); reindex(); }
+            if (e.target.closest('.js-up') && row.previousElementSibling) { body.insertBefore(row, row.previousElementSibling); reindex(); }
+        });
+        reindex();
+    });
+})();

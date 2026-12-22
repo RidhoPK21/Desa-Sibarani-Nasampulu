@@ -18,6 +18,8 @@
                 <datalist id="jabatan-list">
                     @foreach (['Kepala Desa', 'Sekretaris Desa', 'Kaur Keuangan', 'Kaur Perencanaan', 'Kaur Tata Usaha dan Umum', 'Kasi Pemerintahan', 'Kasi Kesejahteraan', 'Kasi Pelayanan', 'Kepala Dusun'] as $j)<option value="{{ $j }}">@endforeach
                 </datalist>
+                <x-cms.select name="kelompok" label="Kelompok (SOTK)" col="col-md-6" :options="array_column(\App\Enums\KelompokPerangkat::options(), 'label', 'value')" :value="$item->kelompok" :placeholder="false" />
+                <x-cms.select name="atasan_id" label="Atasan Langsung" col="col-md-6" :options="$atasan" :value="$item->atasan_id" placeholder="— Puncak struktur —" search />
                 <x-cms.input name="nip" label="NIP / NIPD" :value="$item->nip" maxlength="30" inputmode="numeric" help="Hanya tampil di CMS, tidak dipublikasikan." />
                 <x-cms.switch name="is_active" label="Masih menjabat (tampil di website)" :checked="$item->is_active" />
             </div>

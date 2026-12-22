@@ -36,6 +36,31 @@
     @endforeach
 </div>
 
+<div class="card mb-3">
+    <div class="card-header border-bottom border-200 d-flex justify-content-between align-items-center">
+        <h6 class="mb-0">Pengunjung Website</h6>
+        <span class="fs-11 text-500">kunjungan / pengunjung unik</span>
+    </div>
+    <div class="card-body">
+        <div class="row g-3 align-items-center">
+            <div class="col-lg-4">
+                <div class="row g-2 text-center">
+                    @foreach (['hari_ini' => 'Hari Ini', 'kemarin' => 'Kemarin', 'minggu_ini' => 'Minggu Ini', 'bulan_ini' => 'Bulan Ini', 'total' => 'Total'] as $k => $label)
+                        <div class="{{ $k === 'total' ? 'col-12' : 'col-6' }}">
+                            <div class="border rounded-3 py-2">
+                                <div class="fs-11 text-600">{{ $label }}</div>
+                                <div class="fw-bold">{{ number_format($kunjungan[$k]['kunjungan'], 0, ',', '.') }}</div>
+                                <div class="fs-11 text-500">{{ number_format($kunjungan[$k]['pengunjung'], 0, ',', '.') }} pengunjung</div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+            <div class="col-lg-8"><canvas id="chart-kunjungan" height="110"></canvas></div>
+        </div>
+    </div>
+</div>
+
 <div class="row g-3 mb-3">
     <div class="col-lg-7">
         <div class="card h-100">
@@ -147,6 +172,17 @@
 <script>
     (function () {
         var rupiah = function (v) { return 'Rp ' + Number(v).toLocaleString('id-ID'); };
+        new Chart(document.getElementById('chart-kunjungan'), {
+            type: 'line',
+            data: {
+                labels: @json(array_map(fn ($h) => \Illuminate\Support\Carbon::parse($h['tanggal'])->format('d/m'), $kunjungan['harian_30_hari'])),
+                datasets: [
+                    { label: 'Kunjungan', data: @json(array_column($kunjungan['harian_30_hari'], 'kunjungan')), borderColor: '#2c7be5', backgroundColor: 'rgba(44,123,229,.12)', fill: true, tension: .3 },
+                    { label: 'Pengunjung', data: @json(array_column($kunjungan['harian_30_hari'], 'pengunjung')), borderColor: '#00a65a', tension: .3 },
+                ],
+            },
+            options: { plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } },
+        });
         @if ($ringkasan)
         new Chart(document.getElementById('chart-bidang'), {
             type: 'bar',
