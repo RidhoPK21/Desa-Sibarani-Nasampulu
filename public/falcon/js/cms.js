@@ -121,3 +121,34 @@
         }
     });
 })();
+
+/* pemilih koordinat: klik peta untuk mengisi input latitude & longitude.
+   dijalankan saat DOMContentLoaded karena leaflet dimuat lewat @stack setelah cms.js */
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.js-map-picker').forEach(function (el) {
+        if (typeof L === 'undefined') { return; }
+        var lat = document.querySelector(el.dataset.lat), lng = document.querySelector(el.dataset.lng);
+        var center = [parseFloat(el.dataset.centerLat), parseFloat(el.dataset.centerLng)];
+        var has = lat.value !== '' && lng.value !== '';
+        var map = L.map(el).setView(has ? [parseFloat(lat.value), parseFloat(lng.value)] : center, has ? 17 : parseInt(el.dataset.zoom || '15', 10));
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(map);
+        var marker = null;
+        function place(p) {
+            if (!marker) {
+                marker = L.circleMarker(p, { radius: 9, color: '#fff', weight: 3, fillColor: '#00a65a', fillOpacity: 1 }).addTo(map);
+            } else { marker.setLatLng(p); }
+        }
+        if (has) { place([parseFloat(lat.value), parseFloat(lng.value)]); }
+        map.on('click', function (e) {
+            place(e.latlng);
+            lat.value = e.latlng.lat.toFixed(7);
+            lng.value = e.latlng.lng.toFixed(7);
+        });
+        [lat, lng].forEach(function (input) {
+            input.addEventListener('change', function () {
+                if (lat.value !== '' && lng.value !== '') { var p = [parseFloat(lat.value), parseFloat(lng.value)]; place(p); map.panTo(p); }
+            });
+        });
+        setTimeout(function () { map.invalidateSize(); }, 300);
+    });
+});

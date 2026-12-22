@@ -8,15 +8,20 @@ use App\Http\Controllers\Cms\BeritaController;
 use App\Http\Controllers\Cms\DashboardController;
 use App\Http\Controllers\Cms\DokumenPpidController;
 use App\Http\Controllers\Cms\DusunController;
+use App\Http\Controllers\Cms\GaleriController;
 use App\Http\Controllers\Cms\IdmController;
 use App\Http\Controllers\Cms\KegiatanController;
 use App\Http\Controllers\Cms\LogController;
+use App\Http\Controllers\Cms\LokasiController;
 use App\Http\Controllers\Cms\PengaduanController;
 use App\Http\Controllers\Cms\PerangkatDesaController;
 use App\Http\Controllers\Cms\PermohonanInformasiController;
+use App\Http\Controllers\Cms\PotensiController;
+use App\Http\Controllers\Cms\ProdukController;
 use App\Http\Controllers\Cms\ProfilDesaController;
 use App\Http\Controllers\Cms\RoleController;
 use App\Http\Controllers\Cms\UserController;
+use App\Http\Controllers\Cms\WisataController;
 use Illuminate\Support\Facades\Route;
 
 // tampilan website publik menyusul; sementara root diarahkan ke cms
@@ -57,6 +62,11 @@ Route::prefix('cms')->name('cms.')->middleware(['auth:web', 'auth.session', 'cms
     $crud('banner', BannerController::class, 'banner', 'banner', [['put', 'urutan', 'reorder', 'update']]);
     $crud('berita', BeritaController::class, 'berita', 'berita', [['patch', '{berita}/publish', 'publish', 'publish']]);
     $crud('kegiatan', KegiatanController::class, 'kegiatan', 'kegiatan');
+    $crud('lokasi', LokasiController::class, 'lokasi', 'lokasi');
+    $crud('potensi', PotensiController::class, 'potensi', 'potensi');
+    $crud('wisata', WisataController::class, 'wisata', 'wisata');
+    $crud('produk', ProdukController::class, 'produk', 'produk');
+    $crud('galeri', GaleriController::class, 'galeri', 'galeri');
     $crud('dokumen-ppid', DokumenPpidController::class, 'dokumen-ppid', 'dokumenPpid');
     $crud('apbdes', ApbdesController::class, 'apbdes', 'apbdes', [
         ['get', '{apbdes}', 'show', 'view'],

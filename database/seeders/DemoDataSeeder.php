@@ -8,18 +8,24 @@ use App\Models\Banner;
 use App\Models\Berita;
 use App\Models\DokumenPpid;
 use App\Models\Dusun;
+use App\Models\Galeri;
 use App\Models\Idm;
 use App\Models\Kegiatan;
+use App\Models\Lokasi;
 use App\Models\Pengaduan;
 use App\Models\PerangkatDesa;
 use App\Models\PermohonanInformasi;
+use App\Models\Potensi;
+use App\Models\Produk;
 use App\Models\ProfilDesa;
 use App\Models\User;
+use App\Models\Wisata;
 use App\Services\Apbdes\ApbdesService;
 use App\Services\Dusun\DusunService;
 use App\Services\Pengaduan\PengaduanService;
 use App\Services\PermohonanInformasi\PermohonanInformasiService;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 // data contoh untuk development; jangan dijalankan di production
@@ -160,6 +166,7 @@ class DemoDataSeeder extends Seeder
             }
         }
         $this->layananWarga();
+        $this->katalog();
     }
 
     // aduan & permohonan ppid contoh dengan status beragam, dibuat lewat service agar nomor/batas waktu valid
@@ -206,5 +213,114 @@ class DemoDataSeeder extends Seeder
         }
         // satu permohonan lama yang belum dijawab supaya indikator keterlambatan terlihat
         PermohonanInformasi::query()->where('status', 'diterima')->update(['created_at' => now()->subDays(20), 'batas_waktu' => now()->subDays(3)->toDateString()]);
+    }
+
+    // gambar contoh polos (gd) agar katalog demo tidak kosong; dibuat sekali di disk public
+    private function gambarContoh(int $i, string $label): string
+    {
+        $path = "contoh/katalog-{$i}.webp";
+        $disk = Storage::disk('public');
+        if (! $disk->exists($path)) {
+            $warna = [[34, 139, 87], [30, 110, 160], [190, 120, 40], [120, 70, 150], [60, 140, 140], [170, 60, 70]][$i % 6];
+            $img = imagecreatetruecolor(800, 600);
+            for ($y = 0; $y < 600; $y++) {
+                $k = 1 - $y / 1200;
+                imageline($img, 0, $y, 800, $y, imagecolorallocate($img, (int) ($warna[0] * $k), (int) ($warna[1] * $k), (int) ($warna[2] * $k)));
+            }
+            imagestring($img, 5, 30, 560, mb_strimwidth($label, 0, 60), imagecolorallocate($img, 255, 255, 255));
+            ob_start();
+            imagewebp($img, null, 80);
+            $disk->put($path, (string) ob_get_clean());
+            imagedestroy($img);
+        }
+
+        return $path;
+    }
+
+    private function katalog(): void
+    {
+        if (Lokasi::query()->exists()) {
+            return;
+        }
+        [$lat, $lng] = [config('desa.peta.lat'), config('desa.peta.lng')];
+        $dusun = Dusun::query()->orderBy('urutan')->pluck('id')->all();
+        $g = 0;
+
+        $lokasi = [
+            ['kantor_pemerintahan', 'Kantor Kepala Desa Sibarani Nasampulu', 'Senin–Jumat 08.00–15.00', 0.0000, 0.0000],
+            ['kantor_pemerintahan', 'Balai Desa / Jambur Serbaguna', null, 0.0006, 0.0009],
+            ['pendidikan', 'SD Negeri 173 Sibarani', 'Senin–Sabtu 07.15–13.00', 0.0021, -0.0013],
+            ['pendidikan', 'PAUD Tunas Harapan', 'Senin–Jumat 08.00–11.00', -0.0012, 0.0018],
+            ['pendidikan', 'SMP Negeri 2 (terdekat)', null, 0.0045, 0.0032],
+            ['kesehatan', 'Poskesdes Sibarani Nasampulu', 'Senin–Sabtu 08.00–14.00', -0.0008, -0.0011],
+            ['kesehatan', 'Posyandu Melati Dusun II', 'Kamis minggu ke-2', 0.0017, 0.0024],
+            ['ibadah', 'HKBP Sibarani Nasampulu', null, 0.0010, -0.0025],
+            ['ibadah', 'Gereja Katolik Stasi Santo Yosef', null, -0.0027, 0.0006],
+            ['ibadah', 'Musala Al-Ikhlas', null, 0.0033, -0.0030],
+            ['usaha', 'Pasar Tradisional Onan Sibarani', 'Selasa & Jumat 06.00–12.00', -0.0018, 0.0035],
+            ['usaha', 'BUMDes Maju Bersama', 'Senin–Sabtu 08.00–16.00', 0.0004, 0.0016],
+            ['fasilitas_umum', 'Lapangan Sepak Bola Desa', null, -0.0035, -0.0019],
+            ['fasilitas_umum', 'Dermaga Perahu Warga', null, -0.0049, 0.0042],
+        ];
+        foreach ($lokasi as $i => [$kategori, $nama, $jam, $dLat, $dLng]) {
+            $item = Lokasi::create(['kategori' => $kategori, 'nama' => $nama, 'alamat' => 'Desa Sibarani Nasampulu', 'dusun_id' => $dusun[$i % max(count($dusun), 1)] ?? null,
+                'latitude' => round($lat + $dLat, 7), 'longitude' => round($lng + $dLng, 7), 'jam_operasional' => $jam, 'is_published' => true,
+                'slug' => Str::slug($nama)]);
+            if ($i < 6) {
+                $item->forceFill(['gambar' => $this->gambarContoh($g++, $nama)])->saveQuietly();
+            }
+        }
+
+        $potensi = [
+            ['perikanan', 'Budidaya Ikan Mujair dan Nila Keramba', 'Lebih dari 40 keramba jaring apung dikelola kelompok nelayan dengan hasil rata-rata 3 ton per bulan.'],
+            ['pertanian', 'Sawah Irigasi dan Padi Varietas Lokal', 'Sekitar 85 hektar sawah tadah hujan dan irigasi dengan dua kali panen setahun.'],
+            ['perkebunan', 'Kopi Arabika dan Kemiri', 'Kebun kopi rakyat di lereng perbukitan dengan potensi pengolahan pascapanen.'],
+            ['peternakan', 'Ternak Babi dan Ayam Kampung', 'Usaha ternak skala rumah tangga yang menopang ekonomi keluarga.'],
+            ['kerajinan', 'Tenun Ulos Tradisional', 'Penenun ulos turun-temurun dengan motif khas Toba yang bernilai jual tinggi.'],
+            ['pariwisata', 'Wisata Tepi Danau dan Budaya Batak', 'Panorama Danau Toba, rumah adat, dan atraksi budaya yang dapat dikembangkan.'],
+        ];
+        foreach ($potensi as $i => [$kategori, $judul, $ringkasan]) {
+            $item = Potensi::create(['kategori' => $kategori, 'judul' => $judul, 'slug' => Str::slug($judul), 'ringkasan' => $ringkasan,
+                'konten' => "<p>{$ringkasan}</p><p>Pemerintah desa mendorong pengembangan melalui pelatihan, akses permodalan BUMDes, dan promosi digital.</p>", 'urutan' => $i + 1, 'is_published' => true]);
+            $item->forceFill(['gambar' => $this->gambarContoh($g++, $judul)])->saveQuietly();
+        }
+
+        $wisata = [
+            ['Pantai Pasir Putih Sibarani', 'Pantai berpasir putih di tepi Danau Toba, cocok untuk berenang dan piknik keluarga.', 5000, 'Setiap hari 08.00–18.00', ['Parkir', 'Toilet', 'Gazebo', 'Warung'], true, -0.0052, 0.0047],
+            ['Bukit Pandang Nasampulu', 'Titik pandang matahari terbit dengan panorama danau dan perbukitan.', 0, 'Setiap hari 05.00–19.00', ['Parkir', 'Spot foto'], true, 0.0061, -0.0043],
+            ['Rumah Adat Batak Toba', 'Rumah bolon peninggalan leluhur yang masih terawat dan bisa dikunjungi.', 10000, 'Sabtu–Minggu 09.00–17.00', ['Pemandu', 'Toilet'], false, 0.0015, 0.0005],
+            ['Air Terjun Sipangko', 'Air terjun kecil di tengah hutan, akses jalan setapak sekitar 20 menit.', null, null, ['Jalur trekking'], false, null, null],
+        ];
+        foreach ($wisata as [$nama, $ringkasan, $harga, $jam, $fasilitas, $unggulan, $dLat, $dLng]) {
+            $item = Wisata::create(['nama' => $nama, 'slug' => Str::slug($nama), 'ringkasan' => $ringkasan, 'konten' => "<p>{$ringkasan}</p>", 'alamat' => 'Desa Sibarani Nasampulu',
+                'latitude' => $dLat === null ? null : round($lat + $dLat, 7), 'longitude' => $dLng === null ? null : round($lng + $dLng, 7),
+                'harga_tiket' => $harga, 'jam_buka' => $jam, 'fasilitas' => $fasilitas, 'kontak' => '081260000001', 'is_unggulan' => $unggulan, 'is_published' => true]);
+            $item->forceFill(['gambar' => $this->gambarContoh($g++, $nama)])->saveQuietly();
+        }
+
+        $produk = [
+            ['makanan', 'Kacang Sihobuk Sangrai', 35000, 40000, 'per 500 gram', 'UMKM Boru Sitorus', true],
+            ['makanan', 'Mie Gomak Kering', 25000, null, 'per bungkus', 'Dapur Opung', true],
+            ['minuman', 'Kopi Arabika Sibarani', 60000, null, 'per 250 gram', 'Kelompok Tani Kopi Nasampulu', true],
+            ['kerajinan', 'Ulos Ragi Hotang', 750000, 850000, 'per lembar', 'Sanggar Tenun Nasampulu', true],
+            ['fashion', 'Syal Tenun Motif Toba', 150000, null, 'per helai', 'Sanggar Tenun Nasampulu', true],
+            ['hasil_perikanan', 'Ikan Mujair Segar', 35000, null, 'per kg', 'Kelompok Nelayan Danau Sejahtera', true],
+            ['hasil_tani', 'Andaliman Kering', 45000, null, 'per 100 gram', 'UMKM Rempah Toba', false],
+            ['jasa', 'Sewa Perahu Wisata', 250000, null, 'per jam', 'Perahu Wisata Pak Simanjuntak', true],
+        ];
+        foreach ($produk as $i => [$kategori, $nama, $harga, $coret, $satuan, $usaha, $tersedia]) {
+            $item = Produk::create(['kategori' => $kategori, 'nama' => $nama, 'slug' => Str::slug($nama), 'deskripsi' => "<p>{$nama} produksi warga Desa Sibarani Nasampulu.</p>",
+                'harga' => $harga, 'harga_coret' => $coret, 'satuan' => $satuan, 'nama_usaha' => $usaha, 'pemilik' => null, 'whatsapp' => '0812600000'.str_pad((string) ($i + 10), 2, '0', STR_PAD_LEFT),
+                'alamat' => 'Desa Sibarani Nasampulu', 'is_tersedia' => $tersedia, 'is_published' => true]);
+            $item->forceFill(['gambar' => $this->gambarContoh($g++, $nama)])->saveQuietly();
+        }
+
+        $album = [['Festival Budaya Danau Toba 2026', 40, 6], ['Gotong Royong Bersih Pantai', 25, 4], ['Musyawarah Desa RKPDes 2027', 10, 3]];
+        foreach ($album as [$judul, $hariLalu, $jumlah]) {
+            $galeri = Galeri::create(['judul' => $judul, 'slug' => Str::slug($judul), 'deskripsi' => "Dokumentasi {$judul}.", 'tanggal' => now()->subDays($hariLalu)->toDateString(), 'is_published' => true]);
+            for ($n = 1; $n <= $jumlah; $n++) {
+                $galeri->foto()->create(['path' => $this->gambarContoh($g++, "{$judul} #{$n}"), 'keterangan' => "Foto {$n}", 'urutan' => $n]);
+            }
+        }
     }
 }

@@ -15,6 +15,13 @@ return [
     ['label' => 'Kegiatan', 'icon' => 'fas fa-calendar-alt', 'route' => 'cms.kegiatan.index', 'permission' => 'kegiatan.view'],
     ['label' => 'Dokumen PPID', 'icon' => 'fas fa-file-alt', 'route' => 'cms.dokumen-ppid.index', 'permission' => 'dokumen-ppid.view'],
 
+    ['heading' => 'Katalog Desa'],
+    ['label' => 'Peta & Lokasi', 'icon' => 'fas fa-map-marked-alt', 'route' => 'cms.lokasi.index', 'permission' => 'lokasi.view'],
+    ['label' => 'Potensi Desa', 'icon' => 'fas fa-seedling', 'route' => 'cms.potensi.index', 'permission' => 'potensi.view'],
+    ['label' => 'Wisata', 'icon' => 'fas fa-umbrella-beach', 'route' => 'cms.wisata.index', 'permission' => 'wisata.view'],
+    ['label' => 'Produk UMKM', 'icon' => 'fas fa-store', 'route' => 'cms.produk.index', 'permission' => 'produk.view'],
+    ['label' => 'Galeri', 'icon' => 'fas fa-images', 'route' => 'cms.galeri.index', 'permission' => 'galeri.view'],
+
     ['heading' => 'Layanan Warga'],
     ['label' => 'Pengaduan', 'icon' => 'fas fa-bullhorn', 'route' => 'cms.pengaduan.index', 'permission' => 'pengaduan.view', 'badge' => 'pengaduan'],
     ['label' => 'Permohonan Informasi', 'icon' => 'fas fa-envelope-open-text', 'route' => 'cms.permohonan-informasi.index', 'permission' => 'permohonan-informasi.view', 'badge' => 'permohonan-informasi'],

@@ -18,6 +18,13 @@ return [
     // batas token aktif per user; token tertua dicabut saat login melebihi batas
     'max_tokens_per_user' => (int) env('MAX_TOKENS_PER_USER', 5),
 
+    // titik tengah default peta desa (pemilih koordinat cms & peta publik)
+    'peta' => [
+        'lat' => (float) env('DESA_PETA_LAT', 2.3628),
+        'lng' => (float) env('DESA_PETA_LNG', 99.1655),
+        'zoom' => (int) env('DESA_PETA_ZOOM', 15),
+    ],
+
     'upload' => [
         'image_max_kb' => 4096,
         'image_max_dimension' => 4000,

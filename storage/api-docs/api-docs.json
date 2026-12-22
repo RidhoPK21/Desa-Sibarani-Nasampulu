@@ -2270,6 +2270,367 @@
                 ]
             }
         },
+        "/api/v1/admin/galeri": {
+            "get": {
+                "tags": [
+                    "Admin - Katalog Desa"
+                ],
+                "summary": "Daftar album galeri",
+                "description": "Permission: galeri.view",
+                "operationId": "b4099194837f69fea0aecd2d44540f17",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Page"
+                    },
+                    {
+                        "$ref": "#/components/parameters/PerPage"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Search"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Galeri"
+                                            }
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "links": {
+                                            "$ref": "#/components/schemas/PaginationLinks"
+                                        },
+                                        "meta": {
+                                            "$ref": "#/components/schemas/PaginationMeta"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Admin - Katalog Desa"
+                ],
+                "summary": "Tambah album galeri",
+                "description": "Permission: galeri.create",
+                "operationId": "1c47d30cd4a9face2620f2abc5a78346",
+                "requestBody": {
+                    "description": "Kirim sebagai JSON, atau multipart/form-data bila menyertakan file. Untuk update via multipart gunakan POST + field _method=PUT.",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/GaleriInput"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/GaleriMultipartInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Album galeri berhasil dibuat"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Galeri"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/admin/galeri/{id}": {
+            "get": {
+                "tags": [
+                    "Admin - Katalog Desa"
+                ],
+                "summary": "Detail album galeri",
+                "description": "Permission: galeri.view",
+                "operationId": "3e174dc9b9533de59de13f2dbd421ad9",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Galeri"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Admin - Katalog Desa"
+                ],
+                "summary": "Ubah album galeri",
+                "description": "Permission: galeri.update. Upload file: POST + _method=PUT.",
+                "operationId": "d7252fb61a91d972ef4d6c11b2a82ae2",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    }
+                ],
+                "requestBody": {
+                    "description": "Kirim sebagai JSON, atau multipart/form-data bila menyertakan file. Untuk update via multipart gunakan POST + field _method=PUT.",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/GaleriInput"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/GaleriMultipartInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Album galeri berhasil diperbarui"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Galeri"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Admin - Katalog Desa"
+                ],
+                "summary": "Hapus album galeri (soft delete)",
+                "description": "Permission: galeri.delete",
+                "operationId": "e083ab4c916be8ee31a38906c212883c",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Album galeri berhasil dihapus"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/api/v1/admin/idm": {
             "get": {
                 "tags": [
@@ -3212,6 +3573,373 @@
                                         },
                                         "data": {
                                             "$ref": "#/components/schemas/ErrorLog"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/admin/lokasi": {
+            "get": {
+                "tags": [
+                    "Admin - Katalog Desa"
+                ],
+                "summary": "Daftar titik lokasi",
+                "description": "Permission: lokasi.view",
+                "operationId": "a6ae553625a6ad704b982fa58b0d20ed",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Page"
+                    },
+                    {
+                        "$ref": "#/components/parameters/PerPage"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Search"
+                    },
+                    {
+                        "$ref": "#/components/parameters/KategoriLokasi"
+                    },
+                    {
+                        "$ref": "#/components/parameters/DusunId"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Lokasi"
+                                            }
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "links": {
+                                            "$ref": "#/components/schemas/PaginationLinks"
+                                        },
+                                        "meta": {
+                                            "$ref": "#/components/schemas/PaginationMeta"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Admin - Katalog Desa"
+                ],
+                "summary": "Tambah titik lokasi",
+                "description": "Permission: lokasi.create",
+                "operationId": "b8e4e8c6340b488f805ea0065a4443eb",
+                "requestBody": {
+                    "description": "Kirim sebagai JSON, atau multipart/form-data bila menyertakan file. Untuk update via multipart gunakan POST + field _method=PUT.",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LokasiInput"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LokasiMultipartInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Titik lokasi berhasil dibuat"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Lokasi"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/admin/lokasi/{id}": {
+            "get": {
+                "tags": [
+                    "Admin - Katalog Desa"
+                ],
+                "summary": "Detail titik lokasi",
+                "description": "Permission: lokasi.view",
+                "operationId": "beb9f4ddede5aa1d7ab7c863e6dcfbab",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Lokasi"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Admin - Katalog Desa"
+                ],
+                "summary": "Ubah titik lokasi",
+                "description": "Permission: lokasi.update. Upload file: POST + _method=PUT.",
+                "operationId": "64721104824e919b38d9b80f8e30b0b2",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    }
+                ],
+                "requestBody": {
+                    "description": "Kirim sebagai JSON, atau multipart/form-data bila menyertakan file. Untuk update via multipart gunakan POST + field _method=PUT.",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LokasiInput"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LokasiMultipartInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Titik lokasi berhasil diperbarui"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Lokasi"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Admin - Katalog Desa"
+                ],
+                "summary": "Hapus titik lokasi (soft delete)",
+                "description": "Permission: lokasi.delete",
+                "operationId": "ef63b0b9d9c8eb4a247c5a4bdb9c2fa4",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Titik lokasi berhasil dihapus"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
                                         },
                                         "error_id": {
                                             "type": "string",
@@ -4385,6 +5113,737 @@
                 ]
             }
         },
+        "/api/v1/admin/potensi": {
+            "get": {
+                "tags": [
+                    "Admin - Katalog Desa"
+                ],
+                "summary": "Daftar potensi desa",
+                "description": "Permission: potensi.view",
+                "operationId": "a435d602f7470ee3424d3ad09111d1a8",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Page"
+                    },
+                    {
+                        "$ref": "#/components/parameters/PerPage"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Search"
+                    },
+                    {
+                        "$ref": "#/components/parameters/KategoriPotensi"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Potensi"
+                                            }
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "links": {
+                                            "$ref": "#/components/schemas/PaginationLinks"
+                                        },
+                                        "meta": {
+                                            "$ref": "#/components/schemas/PaginationMeta"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Admin - Katalog Desa"
+                ],
+                "summary": "Tambah potensi desa",
+                "description": "Permission: potensi.create",
+                "operationId": "de7a9f69c21cbfbceddbba3ac34026cd",
+                "requestBody": {
+                    "description": "Kirim sebagai JSON, atau multipart/form-data bila menyertakan file. Untuk update via multipart gunakan POST + field _method=PUT.",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PotensiInput"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PotensiMultipartInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Potensi desa berhasil dibuat"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Potensi"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/admin/potensi/{id}": {
+            "get": {
+                "tags": [
+                    "Admin - Katalog Desa"
+                ],
+                "summary": "Detail potensi desa",
+                "description": "Permission: potensi.view",
+                "operationId": "87e99a665e8ea445cd4945643d1f6809",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Potensi"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Admin - Katalog Desa"
+                ],
+                "summary": "Ubah potensi desa",
+                "description": "Permission: potensi.update. Upload file: POST + _method=PUT.",
+                "operationId": "b973cf20d07420980eabf521bea0e695",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    }
+                ],
+                "requestBody": {
+                    "description": "Kirim sebagai JSON, atau multipart/form-data bila menyertakan file. Untuk update via multipart gunakan POST + field _method=PUT.",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PotensiInput"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PotensiMultipartInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Potensi desa berhasil diperbarui"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Potensi"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Admin - Katalog Desa"
+                ],
+                "summary": "Hapus potensi desa (soft delete)",
+                "description": "Permission: potensi.delete",
+                "operationId": "862472e90bbc458c82d61bda700913c8",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Potensi desa berhasil dihapus"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/admin/produk": {
+            "get": {
+                "tags": [
+                    "Admin - Katalog Desa"
+                ],
+                "summary": "Daftar produk UMKM",
+                "description": "Permission: produk.view",
+                "operationId": "f0a88c8272f0bd91e6bc920e2d55c129",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Page"
+                    },
+                    {
+                        "$ref": "#/components/parameters/PerPage"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Search"
+                    },
+                    {
+                        "$ref": "#/components/parameters/KategoriProduk"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Tersedia"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Produk"
+                                            }
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "links": {
+                                            "$ref": "#/components/schemas/PaginationLinks"
+                                        },
+                                        "meta": {
+                                            "$ref": "#/components/schemas/PaginationMeta"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Admin - Katalog Desa"
+                ],
+                "summary": "Tambah produk UMKM",
+                "description": "Permission: produk.create",
+                "operationId": "0b0d8fbd7613134a46f04b7cb9b2b93e",
+                "requestBody": {
+                    "description": "Kirim sebagai JSON, atau multipart/form-data bila menyertakan file. Untuk update via multipart gunakan POST + field _method=PUT.",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProdukInput"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProdukMultipartInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Produk UMKM berhasil dibuat"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Produk"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/admin/produk/{id}": {
+            "get": {
+                "tags": [
+                    "Admin - Katalog Desa"
+                ],
+                "summary": "Detail produk UMKM",
+                "description": "Permission: produk.view",
+                "operationId": "d2142243fdbf49840b7794d2271948c0",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Produk"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Admin - Katalog Desa"
+                ],
+                "summary": "Ubah produk UMKM",
+                "description": "Permission: produk.update. Upload file: POST + _method=PUT.",
+                "operationId": "70cade9c7abfcbc5ff419c0b2c74dcf6",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    }
+                ],
+                "requestBody": {
+                    "description": "Kirim sebagai JSON, atau multipart/form-data bila menyertakan file. Untuk update via multipart gunakan POST + field _method=PUT.",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProdukInput"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProdukMultipartInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Produk UMKM berhasil diperbarui"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Produk"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Admin - Katalog Desa"
+                ],
+                "summary": "Hapus produk UMKM (soft delete)",
+                "description": "Permission: produk.delete",
+                "operationId": "7f1e71efe6d0582a100bdcdfe1df941f",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Produk UMKM berhasil dihapus"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/api/v1/admin/profil-desa": {
             "get": {
                 "tags": [
@@ -5333,6 +6792,370 @@
                 ]
             }
         },
+        "/api/v1/admin/wisata": {
+            "get": {
+                "tags": [
+                    "Admin - Katalog Desa"
+                ],
+                "summary": "Daftar destinasi wisata",
+                "description": "Permission: wisata.view",
+                "operationId": "0bba8b6503a52a3084c7096bff4e2499",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Page"
+                    },
+                    {
+                        "$ref": "#/components/parameters/PerPage"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Search"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Unggulan"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Wisata"
+                                            }
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "links": {
+                                            "$ref": "#/components/schemas/PaginationLinks"
+                                        },
+                                        "meta": {
+                                            "$ref": "#/components/schemas/PaginationMeta"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Admin - Katalog Desa"
+                ],
+                "summary": "Tambah destinasi wisata",
+                "description": "Permission: wisata.create",
+                "operationId": "b05ab9518f95fb6a1e9abd147fead290",
+                "requestBody": {
+                    "description": "Kirim sebagai JSON, atau multipart/form-data bila menyertakan file. Untuk update via multipart gunakan POST + field _method=PUT.",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/WisataInput"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/WisataMultipartInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Destinasi wisata berhasil dibuat"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Wisata"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/admin/wisata/{id}": {
+            "get": {
+                "tags": [
+                    "Admin - Katalog Desa"
+                ],
+                "summary": "Detail destinasi wisata",
+                "description": "Permission: wisata.view",
+                "operationId": "eae5c7de96d08428a58564404fb7b2d0",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Wisata"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Admin - Katalog Desa"
+                ],
+                "summary": "Ubah destinasi wisata",
+                "description": "Permission: wisata.update. Upload file: POST + _method=PUT.",
+                "operationId": "a950dd4cbd68e439f439c2af2e69811a",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    }
+                ],
+                "requestBody": {
+                    "description": "Kirim sebagai JSON, atau multipart/form-data bila menyertakan file. Untuk update via multipart gunakan POST + field _method=PUT.",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/WisataInput"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/WisataMultipartInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Destinasi wisata berhasil diperbarui"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Wisata"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Admin - Katalog Desa"
+                ],
+                "summary": "Hapus destinasi wisata (soft delete)",
+                "description": "Permission: wisata.delete",
+                "operationId": "f9cd2f1465e49039bbf6f165ccfae5f4",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Id"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Destinasi wisata berhasil dihapus"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/api/v1/auth/login": {
             "post": {
                 "tags": [
@@ -5707,6 +7530,717 @@
                         "bearerAuth": []
                     }
                 ]
+            }
+        },
+        "/api/v1/public/peta": {
+            "get": {
+                "tags": [
+                    "Public - Katalog Desa"
+                ],
+                "summary": "Semua titik peta desa (lokasi + wisata) untuk peta interaktif",
+                "operationId": "dc25acabddec5eee98833cadf9b20948",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/KategoriLokasi"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "example": {
+                                    "success": true,
+                                    "message": "Berhasil",
+                                    "data": {
+                                        "titik": [
+                                            {
+                                                "id": "9d7b...",
+                                                "tipe": "lokasi",
+                                                "kategori": {
+                                                    "value": "pendidikan",
+                                                    "label": "Pendidikan"
+                                                },
+                                                "nama": "SD Negeri 173",
+                                                "slug": "sd-negeri-173",
+                                                "alamat": "Dusun II",
+                                                "latitude": 2.33,
+                                                "longitude": 99.06,
+                                                "telepon": null,
+                                                "jam_operasional": null,
+                                                "gambar_url": null
+                                            }
+                                        ],
+                                        "kategori": [
+                                            {
+                                                "value": "pendidikan",
+                                                "label": "Pendidikan",
+                                                "jumlah": 3
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                }
+            }
+        },
+        "/api/v1/public/lokasi": {
+            "get": {
+                "tags": [
+                    "Public - Katalog Desa"
+                ],
+                "summary": "Daftar titik lokasi",
+                "operationId": "4a22686aa380cda68a01d66c33a52667",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Page"
+                    },
+                    {
+                        "$ref": "#/components/parameters/PerPage"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Search"
+                    },
+                    {
+                        "$ref": "#/components/parameters/KategoriLokasi"
+                    },
+                    {
+                        "$ref": "#/components/parameters/DusunId"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Lokasi"
+                                            }
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "links": {
+                                            "$ref": "#/components/schemas/PaginationLinks"
+                                        },
+                                        "meta": {
+                                            "$ref": "#/components/schemas/PaginationMeta"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/api/v1/public/lokasi/{slug}": {
+            "get": {
+                "tags": [
+                    "Public - Katalog Desa"
+                ],
+                "summary": "Detail titik lokasi berdasarkan slug",
+                "operationId": "8831630ac3fe7dec8264a5f522bd3364",
+                "parameters": [
+                    {
+                        "name": "slug",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Lokasi"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                }
+            }
+        },
+        "/api/v1/public/potensi": {
+            "get": {
+                "tags": [
+                    "Public - Katalog Desa"
+                ],
+                "summary": "Daftar potensi desa",
+                "operationId": "820f83e060f2add45c9b37a39094d31d",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Page"
+                    },
+                    {
+                        "$ref": "#/components/parameters/PerPage"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Search"
+                    },
+                    {
+                        "$ref": "#/components/parameters/KategoriPotensi"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Potensi"
+                                            }
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "links": {
+                                            "$ref": "#/components/schemas/PaginationLinks"
+                                        },
+                                        "meta": {
+                                            "$ref": "#/components/schemas/PaginationMeta"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/api/v1/public/potensi/{slug}": {
+            "get": {
+                "tags": [
+                    "Public - Katalog Desa"
+                ],
+                "summary": "Detail potensi desa berdasarkan slug",
+                "operationId": "1f7cff2f294841b5a6e37c1556317ba0",
+                "parameters": [
+                    {
+                        "name": "slug",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Potensi"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                }
+            }
+        },
+        "/api/v1/public/wisata": {
+            "get": {
+                "tags": [
+                    "Public - Katalog Desa"
+                ],
+                "summary": "Daftar destinasi wisata",
+                "operationId": "93345c521cdcf99a12a8ebe1d0b441f8",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Page"
+                    },
+                    {
+                        "$ref": "#/components/parameters/PerPage"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Search"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Unggulan"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Wisata"
+                                            }
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "links": {
+                                            "$ref": "#/components/schemas/PaginationLinks"
+                                        },
+                                        "meta": {
+                                            "$ref": "#/components/schemas/PaginationMeta"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/api/v1/public/wisata/{slug}": {
+            "get": {
+                "tags": [
+                    "Public - Katalog Desa"
+                ],
+                "summary": "Detail destinasi wisata berdasarkan slug",
+                "operationId": "aa965a51cb5d8527bb44d83c2816e428",
+                "parameters": [
+                    {
+                        "name": "slug",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Wisata"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                }
+            }
+        },
+        "/api/v1/public/produk": {
+            "get": {
+                "tags": [
+                    "Public - Katalog Desa"
+                ],
+                "summary": "Daftar produk UMKM (belanja)",
+                "operationId": "4f588890fc526ec18ef835be2c793057",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Page"
+                    },
+                    {
+                        "$ref": "#/components/parameters/PerPage"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Search"
+                    },
+                    {
+                        "$ref": "#/components/parameters/KategoriProduk"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Tersedia"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Produk"
+                                            }
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "links": {
+                                            "$ref": "#/components/schemas/PaginationLinks"
+                                        },
+                                        "meta": {
+                                            "$ref": "#/components/schemas/PaginationMeta"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/api/v1/public/produk/{slug}": {
+            "get": {
+                "tags": [
+                    "Public - Katalog Desa"
+                ],
+                "summary": "Detail produk UMKM (belanja) berdasarkan slug",
+                "operationId": "973ff8aeba7d19d15d55a137d5a008bb",
+                "parameters": [
+                    {
+                        "name": "slug",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Produk"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                }
+            }
+        },
+        "/api/v1/public/galeri": {
+            "get": {
+                "tags": [
+                    "Public - Katalog Desa"
+                ],
+                "summary": "Daftar album galeri",
+                "operationId": "bdce274e0787791a2c0c49367cf8d9c5",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Page"
+                    },
+                    {
+                        "$ref": "#/components/parameters/PerPage"
+                    },
+                    {
+                        "$ref": "#/components/parameters/Search"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Galeri"
+                                            }
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "links": {
+                                            "$ref": "#/components/schemas/PaginationLinks"
+                                        },
+                                        "meta": {
+                                            "$ref": "#/components/schemas/PaginationMeta"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/TooManyRequests"
+                    }
+                }
+            }
+        },
+        "/api/v1/public/galeri/{slug}": {
+            "get": {
+                "tags": [
+                    "Public - Katalog Desa"
+                ],
+                "summary": "Detail album galeri berdasarkan slug",
+                "operationId": "269dc7c417d402a7c41ff6bbe708299c",
+                "parameters": [
+                    {
+                        "name": "slug",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Berhasil",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Berhasil"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Galeri"
+                                        },
+                                        "error_id": {
+                                            "type": "string",
+                                            "example": null,
+                                            "nullable": true
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": null,
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                }
             }
         },
         "/api/v1/public/layanan/referensi": {
@@ -7560,6 +10094,72 @@
                 },
                 "type": "object"
             },
+            "GaleriInput": {
+                "required": [
+                    "judul",
+                    "tanggal"
+                ],
+                "properties": {
+                    "judul": {
+                        "type": "string",
+                        "example": "Festival Danau Toba 2026",
+                        "maxLength": 255
+                    },
+                    "deskripsi": {
+                        "type": "string",
+                        "example": "Dokumentasi festival budaya.",
+                        "nullable": true
+                    },
+                    "tanggal": {
+                        "type": "string",
+                        "format": "date",
+                        "example": "2026-12-01"
+                    },
+                    "is_published": {
+                        "type": "boolean",
+                        "example": true
+                    },
+                    "hapus_foto": {
+                        "description": "ID foto yang dihapus",
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        },
+                        "example": [
+                            3,
+                            4
+                        ]
+                    },
+                    "keterangan_foto": {
+                        "description": "Map id foto => keterangan",
+                        "type": "object",
+                        "example": {
+                            "5": "Tarian tor-tor"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "GaleriMultipartInput": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/GaleriInput"
+                    },
+                    {
+                        "properties": {
+                            "foto[]": {
+                                "description": "Maks 20 file per kiriman, jpg/png/webp",
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            }
+                        },
+                        "type": "object"
+                    }
+                ]
+            },
             "IdmInput": {
                 "description": "skor_idm (rata-rata 3 indeks) dan status dihitung otomatis sesuai ambang Kemendesa.",
                 "required": [
@@ -7659,6 +10259,99 @@
                 "allOf": [
                     {
                         "$ref": "#/components/schemas/KegiatanInput"
+                    },
+                    {
+                        "properties": {
+                            "gambar": {
+                                "description": "jpg/jpeg/png/webp, maks 4MB",
+                                "type": "string",
+                                "format": "binary"
+                            }
+                        },
+                        "type": "object"
+                    }
+                ]
+            },
+            "LokasiInput": {
+                "required": [
+                    "kategori",
+                    "nama",
+                    "latitude",
+                    "longitude"
+                ],
+                "properties": {
+                    "kategori": {
+                        "type": "string",
+                        "example": "pendidikan",
+                        "enum": [
+                            "kantor_pemerintahan",
+                            "pendidikan",
+                            "kesehatan",
+                            "ibadah",
+                            "usaha",
+                            "wisata",
+                            "fasilitas_umum"
+                        ]
+                    },
+                    "nama": {
+                        "type": "string",
+                        "example": "SD Negeri 173 Sibarani",
+                        "maxLength": 255
+                    },
+                    "deskripsi": {
+                        "type": "string",
+                        "example": "Sekolah dasar negeri dengan 6 rombel.",
+                        "nullable": true
+                    },
+                    "alamat": {
+                        "type": "string",
+                        "example": "Dusun II, Sibarani Nasampulu",
+                        "nullable": true
+                    },
+                    "dusun_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "nullable": true
+                    },
+                    "latitude": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 2.3312455,
+                        "maximum": 90,
+                        "minimum": -90
+                    },
+                    "longitude": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 99.0614231,
+                        "maximum": 180,
+                        "minimum": -180
+                    },
+                    "telepon": {
+                        "type": "string",
+                        "example": "0632-123456",
+                        "nullable": true
+                    },
+                    "jam_operasional": {
+                        "type": "string",
+                        "example": "Senin–Sabtu 07.00–13.00",
+                        "nullable": true
+                    },
+                    "is_published": {
+                        "type": "boolean",
+                        "example": true
+                    },
+                    "hapus_gambar": {
+                        "type": "boolean",
+                        "example": false
+                    }
+                },
+                "type": "object"
+            },
+            "LokasiMultipartInput": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/LokasiInput"
                     },
                     {
                         "properties": {
@@ -7812,6 +10505,175 @@
                         "properties": {
                             "lampiran": {
                                 "description": "File jawaban (pdf/doc/xls/gambar), maks 10MB",
+                                "type": "string",
+                                "format": "binary"
+                            }
+                        },
+                        "type": "object"
+                    }
+                ]
+            },
+            "PotensiInput": {
+                "required": [
+                    "kategori",
+                    "judul"
+                ],
+                "properties": {
+                    "kategori": {
+                        "type": "string",
+                        "example": "perikanan",
+                        "enum": [
+                            "pertanian",
+                            "perkebunan",
+                            "perikanan",
+                            "peternakan",
+                            "pariwisata",
+                            "kerajinan",
+                            "sumber_daya_alam",
+                            "lainnya"
+                        ]
+                    },
+                    "judul": {
+                        "type": "string",
+                        "example": "Budidaya Ikan Mujair Keramba Danau Toba",
+                        "maxLength": 255
+                    },
+                    "ringkasan": {
+                        "type": "string",
+                        "example": "Lebih dari 40 keramba aktif dikelola warga.",
+                        "nullable": true,
+                        "maxLength": 500
+                    },
+                    "konten": {
+                        "description": "HTML, dibersihkan otomatis",
+                        "type": "string",
+                        "example": "<p>Produksi rata-rata 3 ton per bulan.</p>",
+                        "nullable": true
+                    },
+                    "urutan": {
+                        "type": "integer",
+                        "example": 1,
+                        "minimum": 0
+                    },
+                    "is_published": {
+                        "type": "boolean",
+                        "example": true
+                    },
+                    "hapus_gambar": {
+                        "type": "boolean",
+                        "example": false
+                    }
+                },
+                "type": "object"
+            },
+            "PotensiMultipartInput": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/PotensiInput"
+                    },
+                    {
+                        "properties": {
+                            "gambar": {
+                                "description": "jpg/jpeg/png/webp, maks 4MB",
+                                "type": "string",
+                                "format": "binary"
+                            }
+                        },
+                        "type": "object"
+                    }
+                ]
+            },
+            "ProdukInput": {
+                "required": [
+                    "kategori",
+                    "nama",
+                    "harga",
+                    "nama_usaha",
+                    "whatsapp"
+                ],
+                "properties": {
+                    "kategori": {
+                        "type": "string",
+                        "example": "makanan",
+                        "enum": [
+                            "makanan",
+                            "minuman",
+                            "kerajinan",
+                            "hasil_tani",
+                            "hasil_perikanan",
+                            "fashion",
+                            "jasa",
+                            "lainnya"
+                        ]
+                    },
+                    "nama": {
+                        "type": "string",
+                        "example": "Kacang Sihobuk",
+                        "maxLength": 255
+                    },
+                    "deskripsi": {
+                        "description": "HTML, dibersihkan otomatis",
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "harga": {
+                        "type": "integer",
+                        "example": 35000,
+                        "minimum": 0
+                    },
+                    "harga_coret": {
+                        "description": "Harga sebelum diskon, harus > harga",
+                        "type": "integer",
+                        "example": 40000,
+                        "nullable": true
+                    },
+                    "satuan": {
+                        "type": "string",
+                        "example": "per 500 gram",
+                        "nullable": true
+                    },
+                    "nama_usaha": {
+                        "type": "string",
+                        "example": "UMKM Boru Sitorus"
+                    },
+                    "pemilik": {
+                        "type": "string",
+                        "example": "Ibu R. Sitorus",
+                        "nullable": true
+                    },
+                    "whatsapp": {
+                        "type": "string",
+                        "example": "081234567890"
+                    },
+                    "alamat": {
+                        "type": "string",
+                        "example": "Dusun III",
+                        "nullable": true
+                    },
+                    "is_tersedia": {
+                        "type": "boolean",
+                        "example": true
+                    },
+                    "is_published": {
+                        "type": "boolean",
+                        "example": true
+                    },
+                    "hapus_gambar": {
+                        "type": "boolean",
+                        "example": false
+                    }
+                },
+                "type": "object"
+            },
+            "ProdukMultipartInput": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/ProdukInput"
+                    },
+                    {
+                        "properties": {
+                            "gambar": {
+                                "description": "jpg/jpeg/png/webp, maks 4MB",
                                 "type": "string",
                                 "format": "binary"
                             }
@@ -8091,6 +10953,104 @@
                     }
                 },
                 "type": "object"
+            },
+            "WisataInput": {
+                "required": [
+                    "nama"
+                ],
+                "properties": {
+                    "nama": {
+                        "type": "string",
+                        "example": "Pantai Pasir Putih Sibarani",
+                        "maxLength": 255
+                    },
+                    "ringkasan": {
+                        "type": "string",
+                        "example": "Pantai berpasir putih di tepi Danau Toba.",
+                        "nullable": true,
+                        "maxLength": 500
+                    },
+                    "konten": {
+                        "description": "HTML, dibersihkan otomatis",
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "alamat": {
+                        "type": "string",
+                        "example": "Dusun I",
+                        "nullable": true
+                    },
+                    "latitude": {
+                        "description": "Isi berpasangan dengan longitude",
+                        "type": "number",
+                        "format": "float",
+                        "example": 2.3321,
+                        "nullable": true
+                    },
+                    "longitude": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 99.0603,
+                        "nullable": true
+                    },
+                    "harga_tiket": {
+                        "description": "0 = gratis, kosong = tidak diketahui",
+                        "type": "integer",
+                        "example": 5000,
+                        "nullable": true
+                    },
+                    "jam_buka": {
+                        "type": "string",
+                        "example": "Setiap hari 08.00–18.00",
+                        "nullable": true
+                    },
+                    "fasilitas": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "example": [
+                            "Parkir",
+                            "Toilet",
+                            "Warung"
+                        ]
+                    },
+                    "kontak": {
+                        "type": "string",
+                        "example": "081234567890",
+                        "nullable": true
+                    },
+                    "is_unggulan": {
+                        "type": "boolean",
+                        "example": true
+                    },
+                    "is_published": {
+                        "type": "boolean",
+                        "example": true
+                    },
+                    "hapus_gambar": {
+                        "type": "boolean",
+                        "example": false
+                    }
+                },
+                "type": "object"
+            },
+            "WisataMultipartInput": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/WisataInput"
+                    },
+                    {
+                        "properties": {
+                            "gambar": {
+                                "description": "jpg/jpeg/png/webp, maks 4MB",
+                                "type": "string",
+                                "format": "binary"
+                            }
+                        },
+                        "type": "object"
+                    }
+                ]
             },
             "ChangePasswordInput": {
                 "required": [
@@ -8696,6 +11656,60 @@
                 },
                 "type": "object"
             },
+            "Galeri": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "judul": {
+                        "type": "string",
+                        "example": "Festival Danau Toba 2026"
+                    },
+                    "slug": {
+                        "type": "string"
+                    },
+                    "deskripsi": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "tanggal": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "sampul_url": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "jumlah_foto": {
+                        "type": "integer",
+                        "example": 12
+                    },
+                    "foto": {
+                        "description": "Hanya pada detail",
+                        "type": "array",
+                        "items": {
+                            "properties": {
+                                "id": {
+                                    "type": "integer"
+                                },
+                                "url": {
+                                    "type": "string"
+                                },
+                                "keterangan": {
+                                    "type": "string",
+                                    "nullable": true
+                                }
+                            },
+                            "type": "object"
+                        }
+                    },
+                    "is_published": {
+                        "type": "boolean"
+                    }
+                },
+                "type": "object"
+            },
             "Idm": {
                 "properties": {
                     "id": {
@@ -8795,6 +11809,73 @@
                         "type": "string",
                         "format": "date-time",
                         "example": "2026-12-22T08:00:00+07:00"
+                    }
+                },
+                "type": "object"
+            },
+            "Lokasi": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "kategori": {
+                        "$ref": "#/components/schemas/Option"
+                    },
+                    "nama": {
+                        "type": "string",
+                        "example": "SD Negeri 173 Sibarani"
+                    },
+                    "slug": {
+                        "type": "string",
+                        "example": "sd-negeri-173-sibarani"
+                    },
+                    "deskripsi": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "alamat": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "dusun": {
+                        "properties": {
+                            "id": {
+                                "type": "string"
+                            },
+                            "nama": {
+                                "type": "string"
+                            }
+                        },
+                        "type": "object",
+                        "nullable": true
+                    },
+                    "latitude": {
+                        "type": "number",
+                        "example": 2.3312455
+                    },
+                    "longitude": {
+                        "type": "number",
+                        "example": 99.0614231
+                    },
+                    "telepon": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "jam_operasional": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "gambar_url": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "maps_url": {
+                        "description": "Tautan Google Maps",
+                        "type": "string"
+                    },
+                    "is_published": {
+                        "type": "boolean"
                     }
                 },
                 "type": "object"
@@ -9046,6 +12127,115 @@
                     }
                 ]
             },
+            "Potensi": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "kategori": {
+                        "$ref": "#/components/schemas/Option"
+                    },
+                    "judul": {
+                        "type": "string",
+                        "example": "Budidaya Ikan Mujair"
+                    },
+                    "slug": {
+                        "type": "string"
+                    },
+                    "ringkasan": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "konten": {
+                        "description": "Hanya pada detail",
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "gambar_url": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "urutan": {
+                        "type": "integer"
+                    },
+                    "is_published": {
+                        "type": "boolean"
+                    }
+                },
+                "type": "object"
+            },
+            "Produk": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "kategori": {
+                        "$ref": "#/components/schemas/Option"
+                    },
+                    "nama": {
+                        "type": "string",
+                        "example": "Kacang Sihobuk"
+                    },
+                    "slug": {
+                        "type": "string"
+                    },
+                    "deskripsi": {
+                        "description": "Hanya pada detail",
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "harga": {
+                        "type": "integer",
+                        "example": 35000
+                    },
+                    "harga_coret": {
+                        "type": "integer",
+                        "example": 40000,
+                        "nullable": true
+                    },
+                    "harga_label": {
+                        "type": "string",
+                        "example": "Rp35.000"
+                    },
+                    "diskon_persen": {
+                        "type": "integer",
+                        "example": 13,
+                        "nullable": true
+                    },
+                    "satuan": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "nama_usaha": {
+                        "type": "string"
+                    },
+                    "pemilik": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "whatsapp_url": {
+                        "description": "wa.me dengan pesan awal",
+                        "type": "string"
+                    },
+                    "alamat": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "gambar_url": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "is_tersedia": {
+                        "type": "boolean"
+                    },
+                    "is_published": {
+                        "type": "boolean"
+                    }
+                },
+                "type": "object"
+            },
             "ProfilDesa": {
                 "properties": {
                     "nama_desa": {
@@ -9226,6 +12416,76 @@
                         "type": "string",
                         "format": "date-time",
                         "example": "2026-12-01T08:00:00+07:00"
+                    }
+                },
+                "type": "object"
+            },
+            "Wisata": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "nama": {
+                        "type": "string",
+                        "example": "Pantai Pasir Putih Sibarani"
+                    },
+                    "slug": {
+                        "type": "string"
+                    },
+                    "ringkasan": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "konten": {
+                        "description": "Hanya pada detail",
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "alamat": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "latitude": {
+                        "type": "number",
+                        "nullable": true
+                    },
+                    "longitude": {
+                        "type": "number",
+                        "nullable": true
+                    },
+                    "harga_tiket": {
+                        "type": "integer",
+                        "example": 5000,
+                        "nullable": true
+                    },
+                    "harga_tiket_label": {
+                        "type": "string",
+                        "example": "Rp5.000"
+                    },
+                    "jam_buka": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "fasilitas": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "kontak": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "gambar_url": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "is_unggulan": {
+                        "type": "boolean"
+                    },
+                    "is_published": {
+                        "type": "boolean"
                     }
                 },
                 "type": "object"
@@ -9663,6 +12923,86 @@
                     }
                 }
             },
+            "KategoriLokasi": {
+                "name": "kategori",
+                "in": "query",
+                "required": false,
+                "schema": {
+                    "type": "string",
+                    "enum": [
+                        "kantor_pemerintahan",
+                        "pendidikan",
+                        "kesehatan",
+                        "ibadah",
+                        "usaha",
+                        "wisata",
+                        "fasilitas_umum"
+                    ]
+                }
+            },
+            "KategoriPotensi": {
+                "name": "kategori",
+                "in": "query",
+                "required": false,
+                "schema": {
+                    "type": "string",
+                    "enum": [
+                        "pertanian",
+                        "perkebunan",
+                        "perikanan",
+                        "peternakan",
+                        "pariwisata",
+                        "kerajinan",
+                        "sumber_daya_alam",
+                        "lainnya"
+                    ]
+                }
+            },
+            "KategoriProduk": {
+                "name": "kategori",
+                "in": "query",
+                "required": false,
+                "schema": {
+                    "type": "string",
+                    "enum": [
+                        "makanan",
+                        "minuman",
+                        "kerajinan",
+                        "hasil_tani",
+                        "hasil_perikanan",
+                        "fashion",
+                        "jasa",
+                        "lainnya"
+                    ]
+                }
+            },
+            "DusunId": {
+                "name": "dusun_id",
+                "in": "query",
+                "required": false,
+                "schema": {
+                    "type": "string",
+                    "format": "uuid"
+                }
+            },
+            "Unggulan": {
+                "name": "unggulan",
+                "in": "query",
+                "description": "Hanya wisata unggulan",
+                "required": false,
+                "schema": {
+                    "type": "boolean"
+                }
+            },
+            "Tersedia": {
+                "name": "tersedia",
+                "in": "query",
+                "description": "Filter ketersediaan produk",
+                "required": false,
+                "schema": {
+                    "type": "boolean"
+                }
+            },
             "Tahun": {
                 "name": "tahun",
                 "in": "query",
@@ -9733,6 +13073,14 @@
         },
         {
             "name": "Admin - Log"
+        },
+        {
+            "name": "Admin - Katalog Desa",
+            "description": "Peta/lokasi, potensi, wisata, produk UMKM, galeri"
+        },
+        {
+            "name": "Public - Katalog Desa",
+            "description": "Peta interaktif, potensi, wisata, belanja UMKM, galeri"
         },
         {
             "name": "Admin - Layanan Warga",

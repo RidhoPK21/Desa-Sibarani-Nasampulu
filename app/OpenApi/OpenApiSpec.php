@@ -32,6 +32,8 @@ use OpenApi\Attributes as OA;
 #[OA\Tag(name: 'Admin - Pengguna')]
 #[OA\Tag(name: 'Admin - Role & Permission')]
 #[OA\Tag(name: 'Admin - Log')]
+#[OA\Tag(name: 'Admin - Katalog Desa', description: 'Peta/lokasi, potensi, wisata, produk UMKM, galeri')]
+#[OA\Tag(name: 'Public - Katalog Desa', description: 'Peta interaktif, potensi, wisata, belanja UMKM, galeri')]
 #[OA\Tag(name: 'Admin - Layanan Warga', description: 'Pengaduan dan permohonan informasi publik dari warga')]
 #[OA\Tag(name: 'Public - Layanan Warga', description: 'Form pengaduan & permohonan informasi tanpa login, dibatasi rate limit')]
 #[OA\Response(response: 'BadRequest', description: 'Permintaan tidak dapat diproses', content: new OA\JsonContent(allOf: [new OA\Schema(ref: '#/components/schemas/ErrorEnvelope')], example: ['success' => false, 'message' => 'Permintaan tidak dapat diproses.', 'data' => null, 'meta' => null, 'error_id' => null, 'errors' => null]))]
@@ -62,5 +64,11 @@ use OpenApi\Attributes as OA;
     new OA\Examples(example: 'serta_merta', summary: 'Informasi Serta Merta', value: 'serta_merta'),
     new OA\Examples(example: 'setiap_saat', summary: 'Informasi Setiap Saat', value: 'setiap_saat'),
 ])]
+#[OA\Parameter(parameter: 'KategoriLokasi', name: 'kategori', in: 'query', required: false, schema: new OA\Schema(type: 'string', enum: ['kantor_pemerintahan', 'pendidikan', 'kesehatan', 'ibadah', 'usaha', 'wisata', 'fasilitas_umum']))]
+#[OA\Parameter(parameter: 'KategoriPotensi', name: 'kategori', in: 'query', required: false, schema: new OA\Schema(type: 'string', enum: ['pertanian', 'perkebunan', 'perikanan', 'peternakan', 'pariwisata', 'kerajinan', 'sumber_daya_alam', 'lainnya']))]
+#[OA\Parameter(parameter: 'KategoriProduk', name: 'kategori', in: 'query', required: false, schema: new OA\Schema(type: 'string', enum: ['makanan', 'minuman', 'kerajinan', 'hasil_tani', 'hasil_perikanan', 'fashion', 'jasa', 'lainnya']))]
+#[OA\Parameter(parameter: 'DusunId', name: 'dusun_id', in: 'query', required: false, schema: new OA\Schema(type: 'string', format: 'uuid'))]
+#[OA\Parameter(parameter: 'Unggulan', name: 'unggulan', in: 'query', required: false, description: 'Hanya wisata unggulan', schema: new OA\Schema(type: 'boolean'))]
+#[OA\Parameter(parameter: 'Tersedia', name: 'tersedia', in: 'query', required: false, description: 'Filter ketersediaan produk', schema: new OA\Schema(type: 'boolean'))]
 #[OA\Parameter(parameter: 'Tahun', name: 'tahun', in: 'query', required: false, schema: new OA\Schema(type: 'integer'), example: 2026)]
 class OpenApiSpec {}

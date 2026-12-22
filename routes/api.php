@@ -6,16 +6,22 @@ use App\Http\Controllers\Api\V1\Admin\BeritaController;
 use App\Http\Controllers\Api\V1\Admin\DashboardController;
 use App\Http\Controllers\Api\V1\Admin\DokumenPpidController;
 use App\Http\Controllers\Api\V1\Admin\DusunController;
+use App\Http\Controllers\Api\V1\Admin\GaleriController;
 use App\Http\Controllers\Api\V1\Admin\IdmController;
 use App\Http\Controllers\Api\V1\Admin\KegiatanController;
 use App\Http\Controllers\Api\V1\Admin\LogController;
+use App\Http\Controllers\Api\V1\Admin\LokasiController;
 use App\Http\Controllers\Api\V1\Admin\PengaduanController;
 use App\Http\Controllers\Api\V1\Admin\PerangkatDesaController;
 use App\Http\Controllers\Api\V1\Admin\PermohonanInformasiController;
+use App\Http\Controllers\Api\V1\Admin\PotensiController;
+use App\Http\Controllers\Api\V1\Admin\ProdukController;
 use App\Http\Controllers\Api\V1\Admin\ProfilDesaController;
 use App\Http\Controllers\Api\V1\Admin\RoleController;
 use App\Http\Controllers\Api\V1\Admin\UserController;
+use App\Http\Controllers\Api\V1\Admin\WisataController;
 use App\Http\Controllers\Api\V1\Auth\AuthController;
+use App\Http\Controllers\Api\V1\Public\KatalogController;
 use App\Http\Controllers\Api\V1\Public\LayananController;
 use App\Http\Controllers\Api\V1\Public\PublicController;
 use Illuminate\Support\Facades\Route;
@@ -53,6 +59,21 @@ Route::prefix('v1')->group(function () {
         Route::get('idm', 'idm')->name('idm.index');
         Route::get('dusun', 'dusun')->name('dusun.index');
         Route::get('statistik-penduduk', 'statistikPenduduk')->name('statistik-penduduk');
+    });
+
+    // ===== Katalog desa (publik) =====
+    Route::prefix('public')->name('public.')->middleware('throttle:public')->controller(KatalogController::class)->group(function () {
+        Route::get('peta', 'peta')->name('peta.index');
+        Route::get('lokasi', 'lokasiIndex')->name('lokasi.index');
+        Route::get('lokasi/{slug}', 'lokasiShow')->where('slug', '[a-z0-9-]+')->name('lokasi.show');
+        Route::get('potensi', 'potensiIndex')->name('potensi.index');
+        Route::get('potensi/{slug}', 'potensiShow')->where('slug', '[a-z0-9-]+')->name('potensi.show');
+        Route::get('wisata', 'wisataIndex')->name('wisata.index');
+        Route::get('wisata/{slug}', 'wisataShow')->where('slug', '[a-z0-9-]+')->name('wisata.show');
+        Route::get('produk', 'produkIndex')->name('produk.index');
+        Route::get('produk/{slug}', 'produkShow')->where('slug', '[a-z0-9-]+')->name('produk.show');
+        Route::get('galeri', 'galeriIndex')->name('galeri.index');
+        Route::get('galeri/{slug}', 'galeriShow')->where('slug', '[a-z0-9-]+')->name('galeri.show');
     });
 
     // ===== Layanan warga (form publik) =====
@@ -101,11 +122,19 @@ Route::prefix('v1')->group(function () {
         Route::pattern('role', '[0-9]+');
         Route::pattern('pengaduan', '[0-9a-fA-F-]{36}');
         Route::pattern('permohonan', '[0-9a-fA-F-]{36}');
+        foreach (['lokasi', 'potensi', 'wisata', 'produk', 'galeri'] as $p) {
+            Route::pattern($p, '[0-9a-fA-F-]{36}');
+        }
 
         $crud('perangkat-desa', PerangkatDesaController::class, 'perangkat-desa', 'perangkatDesa', [['put', 'urutan', 'reorder', 'update']]);
         $crud('banner', BannerController::class, 'banner', 'banner', [['put', 'urutan', 'reorder', 'update']]);
         $crud('berita', BeritaController::class, 'berita', 'berita', [['patch', '{berita}/publish', 'publish', 'publish']]);
         $crud('kegiatan', KegiatanController::class, 'kegiatan', 'kegiatan');
+        $crud('lokasi', LokasiController::class, 'lokasi', 'lokasi');
+        $crud('potensi', PotensiController::class, 'potensi', 'potensi');
+        $crud('wisata', WisataController::class, 'wisata', 'wisata');
+        $crud('produk', ProdukController::class, 'produk', 'produk');
+        $crud('galeri', GaleriController::class, 'galeri', 'galeri');
         $crud('dokumen-ppid', DokumenPpidController::class, 'dokumen-ppid', 'dokumenPpid');
         $crud('apbdes', ApbdesController::class, 'apbdes', 'apbdes', [
             ['post', '{apbdes}/perubahan', 'revise', 'update'],
